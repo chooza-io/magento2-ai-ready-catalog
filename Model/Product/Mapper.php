@@ -184,7 +184,9 @@ class Mapper
         $category = $this->category($product, $store);
         $gallery = [];
         $main = $this->imageUrl((string) $product->getData('image'), $store);
-        foreach ((array) $product->getMediaGalleryImages() as $image) {
+        // A collection (Traversable): (array) would list its properties, not its images.
+        $images = $product->getMediaGalleryImages();
+        foreach (is_iterable($images) ? $images : [] as $image) {
             $url = is_object($image) ? (string) $image->getData('url') : '';
             if ($url !== '' && $url !== $main && !(is_object($image) && $image->getData('disabled'))) {
                 $gallery[] = $url;
