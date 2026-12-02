@@ -150,6 +150,10 @@ foreach (['color' => 'select', 'size' => 'select', 'material' => 'multiselect'] 
     }
     // In the Default set too (Luma puts them in its own sets).
     $eav->addAttributeToSet(Product::ENTITY, 'Default', 'General', $code);
+    // No default value: the import gives every new product an attribute's default when its row
+    // doesn't name it (Luma's install leaves color "Black", size "55 cm"), and the catalog's
+    // expected statuses say a product without a colour has none.
+    $eav->updateAttribute(Product::ENTITY, $code, 'default_value', null);
 }
 // Every option value the catalog uses.
 $values = ['color' => [], 'size' => [], 'material' => []];
