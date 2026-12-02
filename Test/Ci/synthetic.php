@@ -40,6 +40,8 @@ require $root . '/app/bootstrap.php';
 $bootstrap = Bootstrap::create(BP, $_SERVER);
 $om = $bootstrap->getObjectManager();
 $om->get(State::class)->setAreaCode('adminhtml');
+// Setting the area doesn't load its DI configuration; the import's media plugins need it.
+$om->configure($om->get(\Magento\Framework\ObjectManager\ConfigLoaderInterface::class)->load('adminhtml'));
 // Admin scope (store 0): names saved here are the ones the product import looks categories up by.
 $om->get(\Magento\Store\Model\StoreManagerInterface::class)->setCurrentStore(0);
 
@@ -75,42 +77,29 @@ foreach ($languages as $lang => $info) {
 }
 
 // --- Categories, made here with a Latin URL key ----------------------------------------------
-// Magento can't build a URL key from an Arabic name ("Invalid URL key"), so the import would
-// fail creating "فساتين". The import finds these by name under the root instead.
-$categoryNames = [];
+// Magento can't build a URL key from an Arabic name ("Invalid URL key"), so categories are not
+// left to the import: they're made here, and products are linked to them after the import.
+$categoryIds = [];
 foreach ($products as $p) {
     if ($p['category'] !== '') {
-        $categoryNames[$p['language']][$p['category']] = true;
+        $categoryIds[$p['language']][$p['category']] = 0;
     }
 }
 $categoryRepository = $om->get(\Magento\Catalog\Api\CategoryRepositoryInterface::class);
-foreach ($categoryNames as $lang => $names) {
+foreach ($categoryIds as $lang => $names) {
     $rootId = $languages[$lang]['rootId'];
     $index = 0;
     foreach (array_keys($names) as $name) {
         $index++;
-        $existing = $om->create(\Magento\Catalog\Model\Category::class)->getCollection()
+        $category = $om->create(\Magento\Catalog\Model\Category::class)->getCollection()->setStoreId(0)
             ->addAttributeToFilter('name', $name)->addAttributeToFilter('parent_id', $rootId)->getFirstItem();
-        if ($existing->getId()) {
-            continue;
+        if (!$category->getId()) {
+            $category = $om->create(\Magento\Catalog\Model\Category::class);
+            $category->setName($name)->setUrlKey('syn-' . $lang . '-' . $index)->setIsActive(true)
+                ->setIncludeInMenu(true)->setParentId($rootId);
+            $category = $categoryRepository->save($category);
         }
-        $category = $om->create(\Magento\Catalog\Model\Category::class);
-        $category->setName($name)->setUrlKey('syn-' . $lang . '-' . $index)->setIsActive(true)
-            ->setIncludeInMenu(true)->setParentId($rootId)->setPath('1/' . $rootId);
-        $categoryRepository->save($category);
-    }
-}
-// The import finds a category by its admin-scope name; check that is what was saved.
-foreach ($categoryNames as $lang => $names) {
-    $rootId = $languages[$lang]['rootId'];
-    foreach (array_keys($names) as $name) {
-        $found = $om->create(\Magento\Catalog\Model\Category::class)->getCollection()->setStoreId(0)
-            ->addAttributeToFilter('name', $name)->addAttributeToFilter('parent_id', $rootId)->getFirstItem();
-        if (!$found->getId()) {
-            fwrite(STDERR, 'Category "' . $name . '" (' . $lang . ") has no admin-scope name under its root.
-");
-            exit(1);
-        }
+        $categoryIds[$lang][$name] = (int) $category->getId();
     }
 }
 
@@ -219,7 +208,7 @@ $rowFor = static function (array $p, array $item, string $type, string $visibili
         'store_view_code' => '',
         'attribute_set_code' => 'Default',
         'product_type' => $type,
-        'categories' => $p['category'] !== '' ? $info['name'] . '/' . $p['category'] : '',
+        'categories' => '', // linked after the import (see "Categories" above)
         'product_websites' => $info['code'],
         'name' => $item['title'],
         'description' => $type === 'configurable' ? $p['description'] : ($item['description'] !== '' ? $item['description'] : ($visibility === 'Not Visible Individually' ? '' : $p['description'])),
@@ -244,7 +233,14 @@ $rowFor = static function (array $p, array $item, string $type, string $visibili
     ];
     return array_map(static fn ($c) => $row[$c], $columns);
 };
+$skuCategory = []; // sku => category id, for the links made after the import
 foreach ($products as $p) {
+    if ($p['category'] !== '') {
+        $skuCategory[$p['sku']] = $categoryIds[$p['language']][$p['category']];
+        foreach ($p['items'] as $item) {
+            $skuCategory[$item['sku']] = $categoryIds[$p['language']][$p['category']];
+        }
+    }
     $extraAttrs = [];
     foreach ($p['attributes'] as $name => $value) {
         $code = $optionAttributes[$name] ?? ($extras[$name] ?? null);
@@ -314,3 +310,22 @@ if ($import->getErrorAggregator()->getErrorsCount() > 0) {
     exit(1);
 }
 printf("Imported %d products (%d rows) in %d s.\n", count($products), $import->getProcessedRowsCount(), (int) (microtime(true) - $started));
+
+// --- Category links (the indexers run after this script) -------------------------------------
+$connection = $om->get(\Magento\Framework\App\ResourceConnection::class)->getConnection();
+$productTable = $connection->getTableName('catalog_product_entity');
+$idsBySku = $connection->fetchPairs(
+    $connection->select()->from($productTable, ['sku', 'entity_id'])->where('sku IN (?)', array_keys($skuCategory))
+);
+$links = [];
+foreach ($skuCategory as $sku => $categoryId) {
+    if (!isset($idsBySku[$sku])) {
+        fwrite(STDERR, "Product $sku wasn't imported.\n");
+        exit(1);
+    }
+    $links[] = ['category_id' => $categoryId, 'product_id' => (int) $idsBySku[$sku], 'position' => 0];
+}
+foreach (array_chunk($links, 1000) as $chunk) {
+    $connection->insertOnDuplicate($connection->getTableName('catalog_category_product'), $chunk, ['position']);
+}
+printf("Linked %d products to %d categories.\n", count($links), count(array_unique(array_column($links, 'category_id'))));
