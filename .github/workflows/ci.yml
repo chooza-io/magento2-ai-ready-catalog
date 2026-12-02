@@ -1,0 +1,169 @@
+# The module's CI: fast checks on every supported PHP, then Magento itself on every supported
+# line, installed from the Mage-OS mirror (Magento Open Source, no access keys needed).
+# Every store here is created by CI on synthetic data and destroyed with the runner.
+name: CI
+
+on:
+  push:
+    branches: [main, next]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Weekly, to catch new Magento patch releases.
+    - cron: '17 4 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fast:
+    name: Fast checks (PHP ${{ matrix.php }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: json, simplexml, dom, sodium
+          coverage: none
+          tools: composer:v2
+      - name: Install the dev tools
+        working-directory: Test/Tools
+        run: composer install --no-interaction --no-progress
+      - name: Shared catalog-quality fixtures
+        run: php Test/CatalogQuality/run-fixtures.php
+      - name: Unit tests (no Magento needed)
+        working-directory: Test/Tools
+        run: vendor/bin/phpunit
+      - name: Magento Coding Standard, every severity
+        if: matrix.php == '8.3'
+        working-directory: Test/Tools
+        run: vendor/bin/phpcs
+
+  compile:
+    name: Compile (Magento ${{ matrix.magento }}, PHP ${{ matrix.php }})
+    needs: fast
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { magento: '2.4.6-p15', php: '8.1', composer: '2.2' }
+          - { magento: '2.4.7-p10', php: '8.2', composer: 'v2' }
+          - { magento: '2.4.8-p5', php: '8.3', composer: 'v2' }
+          - { magento: '2.4.9', php: '8.4', composer: 'v2' }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+      - uses: ./module/.github/actions/magento
+        with:
+          magento: ${{ matrix.magento }}
+          php: ${{ matrix.php }}
+          composer: ${{ matrix.composer }}
+      - name: Enable every module and compile (no database needed)
+        working-directory: magento
+        run: |
+          bin/magento module:enable --all
+          bin/magento setup:di:compile
+          bin/magento module:status Chooza_AiReadyCatalog | tee status.txt
+          grep -q 'Module is enabled' status.txt
+
+  store:
+    name: Store (Magento ${{ matrix.magento }}, PHP ${{ matrix.php }})
+    needs: fast
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {
+              magento: '2.4.6-p15',
+              php: '8.2',
+              composer: '2.2',
+              mysql: 'mysql:8.0',
+              opensearch: 'opensearchproject/opensearch:2.5.0',
+            }
+          - {
+              magento: '2.4.7-p10',
+              php: '8.3',
+              composer: 'v2',
+              mysql: 'mysql:8.0',
+              opensearch: 'opensearchproject/opensearch:2.12.0',
+            }
+          - {
+              magento: '2.4.8-p5',
+              php: '8.4',
+              composer: 'v2',
+              mysql: 'mysql:8.4',
+              opensearch: 'opensearchproject/opensearch:2.19.2',
+            }
+          - {
+              magento: '2.4.9',
+              php: '8.5',
+              composer: 'v2',
+              mysql: 'mysql:8.4',
+              opensearch: 'opensearchproject/opensearch:2.19.2',
+            }
+    services:
+      mysql:
+        image: ${{ matrix.mysql }}
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only-root
+          MYSQL_DATABASE: magento
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-only-root"
+          --health-interval=10s --health-timeout=5s --health-retries=20
+      opensearch:
+        image: ${{ matrix.opensearch }}
+        env:
+          discovery.type: single-node
+          DISABLE_SECURITY_PLUGIN: 'true'
+          DISABLE_INSTALL_DEMO_CONFIG: 'true'
+          OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+        ports: ['9200:9200']
+        options: >-
+          --health-cmd="curl -fs http://localhost:9200/_cluster/health"
+          --health-interval=10s --health-timeout=5s --health-retries=30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: module
+      - uses: ./module/.github/actions/magento
+        with:
+          magento: ${{ matrix.magento }}
+          php: ${{ matrix.php }}
+          composer: ${{ matrix.composer }}
+      - name: Install Magento (synthetic test store)
+        working-directory: magento
+        run: |
+          mysql -h 127.0.0.1 -uroot -pci-only-root -e "SET GLOBAL log_bin_trust_function_creators = 1;"
+          bin/magento setup:install \
+            --base-url=http://localhost/ \
+            --db-host=127.0.0.1 --db-name=magento --db-user=root --db-password=ci-only-root \
+            --admin-firstname=Test --admin-lastname=Admin --admin-email=admin@example.test \
+            --admin-user=admin --admin-password=ci-only-Admin123 \
+            --language=en_US --currency=USD --timezone=UTC --use-rewrites=1 \
+            --search-engine=opensearch --opensearch-host=127.0.0.1 --opensearch-port=9200 \
+            --backend-frontname=admin --cleanup-database
+      - name: The module is installed and enabled
+        working-directory: magento
+        run: |
+          bin/magento module:status Chooza_AiReadyCatalog | tee status.txt
+          grep -q 'Module is enabled' status.txt
+          bin/magento setup:db:status
+      - name: Compile
+        working-directory: magento
+        run: bin/magento setup:di:compile

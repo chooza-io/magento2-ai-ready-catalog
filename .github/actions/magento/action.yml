@@ -1,0 +1,49 @@
+# Magento Open Source from the Mage-OS mirror (no repo.magento.com access keys), with this
+# module installed from the checkout in ./module. Leaves the project in ./magento.
+name: Magento with the module
+description: Sets up PHP, then creates a Magento project with this module from the checkout.
+inputs:
+  magento:
+    description: Magento version, e.g. 2.4.9 or 2.4.8-p5
+    required: true
+  php:
+    description: PHP version
+    required: true
+  composer:
+    description: Composer version for setup-php (2.2 for Magento 2.4.6, v2 otherwise)
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: shivammathur/setup-php@v2
+      with:
+        php-version: ${{ inputs.php }}
+        extensions: bcmath, ctype, curl, dom, fileinfo, ftp, gd, hash, iconv, intl, mbstring, openssl, pdo_mysql, simplexml, soap, sockets, sodium, tokenizer, xmlwriter, xsl, zip
+        ini-values: memory_limit=-1
+        coverage: none
+        tools: composer:${{ inputs.composer }}
+    - name: Composer cache
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/composer
+        key: composer-magento-${{ inputs.magento }}-php${{ inputs.php }}
+        restore-keys: composer-magento-${{ inputs.magento }}-
+    - name: Create the Magento project
+      shell: bash
+      run: |
+        composer create-project --no-interaction --no-install \
+          --repository-url=https://mirror.mage-os.org/ \
+          magento/project-community-edition="${{ inputs.magento }}" magento
+        cd magento
+        # Packages from the Mage-OS mirror only.
+        composer config --unset repositories.0 || true
+        composer config repositories.mage-os composer https://mirror.mage-os.org/
+        composer config repositories.module '{"type": "path", "url": "../module", "options": {"symlink": false}}'
+        # Composer 2.9 blocks installs with security advisories by default; older Magento
+        # lines pin packages that have some. This is a throwaway CI store.
+        composer config audit.block-insecure false || true
+        composer require --no-interaction --no-update chooza/module-ai-ready-catalog:@dev
+    - name: Composer install
+      shell: bash
+      working-directory: magento
+      run: composer install --no-interaction --no-progress

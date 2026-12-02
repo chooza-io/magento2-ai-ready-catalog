@@ -1,0 +1,502 @@
+{
+  "name": "gtin",
+  "description": "GTIN-8/12/13/14 with a valid check digit; spaces, dashes, letters and wrong lengths fail; an empty GTIN is left to the GTIN-or-MPN rule.",
+  "products": [
+    {
+      "id": "g-ean13",
+      "kind": "simple",
+      "url": "https://shop.example/p/g-ean13",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/g-ean13.jpg",
+      "additionalImageUrls": ["https://shop.example/img/g-ean13-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "g-upc12",
+      "kind": "simple",
+      "url": "https://shop.example/p/g-upc12",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/g-upc12.jpg",
+      "additionalImageUrls": ["https://shop.example/img/g-upc12-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "036000291452",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "g-gtin8",
+      "kind": "simple",
+      "url": "https://shop.example/p/g-gtin8",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/g-gtin8.jpg",
+      "additionalImageUrls": ["https://shop.example/img/g-gtin8-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "96385074",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "g-gtin14",
+      "kind": "simple",
+      "url": "https://shop.example/p/g-gtin14",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/g-gtin14.jpg",
+      "additionalImageUrls": ["https://shop.example/img/g-gtin14-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "00012345600012",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "g-trim",
+      "kind": "simple",
+      "url": "https://shop.example/p/g-trim",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/g-trim.jpg",
+      "additionalImageUrls": ["https://shop.example/img/g-trim-b.jpg"],
+      "brand": "Example Co",
+      "gtin": " 5901234123457 ",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "g-check",
+      "kind": "simple",
+      "url": "https://shop.example/p/g-check",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/g-check.jpg",
+      "additionalImageUrls": ["https://shop.example/img/g-check-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333932",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "g-len11",
+      "kind": "simple",
+      "url": "https://shop.example/p/g-len11",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/g-len11.jpg",
+      "additionalImageUrls": ["https://shop.example/img/g-len11-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "40063813339",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "g-spaces",
+      "kind": "simple",
+      "url": "https://shop.example/p/g-spaces",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/g-spaces.jpg",
+      "additionalImageUrls": ["https://shop.example/img/g-spaces-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006 3813 3393 1",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "g-dash",
+      "kind": "simple",
+      "url": "https://shop.example/p/g-dash",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/g-dash.jpg",
+      "additionalImageUrls": ["https://shop.example/img/g-dash-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "400-6381333931",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "g-letter",
+      "kind": "simple",
+      "url": "https://shop.example/p/g-letter",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/g-letter.jpg",
+      "additionalImageUrls": ["https://shop.example/img/g-letter-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "400638133393A",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "g-empty",
+      "kind": "simple",
+      "url": "https://shop.example/p/g-empty",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/g-empty.jpg",
+      "additionalImageUrls": ["https://shop.example/img/g-empty-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "g-null",
+      "kind": "simple",
+      "url": "https://shop.example/p/g-null",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/g-null.jpg",
+      "additionalImageUrls": ["https://shop.example/img/g-null-b.jpg"],
+      "brand": "Example Co",
+      "gtin": null,
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "g-absent",
+      "kind": "simple",
+      "url": "https://shop.example/p/g-absent",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/g-absent.jpg",
+      "additionalImageUrls": ["https://shop.example/img/g-absent-b.jpg"],
+      "brand": "Example Co",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "g-none",
+      "kind": "simple",
+      "url": "https://shop.example/p/g-none",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/g-none.jpg",
+      "additionalImageUrls": ["https://shop.example/img/g-none-b.jpg"],
+      "brand": "Example Co",
+      "gtin": null,
+      "mpn": "",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    }
+  ],
+  "expected": {
+    "products": {
+      "g-ean13": {
+        "statuses": {
+          "gtin_valid": "pass"
+        }
+      },
+      "g-upc12": {
+        "statuses": {
+          "gtin_valid": "pass"
+        }
+      },
+      "g-gtin8": {
+        "statuses": {
+          "gtin_valid": "pass"
+        }
+      },
+      "g-gtin14": {
+        "statuses": {
+          "gtin_valid": "pass"
+        }
+      },
+      "g-trim": {
+        "statuses": {
+          "gtin_valid": "pass"
+        }
+      },
+      "g-check": {
+        "statuses": {
+          "gtin_valid": "fail"
+        }
+      },
+      "g-len11": {
+        "statuses": {
+          "gtin_valid": "fail"
+        }
+      },
+      "g-spaces": {
+        "statuses": {
+          "gtin_valid": "fail"
+        }
+      },
+      "g-dash": {
+        "statuses": {
+          "gtin_valid": "fail"
+        }
+      },
+      "g-letter": {
+        "statuses": {
+          "gtin_valid": "fail"
+        }
+      },
+      "g-empty": {
+        "statuses": {
+          "gtin_valid": "na"
+        }
+      },
+      "g-null": {
+        "statuses": {
+          "gtin_valid": "na",
+          "identifier_present": "pass"
+        }
+      },
+      "g-absent": {
+        "statuses": {
+          "gtin_valid": "unknown",
+          "identifier_present": "pass"
+        }
+      },
+      "g-none": {
+        "statuses": {
+          "gtin_valid": "na",
+          "identifier_present": "attention"
+        }
+      }
+    }
+  }
+}

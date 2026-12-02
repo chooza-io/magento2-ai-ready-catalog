@@ -1,0 +1,147 @@
+{
+  "name": "rtl",
+  "description": "Arabic text: lengths count characters, not bytes; a description that repeats the title is caught after trimming and spacing; Arabic names for colour, size and material are those attributes, not extras.",
+  "products": [
+    {
+      "id": "ar1",
+      "kind": "simple",
+      "url": "https://shop.example/p/ar1",
+      "title": "قميص كتان أزرق",
+      "description": "  قميص   كتان أزرق ",
+      "shortDescription": "قميص صيفي",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/ar1.jpg",
+      "additionalImageUrls": ["https://shop.example/img/ar1-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "قمصان",
+      "attributes": {
+        "اللون": "أزرق",
+        "المقاس": "M",
+        "الخامة": "كتان",
+        "القصة": "واسعة"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "ar2",
+      "kind": "simple",
+      "url": "https://shop.example/p/ar2",
+      "title": "قققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققق",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/ar2.jpg",
+      "additionalImageUrls": ["https://shop.example/img/ar2-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "ar3",
+      "kind": "simple",
+      "url": "https://shop.example/p/ar3",
+      "title": "ققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققققق",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/ar3.jpg",
+      "additionalImageUrls": ["https://shop.example/img/ar3-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "ar4",
+      "kind": "simple",
+      "url": "https://shop.example/p/ar4",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/ar4.jpg",
+      "additionalImageUrls": ["https://shop.example/img/ar4-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "القصة": "واسعة",
+        "النقشة": "مخطط",
+        "الموسم": "صيف"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    }
+  ],
+  "expected": {
+    "products": {
+      "ar1": {
+        "statuses": {
+          "description_not_title": "attention",
+          "title_length": "pass",
+          "rich_attributes": "na"
+        }
+      },
+      "ar4": {
+        "statuses": {
+          "rich_attributes": "pass"
+        }
+      },
+      "ar2": {
+        "statuses": {
+          "title_length": "pass"
+        }
+      },
+      "ar3": {
+        "statuses": {
+          "title_length": "fail"
+        }
+      }
+    }
+  }
+}

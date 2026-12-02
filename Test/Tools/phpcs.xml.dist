@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+  The module's coding standard: the Magento Coding Standard ("Magento2"), which is also what
+  Adobe's Extension Quality Program runs. Run at every severity (severity 1 and up), so it is
+  stricter than the EQP gate (severity 10 errors).
+-->
+<ruleset name="ChoozaAiReadyCatalog">
+    <description>Magento Coding Standard at every severity.</description>
+    <file>../..</file>
+    <exclude-pattern>*/Test/Tools/vendor/*</exclude-pattern>
+    <arg name="extensions" value="php,phtml,xml,js,less,html"/>
+    <arg name="severity" value="1"/>
+    <arg value="sp"/>
+    <config name="testVersion" value="8.1-"/>
+    <rule ref="Magento2"/>
+</ruleset>

@@ -1,0 +1,59 @@
+{
+  "name": "unknown",
+  "description": "Fields we couldn't read are 'unknown', never 'missing'; too little checked means no score.",
+  "products": [
+    {
+      "id": "u1",
+      "title": "Stoneware mug",
+      "price": 12,
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/u1.jpg"
+    }
+  ],
+  "expected": {
+    "products": {
+      "u1": {
+        "statuses": {
+          "title_present": "pass",
+          "title_length": "pass",
+          "description_present": "unknown",
+          "description_length": "unknown",
+          "description_not_title": "unknown",
+          "short_description": "unknown",
+          "price_present": "pass",
+          "currency_present": "pass",
+          "availability_present": "pass",
+          "image_main": "pass",
+          "images_additional": "unknown",
+          "brand_present": "unknown",
+          "gtin_valid": "unknown",
+          "identifier_present": "unknown",
+          "category_present": "unknown",
+          "attr_color": "unknown",
+          "attr_size": "unknown",
+          "attr_material": "unknown",
+          "dimensions": "unknown",
+          "weight": "unknown",
+          "variant_grouped": "na",
+          "variant_any_value": "na",
+          "rich_attributes": "na"
+        },
+        "score": null
+      }
+    },
+    "catalog": {
+      "score": null,
+      "products": 1,
+      "items": 1,
+      "scoredProducts": 0,
+      "issues": {
+        "brand_present": {
+          "items": 0,
+          "products": 0,
+          "unknownItems": 1
+        }
+      }
+    }
+  }
+}

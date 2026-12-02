@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "minCheckedShare": 0.6,
+  "peer": {
+    "minProducts": 10,
+    "minShare": 0.5
+  },
+  "sources": {
+    "openai-feed": {
+      "url": "https://developers.openai.com/commerce/specs/file-upload/products",
+      "checkedOn": "2026-11-21"
+    }
+  },
+  "rules": [
+    {
+      "id": "title_present",
+      "label": "Title",
+      "issue": "Title missing",
+      "field": "title",
+      "check": {
+        "type": "present"
+      },
+      "weight": 10,
+      "basis": "spec",
+      "level": "fail",
+      "source": "openai-feed",
+      "why": "The title is the first thing an AI tool reads and quotes. Without it the product can't be listed.",
+      "checker": "status"
+    },
+    {
+      "id": "title_length",
+      "label": "Title length",
+      "issue": "Title longer than 150 characters",
+      "field": "title",
+      "check": {
+        "type": "maxLength",
+        "max": 150
+      },
+      "requires": "title",
+      "weight": 3,
+      "basis": "spec",
+      "level": "fail",
+      "source": "openai-feed",
+      "why": "OpenAI's product feed allows titles of at most 150 characters. Longer titles are rejected or cut off."
+    },
+    {
+      "id": "description_present",
+      "label": "Description",
+      "issue": "Description missing",
+      "field": "description",
+      "check": {
+        "type": "present"
+      },
+      "weight": 8,
+      "basis": "spec",
+      "level": "fail",
+      "source": "openai-feed",
+      "why": "AI tools answer shopper questions from the description: what it is, what it's for, what's included."
+    },
+    {
+      "id": "description_length",
+      "label": "Description length",
+      "issue": "Description longer than 5,000 characters",
+      "field": "description",
+      "check": {
+        "type": "maxLength",
+        "max": 5000
+      },
+      "requires": "description",
+      "weight": 2,
+      "basis": "spec",
+      "level": "fail",
+      "source": "openai-feed",
+      "why": "OpenAI's product feed allows descriptions of at most 5,000 characters."
+    },
+    {
+      "id": "description_not_title",
+      "label": "Description adds detail",
+      "issue": "Description only repeats the title",
+      "field": "description",
+      "check": {
+        "type": "notCopyOf",
+        "other": "title"
+      },
+      "requires": "description",
+      "weight": 3,
+      "basis": "useful",
+      "level": "attention",
+      "why": "A description that only repeats the title gives AI tools nothing more to answer questions with."
+    },
+    {
+      "id": "short_description",
+      "label": "Short description",
+      "issue": "Short description missing",
+      "field": "shortDescription",
+      "check": {
+        "type": "present"
+      },
+      "weight": 2,
+      "basis": "useful",
+      "level": "attention",
+      "why": "A short summary gives AI tools a ready one-line answer to \"what is this?\"."
+    },
+    {
+      "id": "price_present",
+      "label": "Price",
+      "issue": "Price missing or 0",
+      "field": "price",
+      "check": {
+        "type": "positiveNumber"
+      },
+      "weight": 10,
+      "basis": "spec",
+      "level": "fail",
+      "source": "openai-feed",
+      "why": "Shoppers ask what things cost. A product without a price can't be listed in a product feed.",
+      "checker": "status"
+    },
+    {
+      "id": "currency_present",
+      "label": "Currency",
+      "issue": "Currency missing",
+      "field": "currency",
+      "check": {
+        "type": "currencyCode"
+      },
+      "weight": 5,
+      "basis": "spec",
+      "level": "fail",
+      "source": "openai-feed",
+      "why": "A price needs its currency (like USD or AED). Product feeds write prices as \"79.99 USD\".",
+      "checker": "status"
+    },
+    {
+      "id": "availability_present",
+      "label": "Stock status",
+      "issue": "Stock status missing or unclear",
+      "field": "availability",
+      "check": {
+        "type": "oneOf",
+        "values": ["in_stock", "out_of_stock", "pre_order", "backorder"]
+      },
+      "weight": 6,
+      "basis": "spec",
+      "level": "fail",
+      "source": "openai-feed",
+      "why": "AI tools avoid recommending products they can't confirm are in stock.",
+      "checker": "status"
+    },
+    {
+      "id": "image_main",
+      "label": "Main image",
+      "issue": "Main image missing",
+      "field": "imageUrl",
+      "check": {
+        "type": "httpUrl"
+      },
+      "weight": 8,
+      "basis": "spec",
+      "level": "fail",
+      "source": "openai-feed",
+      "why": "Product feeds require a main image, and shoppers rarely choose a product they can't see.",
+      "checker": "status"
+    },
+    {
+      "id": "images_additional",
+      "label": "More images",
+      "issue": "No additional images",
+      "field": "additionalImageUrls",
+      "check": {
+        "type": "minCount",
+        "min": 1
+      },
+      "weight": 3,
+      "basis": "useful",
+      "level": "attention",
+      "why": "More angles and details help shoppers decide without opening the product page."
+    },
+    {
+      "id": "brand_present",
+      "label": "Brand",
+      "issue": "Brand missing",
+      "field": "brand",
+      "check": {
+        "type": "present"
+      },
+      "weight": 6,
+      "basis": "spec",
+      "level": "fail",
+      "source": "openai-feed",
+      "why": "OpenAI's product feed requires a brand, and shoppers often ask for products by brand.",
+      "checker": "note"
+    },
+    {
+      "id": "gtin_valid",
+      "label": "GTIN valid",
+      "issue": "GTIN invalid (length or check digit)",
+      "field": "gtin",
+      "check": {
+        "type": "gtinValid"
+      },
+      "requires": "gtin",
+      "weight": 5,
+      "basis": "spec",
+      "level": "fail",
+      "source": "openai-feed",
+      "why": "A GTIN (barcode number) must have 8, 12, 13 or 14 digits and a correct check digit, with no spaces or dashes. A wrong one is worse than none: it can match the wrong product.",
+      "checker": "note"
+    },
+    {
+      "id": "identifier_present",
+      "label": "GTIN or MPN",
+      "issue": "No GTIN or MPN",
+      "field": "gtin",
+      "check": {
+        "type": "anyPresent",
+        "fields": ["gtin", "mpn"]
+      },
+      "weight": 3,
+      "basis": "useful",
+      "level": "attention",
+      "why": "A GTIN or manufacturer part number lets tools match your product to the same item elsewhere and to shopper searches for a model."
+    },
+    {
+      "id": "category_present",
+      "label": "Category",
+      "issue": "No category",
+      "field": "category",
+      "check": {
+        "type": "present"
+      },
+      "weight": 4,
+      "basis": "useful",
+      "level": "attention",
+      "why": "The category tells AI tools what kind of product this is, so it shows up for the right questions."
+    },
+    {
+      "id": "attr_color",
+      "label": "Colour",
+      "issue": "Colour missing (most products in this category have it)",
+      "field": "attributes",
+      "check": {
+        "type": "peerAttribute",
+        "keys": ["color", "colour", "اللون"]
+      },
+      "weight": 2,
+      "basis": "useful",
+      "level": "attention",
+      "why": "Shoppers filter and ask by colour. We only flag this when at least half of the products in the same category (of 10 or more) have a colour."
+    },
+    {
+      "id": "attr_size",
+      "label": "Size",
+      "issue": "Size missing (most products in this category have it)",
+      "field": "attributes",
+      "check": {
+        "type": "peerAttribute",
+        "keys": ["size", "المقاس"]
+      },
+      "weight": 2,
+      "basis": "useful",
+      "level": "attention",
+      "why": "Shoppers ask whether a size is available. We only flag this when at least half of the products in the same category (of 10 or more) have a size."
+    },
+    {
+      "id": "attr_material",
+      "label": "Material",
+      "issue": "Material missing (most products in this category have it)",
+      "field": "attributes",
+      "check": {
+        "type": "peerAttribute",
+        "keys": ["material", "الخامة", "المادة"]
+      },
+      "weight": 2,
+      "basis": "useful",
+      "level": "attention",
+      "why": "Shoppers ask what things are made of. We only flag this when at least half of the products in the same category (of 10 or more) have a material."
+    },
+    {
+      "id": "dimensions",
+      "label": "Dimensions",
+      "issue": "Dimensions missing",
+      "field": "length",
+      "check": {
+        "type": "allPresent",
+        "fields": ["length", "width", "height"]
+      },
+      "physicalOnly": true,
+      "weight": 2,
+      "basis": "useful",
+      "level": "attention",
+      "why": "Shoppers ask \"will it fit?\". Only checked for physical products that ship."
+    },
+    {
+      "id": "weight",
+      "label": "Weight",
+      "issue": "Weight missing",
+      "field": "weight",
+      "check": {
+        "type": "present"
+      },
+      "physicalOnly": true,
+      "weight": 2,
+      "basis": "useful",
+      "level": "attention",
+      "why": "Weight answers shipping and handling questions. Only checked for physical products that ship."
+    },
+    {
+      "id": "variant_grouped",
+      "label": "Variant grouping",
+      "issue": "Variation not grouped with its product, or identical to another variation",
+      "field": "groupId",
+      "check": {
+        "type": "variantGrouped"
+      },
+      "variationOnly": true,
+      "weight": 5,
+      "basis": "spec",
+      "level": "fail",
+      "source": "openai-feed",
+      "why": "Variations (sizes, colours) must share a group id and differ from each other, so tools show them as options of one product, not as duplicates."
+    },
+    {
+      "id": "variant_any_value",
+      "label": "Variation values",
+      "issue": "Variation set to \"Any\" for an attribute",
+      "field": "variationAttributes",
+      "check": {
+        "type": "noAnyValue"
+      },
+      "variationOnly": true,
+      "weight": 2,
+      "basis": "useful",
+      "level": "attention",
+      "why": "\"Any\" is a valid WooCommerce setup, but a variation set to \"Any\" can't be listed as its own item in a product feed, because it has no single value for that attribute."
+    },
+    {
+      "id": "rich_attributes",
+      "label": "Extra details",
+      "issue": "",
+      "field": "attributes",
+      "check": {
+        "type": "richAttributes",
+        "min": 3,
+        "exclude": ["color", "colour", "size", "material", "اللون", "المقاس", "الخامة", "المادة"]
+      },
+      "weight": 3,
+      "basis": "useful",
+      "level": "attention",
+      "why": "Extra attributes (fit, pattern, care, compatibility…) answer more shopper questions. Products with 3 or more score a bonus; fewer is never counted against a product."
+    }
+  ]
+}

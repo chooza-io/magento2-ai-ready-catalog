@@ -1,0 +1,267 @@
+{
+  "name": "group-average",
+  "description": "The catalog score averages per parent product: one complete simple product and one 3-variation product missing a brand count equally.",
+  "products": [
+    {
+      "id": "ga-s",
+      "kind": "simple",
+      "url": "https://shop.example/p/ga-s",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/ga-s.jpg",
+      "additionalImageUrls": ["https://shop.example/img/ga-s-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "ga-v1",
+      "kind": "variation",
+      "url": "https://shop.example/p/ga-v1",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/ga-v1.jpg",
+      "additionalImageUrls": ["https://shop.example/img/ga-v1-b.jpg"],
+      "brand": null,
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3",
+      "groupId": "ga",
+      "variationAttributes": {
+        "size": "S"
+      }
+    },
+    {
+      "id": "ga-v2",
+      "kind": "variation",
+      "url": "https://shop.example/p/ga-v2",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/ga-v2.jpg",
+      "additionalImageUrls": ["https://shop.example/img/ga-v2-b.jpg"],
+      "brand": null,
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3",
+      "groupId": "ga",
+      "variationAttributes": {
+        "size": "M"
+      }
+    },
+    {
+      "id": "ga-v3",
+      "kind": "variation",
+      "url": "https://shop.example/p/ga-v3",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/ga-v3.jpg",
+      "additionalImageUrls": ["https://shop.example/img/ga-v3-b.jpg"],
+      "brand": null,
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3",
+      "groupId": "ga",
+      "variationAttributes": {
+        "size": "L"
+      }
+    }
+  ],
+  "expected": {
+    "products": {
+      "ga-s": {
+        "statuses": {
+          "title_present": "pass",
+          "title_length": "pass",
+          "description_present": "pass",
+          "description_length": "pass",
+          "description_not_title": "pass",
+          "short_description": "pass",
+          "price_present": "pass",
+          "currency_present": "pass",
+          "availability_present": "pass",
+          "image_main": "pass",
+          "images_additional": "pass",
+          "brand_present": "pass",
+          "gtin_valid": "pass",
+          "identifier_present": "pass",
+          "category_present": "pass",
+          "attr_color": "na",
+          "attr_size": "na",
+          "attr_material": "na",
+          "dimensions": "pass",
+          "weight": "pass",
+          "variant_grouped": "na",
+          "variant_any_value": "na",
+          "rich_attributes": "pass"
+        },
+        "score": 100
+      },
+      "ga-v1": {
+        "statuses": {
+          "title_present": "pass",
+          "title_length": "pass",
+          "description_present": "pass",
+          "description_length": "pass",
+          "description_not_title": "pass",
+          "short_description": "pass",
+          "price_present": "pass",
+          "currency_present": "pass",
+          "availability_present": "pass",
+          "image_main": "pass",
+          "images_additional": "pass",
+          "brand_present": "fail",
+          "gtin_valid": "pass",
+          "identifier_present": "pass",
+          "category_present": "pass",
+          "attr_color": "na",
+          "attr_size": "na",
+          "attr_material": "na",
+          "dimensions": "pass",
+          "weight": "pass",
+          "variant_grouped": "pass",
+          "variant_any_value": "pass",
+          "rich_attributes": "pass"
+        },
+        "score": 93
+      },
+      "ga-v2": {
+        "statuses": {
+          "title_present": "pass",
+          "title_length": "pass",
+          "description_present": "pass",
+          "description_length": "pass",
+          "description_not_title": "pass",
+          "short_description": "pass",
+          "price_present": "pass",
+          "currency_present": "pass",
+          "availability_present": "pass",
+          "image_main": "pass",
+          "images_additional": "pass",
+          "brand_present": "fail",
+          "gtin_valid": "pass",
+          "identifier_present": "pass",
+          "category_present": "pass",
+          "attr_color": "na",
+          "attr_size": "na",
+          "attr_material": "na",
+          "dimensions": "pass",
+          "weight": "pass",
+          "variant_grouped": "pass",
+          "variant_any_value": "pass",
+          "rich_attributes": "pass"
+        },
+        "score": 93
+      },
+      "ga-v3": {
+        "statuses": {
+          "title_present": "pass",
+          "title_length": "pass",
+          "description_present": "pass",
+          "description_length": "pass",
+          "description_not_title": "pass",
+          "short_description": "pass",
+          "price_present": "pass",
+          "currency_present": "pass",
+          "availability_present": "pass",
+          "image_main": "pass",
+          "images_additional": "pass",
+          "brand_present": "fail",
+          "gtin_valid": "pass",
+          "identifier_present": "pass",
+          "category_present": "pass",
+          "attr_color": "na",
+          "attr_size": "na",
+          "attr_material": "na",
+          "dimensions": "pass",
+          "weight": "pass",
+          "variant_grouped": "pass",
+          "variant_any_value": "pass",
+          "rich_attributes": "pass"
+        },
+        "score": 93
+      }
+    },
+    "catalog": {
+      "score": 97,
+      "products": 2,
+      "items": 4,
+      "scoredProducts": 2,
+      "issues": {
+        "brand_present": {
+          "items": 3,
+          "products": 1,
+          "unknownItems": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1049 @@
+{
+  "name": "peers",
+  "description": "Colour, size and material are compared with the same category (10+ products, at least half filled); smaller categories are skipped, not flagged.",
+  "products": [
+    {
+      "id": "d0",
+      "kind": "simple",
+      "url": "https://shop.example/p/d0",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/d0.jpg",
+      "additionalImageUrls": ["https://shop.example/img/d0-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": " dresses",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash",
+        "material": "Cotton",
+        "colour": "Red"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "d1",
+      "kind": "simple",
+      "url": "https://shop.example/p/d1",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/d1.jpg",
+      "additionalImageUrls": ["https://shop.example/img/d1-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Dresses",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash",
+        "material": "Cotton",
+        "colour": "Red"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "d2",
+      "kind": "simple",
+      "url": "https://shop.example/p/d2",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/d2.jpg",
+      "additionalImageUrls": ["https://shop.example/img/d2-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": " dresses",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash",
+        "material": "Cotton",
+        "colour": "Red"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "d3",
+      "kind": "simple",
+      "url": "https://shop.example/p/d3",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/d3.jpg",
+      "additionalImageUrls": ["https://shop.example/img/d3-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Dresses",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash",
+        "material": "Cotton",
+        "colour": "Red"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "d4",
+      "kind": "simple",
+      "url": "https://shop.example/p/d4",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/d4.jpg",
+      "additionalImageUrls": ["https://shop.example/img/d4-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": " dresses",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash",
+        "material": "Cotton"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "d5",
+      "kind": "simple",
+      "url": "https://shop.example/p/d5",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/d5.jpg",
+      "additionalImageUrls": ["https://shop.example/img/d5-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Dresses",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash",
+        "material": "Cotton"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "d6",
+      "kind": "simple",
+      "url": "https://shop.example/p/d6",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/d6.jpg",
+      "additionalImageUrls": ["https://shop.example/img/d6-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": " dresses",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "d7",
+      "kind": "simple",
+      "url": "https://shop.example/p/d7",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/d7.jpg",
+      "additionalImageUrls": ["https://shop.example/img/d7-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Dresses",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "d8",
+      "kind": "simple",
+      "url": "https://shop.example/p/d8",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/d8.jpg",
+      "additionalImageUrls": ["https://shop.example/img/d8-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": " dresses",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "d9",
+      "kind": "simple",
+      "url": "https://shop.example/p/d9",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/d9.jpg",
+      "additionalImageUrls": ["https://shop.example/img/d9-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Dresses",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "h0",
+      "kind": "simple",
+      "url": "https://shop.example/p/h0",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/h0.jpg",
+      "additionalImageUrls": ["https://shop.example/img/h0-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Hats",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash",
+        "material": "Wool"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "h1",
+      "kind": "simple",
+      "url": "https://shop.example/p/h1",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/h1.jpg",
+      "additionalImageUrls": ["https://shop.example/img/h1-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Hats",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash",
+        "material": "Wool"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "h2",
+      "kind": "simple",
+      "url": "https://shop.example/p/h2",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/h2.jpg",
+      "additionalImageUrls": ["https://shop.example/img/h2-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Hats",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash",
+        "material": "Wool"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "h3",
+      "kind": "simple",
+      "url": "https://shop.example/p/h3",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/h3.jpg",
+      "additionalImageUrls": ["https://shop.example/img/h3-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Hats",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash",
+        "material": "Wool"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "h4",
+      "kind": "simple",
+      "url": "https://shop.example/p/h4",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/h4.jpg",
+      "additionalImageUrls": ["https://shop.example/img/h4-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Hats",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash",
+        "material": "Wool"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "h5",
+      "kind": "simple",
+      "url": "https://shop.example/p/h5",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/h5.jpg",
+      "additionalImageUrls": ["https://shop.example/img/h5-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Hats",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash",
+        "material": "Wool"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "h6",
+      "kind": "simple",
+      "url": "https://shop.example/p/h6",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/h6.jpg",
+      "additionalImageUrls": ["https://shop.example/img/h6-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Hats",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash",
+        "material": "Wool"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "h7",
+      "kind": "simple",
+      "url": "https://shop.example/p/h7",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/h7.jpg",
+      "additionalImageUrls": ["https://shop.example/img/h7-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Hats",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash",
+        "material": "Wool"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "h8",
+      "kind": "simple",
+      "url": "https://shop.example/p/h8",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/h8.jpg",
+      "additionalImageUrls": ["https://shop.example/img/h8-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Hats",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Hand wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "s0",
+      "kind": "simple",
+      "url": "https://shop.example/p/s0",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/s0.jpg",
+      "additionalImageUrls": ["https://shop.example/img/s0-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shoes",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Wipe clean",
+        "Colour": "Black",
+        "Size": "42"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "s1",
+      "kind": "simple",
+      "url": "https://shop.example/p/s1",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/s1.jpg",
+      "additionalImageUrls": ["https://shop.example/img/s1-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shoes",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Wipe clean",
+        "color": "Brown",
+        "Size": "42"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "s2",
+      "kind": "simple",
+      "url": "https://shop.example/p/s2",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/s2.jpg",
+      "additionalImageUrls": ["https://shop.example/img/s2-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shoes",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Wipe clean",
+        "Colour": "Black",
+        "Size": "42"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "s3",
+      "kind": "simple",
+      "url": "https://shop.example/p/s3",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/s3.jpg",
+      "additionalImageUrls": ["https://shop.example/img/s3-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shoes",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Wipe clean",
+        "color": "Brown",
+        "Size": "42"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "s4",
+      "kind": "simple",
+      "url": "https://shop.example/p/s4",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/s4.jpg",
+      "additionalImageUrls": ["https://shop.example/img/s4-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shoes",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Wipe clean",
+        "Colour": "Black",
+        "Size": "42"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "s5",
+      "kind": "simple",
+      "url": "https://shop.example/p/s5",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/s5.jpg",
+      "additionalImageUrls": ["https://shop.example/img/s5-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shoes",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Wipe clean",
+        "color": "Brown"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "s6",
+      "kind": "simple",
+      "url": "https://shop.example/p/s6",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/s6.jpg",
+      "additionalImageUrls": ["https://shop.example/img/s6-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shoes",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Wipe clean",
+        "Colour": "Black"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "s7",
+      "kind": "simple",
+      "url": "https://shop.example/p/s7",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/s7.jpg",
+      "additionalImageUrls": ["https://shop.example/img/s7-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shoes",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Wipe clean",
+        "color": "Brown"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "s8",
+      "kind": "simple",
+      "url": "https://shop.example/p/s8",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/s8.jpg",
+      "additionalImageUrls": ["https://shop.example/img/s8-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shoes",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Wipe clean",
+        "Colour": "Black"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    },
+    {
+      "id": "s9",
+      "kind": "simple",
+      "url": "https://shop.example/p/s9",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/s9.jpg",
+      "additionalImageUrls": ["https://shop.example/img/s9-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shoes",
+      "attributes": {
+        "fit": "Regular",
+        "pattern": "Plain",
+        "care": "Wipe clean"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    }
+  ],
+  "expected": {
+    "products": {
+      "d0": {
+        "statuses": {
+          "attr_material": "pass",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "d1": {
+        "statuses": {
+          "attr_material": "pass",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "d2": {
+        "statuses": {
+          "attr_material": "pass",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "d3": {
+        "statuses": {
+          "attr_material": "pass",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "d4": {
+        "statuses": {
+          "attr_material": "pass",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "d5": {
+        "statuses": {
+          "attr_material": "pass",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "d6": {
+        "statuses": {
+          "attr_material": "attention",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "d7": {
+        "statuses": {
+          "attr_material": "attention",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "d8": {
+        "statuses": {
+          "attr_material": "attention",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "d9": {
+        "statuses": {
+          "attr_material": "attention",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "h0": {
+        "statuses": {
+          "attr_material": "na",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "h1": {
+        "statuses": {
+          "attr_material": "na",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "h2": {
+        "statuses": {
+          "attr_material": "na",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "h3": {
+        "statuses": {
+          "attr_material": "na",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "h4": {
+        "statuses": {
+          "attr_material": "na",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "h5": {
+        "statuses": {
+          "attr_material": "na",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "h6": {
+        "statuses": {
+          "attr_material": "na",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "h7": {
+        "statuses": {
+          "attr_material": "na",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "h8": {
+        "statuses": {
+          "attr_material": "na",
+          "attr_color": "na",
+          "attr_size": "na"
+        }
+      },
+      "s0": {
+        "statuses": {
+          "attr_color": "pass",
+          "attr_size": "pass",
+          "attr_material": "na"
+        }
+      },
+      "s1": {
+        "statuses": {
+          "attr_color": "pass",
+          "attr_size": "pass",
+          "attr_material": "na"
+        }
+      },
+      "s2": {
+        "statuses": {
+          "attr_color": "pass",
+          "attr_size": "pass",
+          "attr_material": "na"
+        }
+      },
+      "s3": {
+        "statuses": {
+          "attr_color": "pass",
+          "attr_size": "pass",
+          "attr_material": "na"
+        }
+      },
+      "s4": {
+        "statuses": {
+          "attr_color": "pass",
+          "attr_size": "pass",
+          "attr_material": "na"
+        }
+      },
+      "s5": {
+        "statuses": {
+          "attr_color": "pass",
+          "attr_size": "attention",
+          "attr_material": "na"
+        }
+      },
+      "s6": {
+        "statuses": {
+          "attr_color": "pass",
+          "attr_size": "attention",
+          "attr_material": "na"
+        }
+      },
+      "s7": {
+        "statuses": {
+          "attr_color": "pass",
+          "attr_size": "attention",
+          "attr_material": "na"
+        }
+      },
+      "s8": {
+        "statuses": {
+          "attr_color": "pass",
+          "attr_size": "attention",
+          "attr_material": "na"
+        }
+      },
+      "s9": {
+        "statuses": {
+          "attr_color": "attention",
+          "attr_size": "attention",
+          "attr_material": "na"
+        }
+      }
+    },
+    "catalog": {
+      "products": 29,
+      "items": 29,
+      "issues": {
+        "attr_material": {
+          "items": 4,
+          "products": 4,
+          "unknownItems": 0
+        },
+        "attr_color": {
+          "items": 1,
+          "products": 1,
+          "unknownItems": 0
+        },
+        "attr_size": {
+          "items": 5,
+          "products": 5,
+          "unknownItems": 0
+        }
+      }
+    }
+  }
+}

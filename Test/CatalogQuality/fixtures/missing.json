@@ -1,0 +1,78 @@
+{
+  "name": "missing",
+  "description": "Every field read and empty: spec rules fail, useful rules need attention, dependent rules are skipped.",
+  "products": [
+    {
+      "id": "m1",
+      "kind": "simple",
+      "title": "",
+      "description": null,
+      "shortDescription": null,
+      "price": null,
+      "currency": null,
+      "availability": null,
+      "imageUrl": null,
+      "additionalImageUrls": [],
+      "brand": null,
+      "gtin": null,
+      "mpn": null,
+      "category": null,
+      "attributes": {},
+      "variationAttributes": null,
+      "physical": true,
+      "length": null,
+      "width": null,
+      "height": null,
+      "weight": null
+    }
+  ],
+  "expected": {
+    "products": {
+      "m1": {
+        "statuses": {
+          "title_present": "fail",
+          "title_length": "na",
+          "description_present": "fail",
+          "description_length": "na",
+          "description_not_title": "na",
+          "short_description": "attention",
+          "price_present": "fail",
+          "currency_present": "fail",
+          "availability_present": "fail",
+          "image_main": "fail",
+          "images_additional": "attention",
+          "brand_present": "fail",
+          "gtin_valid": "na",
+          "identifier_present": "attention",
+          "category_present": "attention",
+          "attr_color": "na",
+          "attr_size": "na",
+          "attr_material": "na",
+          "dimensions": "attention",
+          "weight": "attention",
+          "variant_grouped": "na",
+          "variant_any_value": "na",
+          "rich_attributes": "na"
+        },
+        "score": 12
+      }
+    },
+    "catalog": {
+      "score": 12,
+      "products": 1,
+      "items": 1,
+      "issues": {
+        "brand_present": {
+          "items": 1,
+          "products": 1,
+          "unknownItems": 0
+        },
+        "gtin_valid": {
+          "items": 0,
+          "products": 0,
+          "unknownItems": 0
+        }
+      }
+    }
+  }
+}

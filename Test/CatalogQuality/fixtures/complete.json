@@ -1,0 +1,74 @@
+{
+  "name": "complete",
+  "description": "A simple product with every field filled scores 100.",
+  "products": [
+    {
+      "id": "c1",
+      "kind": "simple",
+      "url": "https://shop.example/p/c1",
+      "title": "Linen shirt",
+      "description": "A breathable linen shirt with a relaxed fit and mother-of-pearl buttons.",
+      "shortDescription": "Breathable linen shirt.",
+      "price": "49.00",
+      "currency": "USD",
+      "availability": "in_stock",
+      "imageUrl": "https://shop.example/img/c1.jpg",
+      "additionalImageUrls": ["https://shop.example/img/c1-b.jpg"],
+      "brand": "Example Co",
+      "gtin": "4006381333931",
+      "mpn": "LS-01",
+      "category": "Shirts",
+      "attributes": {
+        "Colour": "Blue",
+        "size": "M",
+        "material": "Linen",
+        "fit": "Relaxed",
+        "pattern": "Plain",
+        "care": "Machine wash"
+      },
+      "physical": true,
+      "length": "30",
+      "width": "20",
+      "height": "2",
+      "weight": "0.3"
+    }
+  ],
+  "expected": {
+    "products": {
+      "c1": {
+        "statuses": {
+          "title_present": "pass",
+          "title_length": "pass",
+          "description_present": "pass",
+          "description_length": "pass",
+          "description_not_title": "pass",
+          "short_description": "pass",
+          "price_present": "pass",
+          "currency_present": "pass",
+          "availability_present": "pass",
+          "image_main": "pass",
+          "images_additional": "pass",
+          "brand_present": "pass",
+          "gtin_valid": "pass",
+          "identifier_present": "pass",
+          "category_present": "pass",
+          "attr_color": "na",
+          "attr_size": "na",
+          "attr_material": "na",
+          "dimensions": "pass",
+          "weight": "pass",
+          "variant_grouped": "na",
+          "variant_any_value": "na",
+          "rich_attributes": "pass"
+        },
+        "score": 100
+      }
+    },
+    "catalog": {
+      "score": 100,
+      "products": 1,
+      "items": 1,
+      "scoredProducts": 1
+    }
+  }
+}

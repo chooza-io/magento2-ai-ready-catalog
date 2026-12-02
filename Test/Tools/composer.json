@@ -1,0 +1,20 @@
+{
+  "name": "chooza/module-ai-ready-catalog-tools",
+  "description": "Dev tools for the module's own checks (phpcs with the Magento Coding Standard, PHPUnit). Not part of the module.",
+  "type": "project",
+  "license": "OSL-3.0",
+  "require-dev": {
+    "magento/magento-coding-standard": "^42",
+    "phpunit/phpunit": "^10.5"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    },
+    "sort-packages": true
+  },
+  "scripts": {
+    "post-install-cmd": "phpcs --config-set installed_paths ../../magento/magento-coding-standard,../../magento/php-compatibility-fork,../../phpcsstandards/phpcsutils",
+    "post-update-cmd": "phpcs --config-set installed_paths ../../magento/magento-coding-standard,../../magento/php-compatibility-fork,../../phpcsstandards/phpcsutils"
+  }
+}
