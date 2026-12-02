@@ -40,6 +40,8 @@ require $root . '/app/bootstrap.php';
 $bootstrap = Bootstrap::create(BP, $_SERVER);
 $om = $bootstrap->getObjectManager();
 $om->get(State::class)->setAreaCode('adminhtml');
+// Admin scope (store 0): names saved here are the ones the product import looks categories up by.
+$om->get(\Magento\Store\Model\StoreManagerInterface::class)->setCurrentStore(0);
 
 $catalog = json_decode((string) gzdecode((string) file_get_contents($catalogFile)), true);
 $products = $catalog['products'];
@@ -96,6 +98,19 @@ foreach ($categoryNames as $lang => $names) {
         $category->setName($name)->setUrlKey('syn-' . $lang . '-' . $index)->setIsActive(true)
             ->setIncludeInMenu(true)->setParentId($rootId)->setPath('1/' . $rootId);
         $categoryRepository->save($category);
+    }
+}
+// The import finds a category by its admin-scope name; check that is what was saved.
+foreach ($categoryNames as $lang => $names) {
+    $rootId = $languages[$lang]['rootId'];
+    foreach (array_keys($names) as $name) {
+        $found = $om->create(\Magento\Catalog\Model\Category::class)->getCollection()->setStoreId(0)
+            ->addAttributeToFilter('name', $name)->addAttributeToFilter('parent_id', $rootId)->getFirstItem();
+        if (!$found->getId()) {
+            fwrite(STDERR, 'Category "' . $name . '" (' . $lang . ") has no admin-scope name under its root.
+");
+            exit(1);
+        }
     }
 }
 
@@ -159,14 +174,11 @@ foreach ($values as $code => $labels) {
     }
 }
 
-// --- Images: tiny PNGs in the import folders -----------------------------------------------
-// 2.4.7+ read import images from pub/media/import; 2.4.6 from var/import/images.
+// --- Images: tiny PNGs in the import folder (pub/media/import) -------------------------------
 $media = $om->get(Filesystem::class)->getDirectoryWrite(DirectoryList::MEDIA);
-$varImages = $om->get(Filesystem::class)->getDirectoryWrite(DirectoryList::VAR_DIR);
 $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==');
 for ($i = 0; $i < 4; $i++) {
     $media->writeFile("import/chooza-ci-$i.png", $png);
-    $varImages->writeFile("import/images/chooza-ci-$i.png", $png);
 }
 
 // --- The import file ------------------------------------------------------------------------
@@ -293,6 +305,11 @@ $import->invalidateIndex();
 if ($import->getErrorAggregator()->getErrorsCount() > 0) {
     foreach (array_slice($import->getErrorAggregator()->getAllErrors(), 0, 30) as $error) {
         fwrite(STDERR, sprintf("row %s: %s\n", $error->getRowNumber(), $error->getErrorMessage()));
+    }
+    // Magento logs the cause (e.g. why an image was refused) rather than returning it.
+    $log = $root . '/var/log/exception.log';
+    if (is_file($log)) {
+        fwrite(STDERR, "--- end of var/log/exception.log ---\n" . implode('', array_slice((array) file($log), -40)));
     }
     exit(1);
 }
