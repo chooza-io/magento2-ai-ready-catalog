@@ -17,7 +17,14 @@ mysql_args=("$@")
 failures=0
 
 ok() { echo "ok   $1"; }
-fail() { echo "FAIL $1"; failures=$((failures + 1)); }
+fail() {
+  echo "FAIL $1"
+  failures=$((failures + 1))
+  # Magento shows a generic error page; the cause is in its report and exception log.
+  report=$(ls -t var/report/* 2>/dev/null | head -1)
+  if [ -n "$report" ]; then echo "--- $report"; head -c 3000 "$report"; echo; fi
+  if [ -f var/log/exception.log ]; then echo "--- var/log/exception.log"; tail -c 3000 var/log/exception.log; echo; fi
+}
 turn_on() { bin/magento config:set chooza_arc/llms/enabled 1 2>&1; }
 turn_off() { bin/magento config:set chooza_arc/llms/enabled 0 > /dev/null 2>&1; }
 nginx_snippet() {
@@ -78,7 +85,9 @@ turn_off
 bin/magento config:set --scope=stores --scope-code=syn_en web/unsecure/base_url "$site/shop/" > /dev/null
 conflicts=$(bin/magento chooza:arc:llms --store=syn_en | php -r '$j = json_decode(stream_get_contents(STDIN), true); echo implode(",", array_keys($j["conflicts"]));')
 if echo "$conflicts" | grep -q subfolder; then ok "subfolder store view: reported"; else fail "subfolder: $conflicts"; fi
-bin/magento config:delete --scope=stores --scope-code=syn_en web/unsecure/base_url > /dev/null
+# (Magento has no config:delete: remove the row, then clear the config cache.)
+mysql "${mysql_args[@]}" -e "DELETE c FROM core_config_data c JOIN store s ON s.store_id = c.scope_id WHERE c.scope = 'stores' AND s.code = 'syn_en' AND c.path = 'web/unsecure/base_url';"
+bin/magento cache:clean config > /dev/null
 
 # 8. On, then a file appears: ours steps down (the file answers, not us).
 turn_on > /dev/null
