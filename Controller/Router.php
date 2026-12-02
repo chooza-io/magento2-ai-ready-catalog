@@ -62,6 +62,11 @@ class Router implements RouterInterface
         if (trim((string) $request->getPathInfo(), '/') !== 'llms.txt') {
             return null;
         }
+        // Already forwarded to our controller: the path is still llms.txt, so without this the
+        // router matches on every pass ("Front controller reached 100 router match iterations").
+        if ($request->getModuleName() === 'chooza_arc') {
+            return null;
+        }
         $store = $this->storeManager->getStore();
         if (!$this->llms->isEnabled((int) $store->getId()) || $this->llms->conflicts($store, false) !== []) {
             return null;
