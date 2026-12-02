@@ -36,6 +36,25 @@ class Feed implements ArgumentInterface
         'variation_any' => 'A variation option set to "Any"',
     ];
 
+    /** How to fix each reason (never by filling in a placeholder). */
+    public const FIXES = [
+        'no_title' => 'Give each product a name.',
+        'title_too_long' => 'Shorten product names to 150 characters or fewer.',
+        'no_description' => 'Add a description to each product.',
+        'description_too_long' => 'Shorten descriptions to 5,000 characters or fewer.',
+        'no_link' => 'Check that the product is visible in the catalog and has a URL key.',
+        'no_brand' => 'Fill in a brand attribute on your products, or choose the attribute that holds '
+            . 'your brands in the settings (Where brand, GTIN and MPN come from).',
+        'no_seller_name' => 'Enter a seller name in the feed settings.',
+        'no_image' => 'Set a base image on each product.',
+        'no_availability' => 'Set a stock status on each product.',
+        'no_currency' => 'Check the store view\'s currency (Stores › Configuration › General › Currency Setup).',
+        'no_price' => 'Set a price above zero.',
+        'no_target_countries' => 'Enter target countries in the feed settings.',
+        'no_store_country' => 'Enter your store country in the feed settings.',
+        'variation_any' => 'Set each variation\'s options to exact values.',
+    ];
+
     /**
      * @var Builder
      */
@@ -76,5 +95,29 @@ class Feed implements ArgumentInterface
             ];
         }
         return $out;
+    }
+
+    /**
+     * When most rows are left out: the main reason, its row count and how to fix it.
+     *
+     * @param array $status A store view's feed status.
+     * @return array|null reason, count, excluded, total; null when most rows are in the feed.
+     */
+    public function lead(array $status): ?array
+    {
+        $reasons = (array) ($status['reasons'] ?? []);
+        $excluded = (int) ($status['excluded'] ?? 0);
+        $rows = (int) ($status['rows'] ?? 0);
+        if ($reasons === [] || $excluded <= $rows) {
+            return null;
+        }
+        arsort($reasons);
+        $main = (string) array_key_first($reasons);
+        return [
+            'reason' => $main,
+            'count' => (int) $reasons[$main],
+            'excluded' => $excluded,
+            'total' => $excluded + $rows,
+        ];
     }
 }

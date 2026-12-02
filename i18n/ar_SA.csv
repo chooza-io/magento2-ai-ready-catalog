@@ -190,3 +190,20 @@ New feed address,عنوان جديد للخلاصة
 "Anyone with this address can download the feed. If you shared it by mistake, get a new address: the old one stops working.",يمكن لأي شخص لديه هذا العنوان تنزيل الخلاصة. إن شاركته عن طريق الخطأ، فاحصل على عنوان جديد: سيتوقف العنوان القديم عن العمل.
 The feed has a new address. The old address no longer works.,للخلاصة عنوان جديد. العنوان القديم لم يعد يعمل.
 That store view no longer exists.,عرض المتجر هذا لم يعد موجودًا.
+Give each product a name.,أعطِ كل منتج اسمًا.
+Shorten product names to 150 characters or fewer.,اختصر أسماء المنتجات إلى 150 حرفًا أو أقل.
+Add a description to each product.,أضف وصفًا لكل منتج.
+"Shorten descriptions to 5,000 characters or fewer.","اختصر الأوصاف إلى 5,000 حرف أو أقل."
+Check that the product is visible in the catalog and has a URL key.,تحقّق من أن المنتج ظاهر في الكتالوج وله مفتاح URL.
+"Fill in a brand attribute on your products, or choose the attribute that holds your brands in the settings (Where brand, GTIN and MPN come from).",املأ سمة العلامة التجارية في منتجاتك، أو اختر في الإعدادات السمة التي تحمل علاماتك التجارية (مصدر العلامة التجارية وGTIN وMPN).
+Enter a seller name in the feed settings.,أدخل اسم البائع في إعدادات الخلاصة.
+Set a base image on each product.,عيّن صورة أساسية لكل منتج.
+Set a stock status on each product.,عيّن حالة المخزون لكل منتج.
+Check the store view's currency (Stores › Configuration › General › Currency Setup).,تحقّق من عملة عرض المتجر (المتاجر › الإعدادات › عام › إعداد العملة).
+Set a price above zero.,عيّن سعرًا أكبر من صفر.
+Enter target countries in the feed settings.,أدخل البلدان المستهدفة في إعدادات الخلاصة.
+Enter your store country in the feed settings.,أدخل بلد متجرك في إعدادات الخلاصة.
+Set each variation's options to exact values.,عيّن خيارات كل متغيّر بقيم محددة.
+Most rows are left out. The main reason: %1 (%2 of %3 rows).,معظم الصفوف مستبعدة. السبب الرئيسي: %1 (%2 من %3 صفًا).
+Every reason is listed below.,جميع الأسباب مذكورة أدناه.
+How to fix,طريقة الإصلاح

@@ -11,6 +11,7 @@
 /** @var \Chooza\AiReadyCatalog\ViewModel\Feed $feed */
 $feed = $block->getData('view_model');
 $reasons = \Chooza\AiReadyCatalog\ViewModel\Feed::REASONS;
+$fixes = \Chooza\AiReadyCatalog\ViewModel\Feed::FIXES;
 ?>
 <div class="chooza-arc">
     <div class="message message-notice" dir="auto">
@@ -38,6 +39,19 @@ $reasons = \Chooza\AiReadyCatalog\ViewModel\Feed::REASONS;
                     'Not built yet: the feed is built by Magento\'s cron, every day and after product changes.'
                 )) ?></p>
             <?php else: ?>
+                <?php $lead = $feed->lead($status); ?>
+                <?php if ($lead !== null): ?>
+                    <div class="message message-warning" dir="auto">
+                        <strong><?= $escaper->escapeHtml(__(
+                            'Most rows are left out. The main reason: %1 (%2 of %3 rows).',
+                            __($reasons[$lead['reason']] ?? $lead['reason']),
+                            $lead['count'],
+                            $lead['total']
+                        )) ?></strong>
+                        <?= $escaper->escapeHtml(__($fixes[$lead['reason']] ?? '')) ?>
+                        <?= $escaper->escapeHtml(__('Every reason is listed below.')) ?>
+                    </div>
+                <?php endif; ?>
                 <p dir="auto">
                     <?= $escaper->escapeHtml(__(
                         '%1 rows in the feed, %2 left out. Built',
@@ -79,6 +93,7 @@ $reasons = \Chooza\AiReadyCatalog\ViewModel\Feed::REASONS;
                                 <th class="data-grid-th" dir="auto">
                                     <?= $escaper->escapeHtml(__('Why rows are left out')) ?></th>
                                 <th class="data-grid-th" dir="auto"><?= $escaper->escapeHtml(__('Rows')) ?></th>
+                                <th class="data-grid-th" dir="auto"><?= $escaper->escapeHtml(__('How to fix')) ?></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -86,6 +101,7 @@ $reasons = \Chooza\AiReadyCatalog\ViewModel\Feed::REASONS;
                                 <tr>
                                     <td dir="auto"><?= $escaper->escapeHtml(__($reasons[$code] ?? $code)) ?></td>
                                     <td><?= (int) $count ?></td>
+                                    <td dir="auto"><?= $escaper->escapeHtml(__($fixes[$code] ?? '')) ?></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>

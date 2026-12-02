@@ -222,6 +222,9 @@ jobs:
         run: |
           bin/magento chooza:arc:feed > ../feed.json
           php ../module/Test/Ci/feed-check.php "$PWD" ../feed.json ../report.json
+      - name: Which products are read (disabled, not visible, other website)
+        working-directory: magento
+        run: php ../module/Test/Ci/visibility.php "$PWD"
       - name: Public feed address (over HTTP)
         working-directory: magento
         run: php ../module/Test/Ci/feed-public.php "$PWD" http://localhost

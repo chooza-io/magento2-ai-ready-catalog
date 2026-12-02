@@ -190,3 +190,20 @@ New feed address,New feed address
 "Anyone with this address can download the feed. If you shared it by mistake, get a new address: the old one stops working.","Anyone with this address can download the feed. If you shared it by mistake, get a new address: the old one stops working."
 The feed has a new address. The old address no longer works.,The feed has a new address. The old address no longer works.
 That store view no longer exists.,That store view no longer exists.
+Give each product a name.,Give each product a name.
+Shorten product names to 150 characters or fewer.,Shorten product names to 150 characters or fewer.
+Add a description to each product.,Add a description to each product.
+"Shorten descriptions to 5,000 characters or fewer.","Shorten descriptions to 5,000 characters or fewer."
+Check that the product is visible in the catalog and has a URL key.,Check that the product is visible in the catalog and has a URL key.
+"Fill in a brand attribute on your products, or choose the attribute that holds your brands in the settings (Where brand, GTIN and MPN come from).","Fill in a brand attribute on your products, or choose the attribute that holds your brands in the settings (Where brand, GTIN and MPN come from)."
+Enter a seller name in the feed settings.,Enter a seller name in the feed settings.
+Set a base image on each product.,Set a base image on each product.
+Set a stock status on each product.,Set a stock status on each product.
+Check the store view's currency (Stores › Configuration › General › Currency Setup).,Check the store view's currency (Stores › Configuration › General › Currency Setup).
+Set a price above zero.,Set a price above zero.
+Enter target countries in the feed settings.,Enter target countries in the feed settings.
+Enter your store country in the feed settings.,Enter your store country in the feed settings.
+Set each variation's options to exact values.,Set each variation's options to exact values.
+Most rows are left out. The main reason: %1 (%2 of %3 rows).,Most rows are left out. The main reason: %1 (%2 of %3 rows).
+Every reason is listed below.,Every reason is listed below.
+How to fix,How to fix
