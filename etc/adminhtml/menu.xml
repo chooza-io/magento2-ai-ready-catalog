@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * AI-Ready Catalog by Chooza.
+ * Chooza AI-Ready Catalog.
  *
  * @copyright Chooza
  * @license   https://opensource.org/license/osl-3-0 OSL-3.0
@@ -9,7 +9,7 @@
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
     <menu>
-        <add id="Chooza_AiReadyCatalog::top" title="AI-Ready Catalog by Chooza" translate="title" module="Chooza_AiReadyCatalog"
+        <add id="Chooza_AiReadyCatalog::top" title="Chooza AI-Ready Catalog" translate="title" module="Chooza_AiReadyCatalog"
              sortOrder="90" parent="Magento_Catalog::catalog" resource="Chooza_AiReadyCatalog::top"/>
         <add id="Chooza_AiReadyCatalog::report" title="Product data report" translate="title" module="Chooza_AiReadyCatalog"
              sortOrder="10" parent="Chooza_AiReadyCatalog::top" action="chooza_arc/report/index" resource="Chooza_AiReadyCatalog::report"/>

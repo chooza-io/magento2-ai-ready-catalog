@@ -1,6 +1,6 @@
 <?php
 /**
- * AI-Ready Catalog by Chooza.
+ * Chooza AI-Ready Catalog.
  *
  * @copyright Chooza
  * @license   https://opensource.org/license/osl-3-0 OSL-3.0
@@ -10,10 +10,12 @@ declare(strict_types=1);
 namespace Chooza\AiReadyCatalog\Model;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Framework\App\DeploymentConfig;
+use Magento\Framework\App\State;
 use Magento\Store\Model\ScopeInterface;
 
 /**
- * The module's settings (Stores › Configuration › Catalog › AI-Ready Catalog by Chooza).
+ * The module's settings (Stores › Configuration › Catalog › Chooza AI-Ready Catalog).
  */
 class Config
 {
@@ -28,7 +30,11 @@ class Config
     public const LLMS_CATEGORIES = 'chooza_arc/llms/categories';
     public const LLMS_PAGES = 'chooza_arc/llms/pages';
     public const CONNECT_STORE = 'chooza_arc/connect/store_id';
-    /** Chooza's address. Only a test setup changes it (app/etc/env.php), never the admin. */
+    /** Chooza's address: https://chooza.io. */
+    public const CHOOZA = 'https://chooza.io';
+    /** Override in app/etc/env.php: 'chooza_arc' => ['api_base' => ...] (a test setup). */
+    public const ENV_API_BASE = 'chooza_arc/api_base';
+    /** Override in the database, used in developer mode only. */
     public const API_BASE = 'chooza_arc/connect/api_base';
 
     /**
@@ -37,11 +43,25 @@ class Config
     private $scopeConfig;
 
     /**
-     * @param ScopeConfigInterface $scopeConfig Magento's configuration.
+     * @var DeploymentConfig
      */
-    public function __construct(ScopeConfigInterface $scopeConfig)
+    private $deploymentConfig;
+
+    /**
+     * @var State
+     */
+    private $appState;
+
+    /**
+     * @param ScopeConfigInterface $scopeConfig Magento's configuration.
+     * @param DeploymentConfig $deploymentConfig app/etc/env.php.
+     * @param State $appState Application mode.
+     */
+    public function __construct(ScopeConfigInterface $scopeConfig, DeploymentConfig $deploymentConfig, State $appState)
     {
         $this->scopeConfig = $scopeConfig;
+        $this->deploymentConfig = $deploymentConfig;
+        $this->appState = $appState;
     }
 
     /**
@@ -94,14 +114,41 @@ class Config
     }
 
     /**
-     * Chooza's address, without a trailing slash.
+     * Chooza's address, without a trailing slash: https://chooza.io. Only app/etc/env.php can
+     * point it elsewhere (a test setup), or the database in developer mode; a database value
+     * on a live store (an admin, a script, a leaked database) is ignored, so signed product
+     * data and the Connect redirect can't be sent to another host.
      *
      * @return string
      */
     public function apiBase(): string
     {
-        $base = trim((string) $this->scopeConfig->getValue(self::API_BASE));
-        return rtrim($base !== '' ? $base : 'https://chooza.io', '/');
+        $env = trim((string) $this->deploymentConfig->get(self::ENV_API_BASE));
+        if ($this->isHttpUrl($env)) {
+            return rtrim($env, '/');
+        }
+        if ($this->appState->getMode() === State::MODE_DEVELOPER) {
+            $base = trim((string) $this->scopeConfig->getValue(self::API_BASE));
+            if ($this->isHttpUrl($base)) {
+                return rtrim($base, '/');
+            }
+        }
+        return self::CHOOZA;
+    }
+
+    /**
+     * Whether a value is an http(s) address with a host.
+     *
+     * @param string $value The value.
+     * @return bool
+     */
+    private function isHttpUrl(string $value): bool
+    {
+        // phpcs:ignore Magento2.Functions.DiscouragedFunction -- parsing an address, no I/O.
+        $parts = $value === '' ? false : parse_url($value);
+        return is_array($parts)
+            && in_array($parts['scheme'] ?? '', ['http', 'https'], true)
+            && ($parts['host'] ?? '') !== '';
     }
 
     /**

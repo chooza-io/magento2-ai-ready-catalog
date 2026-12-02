@@ -1,6 +1,6 @@
 <?php
 /**
- * AI-Ready Catalog by Chooza.
+ * Chooza AI-Ready Catalog.
  *
  * @copyright Chooza
  * @license   https://opensource.org/license/osl-3-0 OSL-3.0
@@ -89,9 +89,12 @@ class LlmsStatus extends Field
             }
             $html .= '</li>';
         }
-        $html .= '</ul><p><a class="action-secondary" href="'
-            . $escaper->escapeUrl($this->getUrl('chooza_arc/llms/check'))
-            . '">' . $escaper->escapeHtml(__('Check for another llms.txt again')) . '</a></p>';
+        // A POST with the form key (it makes requests and saves the result); this block sits
+        // inside the configuration form, so the button posts a form of its own.
+        $init = ['Chooza_AiReadyCatalog/js/post-button' => ['url' => $this->getUrl('chooza_arc/llms/check')]];
+        $html .= '</ul><p><button type="button" class="action-secondary" data-mage-init="'
+            . $escaper->escapeHtmlAttr((string) json_encode($init)) . '">'
+            . $escaper->escapeHtml(__('Check for another llms.txt again')) . '</button></p>';
         return $html;
     }
 }

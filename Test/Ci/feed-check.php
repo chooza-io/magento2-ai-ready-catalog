@@ -1,6 +1,6 @@
 <?php
 /**
- * AI-Ready Catalog by Chooza.
+ * Chooza AI-Ready Catalog.
  *
  * CI only: every row of the built feeds checked against the OpenAI product feed spec
  * (developers.openai.com/commerce/specs/file-upload/products), written out again here
@@ -16,6 +16,11 @@
 declare(strict_types=1);
 
 // phpcs:disable -- CI script run from the command line, never loaded by Magento.
+
+// Command line only: never run from a web request, even if vendor/ is reachable.
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
 
 [, $root, $feedFile, $reportFile] = $argv + [null, null, null, null];
 $status = json_decode((string) file_get_contents($feedFile), true);

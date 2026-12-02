@@ -1,6 +1,6 @@
 <?php
 /**
- * AI-Ready Catalog by Chooza.
+ * Chooza AI-Ready Catalog.
  *
  * @copyright Chooza
  * @license   https://opensource.org/license/osl-3-0 OSL-3.0
@@ -54,8 +54,23 @@ $reasons = \Chooza\AiReadyCatalog\ViewModel\Feed::REASONS;
                         <?= $escaper->escapeHtml(__('Download the JSONL file')) ?></a>
                 </p>
                 <?php if ((string) $status['url'] !== ''): ?>
-                    <p dir="auto"><?= $escaper->escapeHtml(__('Feed address (to give to OpenAI):')) ?>
-                        <bdi><code><?= $escaper->escapeHtml((string) $status['url']) ?></code></bdi></p>
+                    <form method="post" action="<?= $escaper->escapeUrl($block->getUrl(
+                        'chooza_arc/feed/regenerate',
+                        ['store' => $store['id']]
+                    )) ?>">
+                        <input type="hidden" name="form_key"
+                               value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+                        <p dir="auto"><?= $escaper->escapeHtml(__('Feed address (to give to OpenAI):')) ?>
+                            <bdi><code><?= $escaper->escapeHtml((string) $status['url']) ?></code></bdi>
+                            · <?php $newLabel = __('New feed address'); ?>
+                            <button type="submit" class="action-secondary">
+                                <?= $escaper->escapeHtml($newLabel) ?></button>
+                        </p>
+                        <p class="note" dir="auto"><?= $escaper->escapeHtml(__(
+                            'Anyone with this address can download the feed. If you shared it by mistake, '
+                            . 'get a new address: the old one stops working.'
+                        )) ?></p>
+                    </form>
                 <?php endif; ?>
                 <?php if (!empty($status['reasons'])): ?>
                     <table class="data-grid">

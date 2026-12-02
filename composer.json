@@ -1,6 +1,6 @@
 {
   "name": "chooza/module-ai-ready-catalog",
-  "description": "AI-Ready Catalog by Chooza: a product data report, a product feed in OpenAI's format and an optional llms.txt for Magento 2.",
+  "description": "Chooza AI-Ready Catalog: a product data report, a product feed in OpenAI's format and an optional llms.txt for Magento 2.",
   "type": "magento2-module",
   "license": "OSL-3.0",
   "keywords": [

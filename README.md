@@ -6,7 +6,7 @@ This is the `next` branch: work in progress, published so its tests run in publi
 
 <!-- /pre-release -->
 
-# AI-Ready Catalog by Chooza for Magento 2
+# Chooza AI-Ready Catalog for Magento 2
 
 A free Magento 2 module that checks your product data for AI shopping tools and builds a product feed in OpenAI's format for ChatGPT.
 
@@ -33,6 +33,12 @@ composer require chooza/module-ai-ready-catalog
 bin/magento module:enable Chooza_AiReadyCatalog
 bin/magento setup:upgrade
 ```
+
+## Uninstalling
+
+Installed with Composer, remove it with `bin/magento module:uninstall Chooza_AiReadyCatalog`. That disconnects your store from Chooza if it is connected (your products there are hidden and kept; disconnect with deletion first, on the Connect page, to remove them) and removes everything the module created: its tables, settings and saved state, queued and scheduled jobs, grid bookmarks and the feed files in `var/chooza_arc` and `pub/media/chooza_arc`.
+
+Installed by copying files into `app/code`, Magento doesn't run the module's uninstall. Disconnect first on the Connect page, then run `bin/magento module:disable Chooza_AiReadyCatalog`, delete `app/code/Chooza/AiReadyCatalog`, and remove the module's data by hand: the tables `chooza_arc_item`, `chooza_arc_issue` and `chooza_arc_product`, the `core_config_data` rows whose path starts with `chooza_arc/`, the `flag` rows whose code starts with `chooza_arc_`, and the two folders above.
 
 ## Development
 

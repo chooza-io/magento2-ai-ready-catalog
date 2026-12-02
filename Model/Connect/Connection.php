@@ -1,6 +1,6 @@
 <?php
 /**
- * AI-Ready Catalog by Chooza.
+ * Chooza AI-Ready Catalog.
  *
  * @copyright Chooza
  * @license   https://opensource.org/license/osl-3-0 OSL-3.0
@@ -165,9 +165,16 @@ class Connection
         if ($pending === null || !hash_equals((string) $pending['state'], $state)) {
             return false;
         }
-        if (!preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/', $connectionId)) {
+        $signed = (string) ($pending['signed'] ?? '');
+        // The domain check signed for one connection: the one coming back must be that one.
+        if (!preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/', $connectionId)
+            || ($signed !== '' && !hash_equals($signed, $connectionId))
+        ) {
+            $this->flags->deleteFlag(self::PENDING_FLAG);
             return false;
         }
+        // Verified only if this store signed the domain check for this connection.
+        $verified = $verified && $signed !== '';
         $this->flags->saveFlag(self::KEYS_FLAG, ['public' => $pending['public'], 'secret' => $pending['secret']]);
         $this->flags->deleteFlag(self::PENDING_FLAG);
         $this->saveState([
@@ -222,7 +229,8 @@ class Connection
     /**
      * Signs Chooza's domain-check challenge.
      *
-     * Only during a connect we started (30 minutes), or for our own live connection.
+     * Only during a connect we started (30 minutes, and for one connection only: the first
+     * one asked about), or for our own live connection.
      *
      * @param string $connectionId Connection id.
      * @param string $challenge Challenge.
@@ -233,8 +241,19 @@ class Connection
         $secret = null;
         $pending = $this->pending();
         if ($pending !== null) {
-            $secret = $this->decrypt((string) $pending['secret']);
-        } elseif ($this->state()['id'] !== '' && hash_equals((string) $this->state()['id'], $connectionId)) {
+            // One connection per attempt: the first one Chooza asks about. Any other id is
+            // refused, so nobody else can get this key's signature for their own connection.
+            if (!isset($pending['signed'])) {
+                $pending['signed'] = $connectionId;
+                $this->flags->saveFlag(self::PENDING_FLAG, $pending);
+            }
+            if (hash_equals((string) $pending['signed'], $connectionId)) {
+                $secret = $this->decrypt((string) $pending['secret']);
+            }
+        }
+        if ($secret === null && $this->state()['id'] !== ''
+            && hash_equals((string) $this->state()['id'], $connectionId)
+        ) {
             $secret = $this->secret();
         }
         return $secret === null ? null : $this->signer->signChallenge($secret, $connectionId, $challenge);

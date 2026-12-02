@@ -1,6 +1,6 @@
 <?php
 /**
- * AI-Ready Catalog by Chooza.
+ * Chooza AI-Ready Catalog.
  *
  * CI only: the validation table for the synthetic catalog. Compares the module's report
  * (bin/magento chooza:arc:report --items) with the expected statuses written by the
@@ -17,6 +17,11 @@
 declare(strict_types=1);
 
 // phpcs:disable -- CI script run from the command line, never loaded by Magento.
+
+// Command line only: never run from a web request, even if vendor/ is reachable.
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
 
 [, $reportFile, $expectedFile, $outFile] = $argv + [null, null, null, null];
 if (!$reportFile || !$expectedFile || !$outFile) {

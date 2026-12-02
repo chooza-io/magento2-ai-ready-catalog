@@ -1,6 +1,6 @@
 <?php
 /**
- * AI-Ready Catalog by Chooza.
+ * Chooza AI-Ready Catalog.
  *
  * @copyright Chooza
  * @license   https://opensource.org/license/osl-3-0 OSL-3.0
@@ -12,13 +12,14 @@ namespace Chooza\AiReadyCatalog\Controller\Adminhtml\Llms;
 use Chooza\AiReadyCatalog\Model\LlmsTxt\Service;
 use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
-use Magento\Framework\App\Action\HttpGetActionInterface;
+use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Store\Model\StoreManagerInterface;
 
 /**
  * "Check for another llms.txt again": reads /llms.txt of every active store view over HTTP.
+ * POST with the form key only: it makes requests and saves what it found.
  */
-class Check extends Action implements HttpGetActionInterface
+class Check extends Action implements HttpPostActionInterface
 {
     public const ADMIN_RESOURCE = 'Chooza_AiReadyCatalog::config';
 

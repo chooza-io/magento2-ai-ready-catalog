@@ -1,6 +1,6 @@
 <?php
 /**
- * AI-Ready Catalog by Chooza.
+ * Chooza AI-Ready Catalog.
  *
  * Prints signatures made by the module's Signer from a fixed seed, and a product payload
  * made by its Sync, for the test that checks Chooza accepts them (the same as the
@@ -12,6 +12,11 @@
 declare(strict_types=1);
 
 // phpcs:disable -- CLI test fixture, never loaded by Magento.
+
+// Command line only: never run from a web request, even if vendor/ is reachable.
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
 
 require dirname(__DIR__, 2) . '/Model/Connect/Signer.php';
 require dirname(__DIR__, 2) . '/Model/Connect/Sync.php';

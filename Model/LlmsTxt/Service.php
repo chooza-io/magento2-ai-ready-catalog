@@ -1,6 +1,6 @@
 <?php
 /**
- * AI-Ready Catalog by Chooza.
+ * Chooza AI-Ready Catalog.
  *
  * @copyright Chooza
  * @license   https://opensource.org/license/osl-3-0 OSL-3.0
@@ -23,6 +23,7 @@ use Magento\Framework\Math\Random;
 use Magento\Framework\UrlInterface;
 use Magento\Store\Api\Data\StoreInterface;
 use Magento\Store\Model\ScopeInterface;
+use Magento\Store\Model\Store;
 
 /**
  * llms.txt (opt-in, off by default, per store view): the store's description, the category
@@ -201,10 +202,14 @@ class Service
         $links = [];
         $categoryIds = array_map('intval', $this->config->list(Config::LLMS_CATEGORIES, $storeId));
         if ($categoryIds !== []) {
+            // Only this store view's own category tree: a category picked at default scope
+            // from another website's tree is never listed here.
+            $root = $store instanceof Store ? (int) $store->getRootCategoryId() : 0;
             $collection = $this->categories->create()
                 ->setStoreId($storeId)
                 ->addAttributeToSelect(['name', 'url_key', 'url_path'])
                 ->addAttributeToFilter('is_active', 1)
+                ->addPathsFilter('1/' . $root . '/')
                 ->addIdFilter($categoryIds)
                 ->addUrlRewriteToResult();
             foreach ($collection as $category) {

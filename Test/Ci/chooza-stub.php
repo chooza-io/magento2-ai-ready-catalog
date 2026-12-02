@@ -1,6 +1,6 @@
 <?php
 /**
- * AI-Ready Catalog by Chooza.
+ * Chooza AI-Ready Catalog.
  *
  * CI only: a stand-in for Chooza's extension API, so Connect is tested without any real
  * Chooza server. Run with PHP's built-in server:
@@ -17,6 +17,11 @@
 declare(strict_types=1);
 
 // phpcs:disable -- CI script run from the command line, never loaded by Magento.
+
+// PHP's built-in test server only (php -S): never run from a real web server.
+if (PHP_SAPI !== 'cli-server') {
+    exit(1);
+}
 
 $dir = (string) getenv('CHOOZA_STUB_DIR');
 $path = (string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);

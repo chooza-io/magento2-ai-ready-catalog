@@ -70,7 +70,7 @@ Enabled,Enabled
 Title,Title
 Menu,Menu
 Settings,Settings
-AI-Ready Catalog by Chooza,AI-Ready Catalog by Chooza
+Chooza AI-Ready Catalog,Chooza AI-Ready Catalog
 Settings and llms.txt,Settings and llms.txt
 "The feed is built by Magento's cron, one file per store view. We don't submit anything to OpenAI: to use the feed you apply to OpenAI and must be approved, and OpenAI's standard upload is US-first.","The feed is built by Magento's cron, one file per store view. We don't submit anything to OpenAI: to use the feed you apply to OpenAI and must be approved, and OpenAI's standard upload is US-first."
 Seller name,Seller name
@@ -181,3 +181,12 @@ No price above zero,No price above zero
 No target countries (settings),No target countries (settings)
 No store country (settings),No store country (settings)
 "A variation option set to ""Any""","A variation option set to ""Any"""
+Connecting was cancelled. Nothing was sent to Chooza.,Connecting was cancelled. Nothing was sent to Chooza.
+"This website is already connected to another Chooza account. If it is yours, sign in with that account, or contact Chooza.","This website is already connected to another Chooza account. If it is yours, sign in with that account, or contact Chooza."
+That connect link was already used. Click Connect to Chooza again to start a new one.,That connect link was already used. Click Connect to Chooza again to start a new one.
+Too many connect attempts in the last hour. Please try again later.,Too many connect attempts in the last hour. Please try again later.
+Chooza could not connect this store. Please try again.,Chooza could not connect this store. Please try again.
+New feed address,New feed address
+"Anyone with this address can download the feed. If you shared it by mistake, get a new address: the old one stops working.","Anyone with this address can download the feed. If you shared it by mistake, get a new address: the old one stops working."
+The feed has a new address. The old address no longer works.,The feed has a new address. The old address no longer works.
+That store view no longer exists.,That store view no longer exists.

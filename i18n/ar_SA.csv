@@ -70,7 +70,7 @@ Enabled,مفعّل
 Title,العنوان
 Menu,القائمة
 Settings,الإعدادات
-AI-Ready Catalog by Chooza,AI-Ready Catalog من Chooza
+Chooza AI-Ready Catalog,Chooza AI-Ready Catalog
 Settings and llms.txt,الإعدادات وllms.txt
 "The feed is built by Magento's cron, one file per store view. We don't submit anything to OpenAI: to use the feed you apply to OpenAI and must be approved, and OpenAI's standard upload is US-first.",يُنشئ cron الخاص بـ Magento الخلاصة، ملفًا واحدًا لكل عرض متجر. لا نرسل أي شيء إلى OpenAI: لاستخدام الخلاصة تتقدّم بطلب إلى OpenAI ويجب أن تحصل على الموافقة، والرفع القياسي لدى OpenAI يبدأ بالولايات المتحدة أولًا.
 Seller name,اسم البائع
@@ -181,3 +181,12 @@ No price above zero,لا يوجد سعر أكبر من صفر
 No target countries (settings),لا توجد دول مستهدفة (الإعدادات)
 No store country (settings),لا توجد دولة للمتجر (الإعدادات)
 "A variation option set to ""Any""",خيار متغير مضبوط على «أي»
+Connecting was cancelled. Nothing was sent to Chooza.,أُلغي الاتصال. لم يُرسَل أي شيء إلى Chooza.
+"This website is already connected to another Chooza account. If it is yours, sign in with that account, or contact Chooza.",هذا الموقع متصل بالفعل بحساب Chooza آخر. إن كان حسابك، فسجّل الدخول به أو تواصل مع Chooza.
+That connect link was already used. Click Connect to Chooza again to start a new one.,رابط الاتصال هذا استُخدم من قبل. انقر «الاتصال بـ Chooza» مرة أخرى لبدء اتصال جديد.
+Too many connect attempts in the last hour. Please try again later.,محاولات اتصال كثيرة خلال الساعة الأخيرة. حاول مرة أخرى لاحقًا.
+Chooza could not connect this store. Please try again.,تعذّر على Chooza الاتصال بهذا المتجر. حاول مرة أخرى.
+New feed address,عنوان جديد للخلاصة
+"Anyone with this address can download the feed. If you shared it by mistake, get a new address: the old one stops working.",يمكن لأي شخص لديه هذا العنوان تنزيل الخلاصة. إن شاركته عن طريق الخطأ، فاحصل على عنوان جديد: سيتوقف العنوان القديم عن العمل.
+The feed has a new address. The old address no longer works.,للخلاصة عنوان جديد. العنوان القديم لم يعد يعمل.
+That store view no longer exists.,عرض المتجر هذا لم يعد موجودًا.

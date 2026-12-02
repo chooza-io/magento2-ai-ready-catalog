@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# AI-Ready Catalog by Chooza (OSL-3.0).
+# Chooza AI-Ready Catalog (OSL-3.0).
 #
 # CI only: llms.txt and its conflict rules against the CI store served by nginx (never a
 # real store). Run from the Magento root:

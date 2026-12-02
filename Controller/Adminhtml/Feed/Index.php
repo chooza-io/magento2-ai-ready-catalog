@@ -1,6 +1,6 @@
 <?php
 /**
- * AI-Ready Catalog by Chooza.
+ * Chooza AI-Ready Catalog.
  *
  * @copyright Chooza
  * @license   https://opensource.org/license/osl-3-0 OSL-3.0
@@ -15,7 +15,7 @@ use Magento\Framework\App\Action\HttpGetActionInterface;
 use Magento\Framework\View\Result\PageFactory;
 
 /**
- * Catalog › AI-Ready Catalog by Chooza › OpenAI feed.
+ * Catalog › Chooza AI-Ready Catalog › OpenAI feed.
  */
 class Index extends Action implements HttpGetActionInterface
 {

@@ -1,6 +1,6 @@
 <?php
 /**
- * AI-Ready Catalog by Chooza.
+ * Chooza AI-Ready Catalog.
  *
  * @copyright Chooza
  * @license   https://opensource.org/license/osl-3-0 OSL-3.0
@@ -69,7 +69,7 @@ class Back extends Action implements HttpGetActionInterface
         $error = (string) $request->getParam('chooza_error');
         if ($error !== '') {
             $this->connection->cancel();
-            $this->messageManager->addErrorMessage(mb_substr($error, 0, 300));
+            $this->messageManager->addErrorMessage($this->errorMessage($error));
             return $redirect;
         }
         $connected = $this->connection->complete(
@@ -92,5 +92,30 @@ class Back extends Action implements HttpGetActionInterface
             __('Connected to Chooza. Your products are being sent now, in-stock products first.')
         );
         return $redirect;
+    }
+
+    /**
+     * What a refused connect means, in words (Chooza sends a code back).
+     *
+     * @param string $code Chooza's code.
+     * @return \Magento\Framework\Phrase
+     */
+    private function errorMessage(string $code)
+    {
+        switch ($code) {
+            case 'cancelled':
+                return __('Connecting was cancelled. Nothing was sent to Chooza.');
+            case 'domain_taken':
+                return __(
+                    'This website is already connected to another Chooza account. '
+                    . 'If it is yours, sign in with that account, or contact Chooza.'
+                );
+            case 'key_used':
+                return __('That connect link was already used. Click Connect to Chooza again to start a new one.');
+            case 'too_many_attempts':
+                return __('Too many connect attempts in the last hour. Please try again later.');
+            default:
+                return __('Chooza could not connect this store. Please try again.');
+        }
     }
 }

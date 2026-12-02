@@ -16,6 +16,11 @@ namespace Chooza\AiReadyCatalog\Model\CatalogQuality;
 
 // phpcs:disable -- CLI test runner, not shipped in a plugin build.
 
+// Command line only: never from a web request, even where an extension's files are reachable.
+if ( 'cli' !== PHP_SAPI ) {
+	exit( 1 );
+}
+
 // Paths (the sync script rewrites this line for each extension's layout).
 $paths = array( 'evaluator' => __DIR__ . '/../../Model/CatalogQuality/Evaluator.php', 'rules' => __DIR__ . '/../../Model/CatalogQuality/rules.json', 'fixtures' => __DIR__ . '/fixtures' );
 

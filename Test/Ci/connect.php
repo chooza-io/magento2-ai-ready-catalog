@@ -1,6 +1,6 @@
 <?php
 /**
- * AI-Ready Catalog by Chooza.
+ * Chooza AI-Ready Catalog.
  *
  * CI only: Connect against the stand-in API (chooza-stub.php), never a real Chooza server.
  *
@@ -17,6 +17,11 @@ declare(strict_types=1);
 
 // phpcs:disable -- CI script run from the command line, never loaded by Magento.
 
+// Command line only: never run from a web request, even if vendor/ is reachable.
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
+
 use Chooza\AiReadyCatalog\Model\Config;
 use Chooza\AiReadyCatalog\Model\Connect\Connection;
 use Chooza\AiReadyCatalog\Model\Connect\Sync;
@@ -24,7 +29,10 @@ use Chooza\AiReadyCatalog\Model\Report\Summary;
 use Magento\Framework\App\Bootstrap;
 use Magento\Framework\App\Config\ReinitableConfigInterface;
 use Magento\Framework\App\Config\Storage\WriterInterface;
+use Magento\Framework\App\DeploymentConfig;
+use Magento\Framework\App\DeploymentConfig\Writer as DeploymentWriter;
 use Magento\Framework\App\State;
+use Magento\Framework\Config\File\ConfigFilePool;
 use Magento\Store\Model\StoreManagerInterface;
 
 [, $root, $stubDir, $stubUrl, $siteUrl] = $argv + [null, null, null, null, null];
@@ -37,20 +45,44 @@ $check = static function (string $name, bool $ok, string $detail = '') use (&$ch
     $checks[] = ['check' => $name, 'ok' => $ok, 'detail' => $detail];
 };
 
-$om->get(WriterInterface::class)->save(Config::API_BASE, rtrim($stubUrl, '/'));
+// Chooza's address can only be changed in app/etc/env.php (or in developer mode): a value
+// in the database, which an admin or a leaked database could set, is ignored.
+$om->get(WriterInterface::class)->save(Config::API_BASE, 'https://evil.example.test');
 $om->get(ReinitableConfigInterface::class)->reinit();
+$developer = $om->get(State::class)->getMode() === State::MODE_DEVELOPER;
+if (!$developer) {
+    $check('a database value for the API address is ignored', $om->get(Config::class)->apiBase() === 'https://chooza.io');
+}
+$om->get(WriterInterface::class)->delete(Config::API_BASE);
+$om->get(DeploymentWriter::class)->saveConfig([ConfigFilePool::APP_ENV => ['chooza_arc' => ['api_base' => rtrim($stubUrl, '/')]]], true);
+$om->get(DeploymentConfig::class)->resetData();
+$om->get(ReinitableConfigInterface::class)->reinit();
+$check('env.php sets the API address', $om->get(Config::class)->apiBase() === rtrim($stubUrl, '/'));
 @unlink($stubDir . '/requests.jsonl');
 
 $connection = $om->get(Connection::class);
 $sync = $om->get(Sync::class);
 $storeId = (int) $om->get(StoreManagerInterface::class)->getDefaultStoreView()->getId();
+$id = '0b8f2c1e-1111-4a4a-9a9a-000000000002';
+$attacker = '0b8f2c1e-1111-4a4a-9a9a-000000000666';
+$verifyAs = static function (string $connectionId) use ($siteUrl) {
+    return @file_get_contents(rtrim($siteUrl, '/') . '/chooza_arc/connect/verify?' . http_build_query(['connection' => $connectionId, 'challenge' => 'aBcD_eFgH-1234567890xyz']));
+};
+
+// The domain check signs for one connection per connect attempt: the first one asked about.
+$begun = $connection->begin($storeId);
+$check('verify: an attacker connection asked first is signed', $verifyAs($attacker) !== false);
+$check('verify: then ours is refused', $verifyAs($id) === false);
+$check('return: ours after the attacker signed is refused', !$connection->complete($begun['state'], $id, true));
+$check('return: the refused attempt is cleared', !$connection->isPendingState($begun['state']));
+
 $begun = $connection->begin($storeId);
 file_put_contents($stubDir . '/public-key.txt', $begun['public']);
-$id = '0b8f2c1e-1111-4a4a-9a9a-000000000002';
-
+$check('verify: ours signed during the attempt', $verifyAs($id) !== false);
+$check('verify: any other connection refused during the attempt', $verifyAs($attacker) === false);
 $check('a wrong state is refused', !$connection->complete('wrong-state', $id, true));
 $check('the right state connects', $connection->complete($begun['state'], $id, true));
-$check('connected', $connection->isConnected());
+$check('connected, verified', $connection->isConnected() && $connection->state()['verified'] === true);
 
 // The domain check, over HTTP as Chooza calls it.
 $challenge = 'aBcD_eFgH-1234567890xyz';

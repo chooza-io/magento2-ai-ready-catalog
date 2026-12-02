@@ -1,6 +1,6 @@
 <?php
 /**
- * AI-Ready Catalog by Chooza.
+ * Chooza AI-Ready Catalog.
  *
  * CI only: builds the synthetic test catalog in an installed Magento (never a real store).
  *
@@ -18,6 +18,11 @@
 declare(strict_types=1);
 
 // phpcs:disable -- CI script run from the command line, never loaded by Magento.
+
+// Command line only: never run from a web request, even if vendor/ is reachable.
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
 
 use Magento\Catalog\Model\Product;
 use Magento\Eav\Setup\EavSetup;

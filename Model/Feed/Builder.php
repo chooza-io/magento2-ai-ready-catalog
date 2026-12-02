@@ -1,6 +1,6 @@
 <?php
 /**
- * AI-Ready Catalog by Chooza.
+ * Chooza AI-Ready Catalog.
  *
  * @copyright Chooza
  * @license   https://opensource.org/license/osl-3-0 OSL-3.0
@@ -34,6 +34,7 @@ use Magento\Store\Model\StoreManagerInterface;
 class Builder
 {
     public const STATUS_FLAG = 'chooza_arc_feed';
+    /** Random public folder names, by store view id. */
     public const TOKEN_FLAG = 'chooza_arc_feed_token';
     public const DIR = 'chooza_arc';
     private const BATCH = 100;
@@ -184,7 +185,7 @@ class Builder
         $storeId = (int) $store->getId();
         $settings = $this->settings($store);
         $var = $this->filesystem->getDirectoryWrite(DirectoryList::VAR_DIR);
-        $file = self::DIR . '/feed-' . $store->getCode() . '.jsonl';
+        $file = self::DIR . '/' . $this->fileName($store);
         $temp = $file . '.tmp';
         $var->create(self::DIR);
         $stream = $var->openFile($temp, 'w');
@@ -208,11 +209,12 @@ class Builder
         arsort($status['reasons']);
         $status['built_at'] = time();
         $status['file'] = $file;
-        $status['url'] = $this->publish($store, $file, $settings['public_url']);
+        $status['url'] = '';
         $all = $this->flags->getFlagData(self::STATUS_FLAG);
         $all = is_array($all) ? $all : [];
         $all[(string) $storeId] = $status;
         $this->flags->saveFlag(self::STATUS_FLAG, $all);
+        $status['url'] = $this->publish($store);
         return $status;
     }
 
@@ -241,43 +243,196 @@ class Builder
     }
 
     /**
-     * Copies the feed to the public address, or removes the copy.
+     * Puts a store view's public copy in place (feed address on) or removes it (off), and
+     * removes every copy no live store view owns. Called after each build, after the settings
+     * are saved and after Regenerate, so turning the address off takes effect at once.
      *
-     * The copy exists only while the merchant has the feed address turned on.
+     * Each store view has its own random folder, made when its address is turned on and
+     * forgotten when it is turned off: turning it back on gives a new address. The folders
+     * hold an empty index.html, so a server that lists folders shows nothing.
      *
      * @param StoreInterface $store Store view.
-     * @param string $file Path in var/.
-     * @param bool $public Whether the feed address is on.
      * @return string The public address, or '' when off.
      */
-    private function publish(StoreInterface $store, string $file, bool $public): string
+    public function publish(StoreInterface $store): string
     {
+        $storeId = (int) $store->getId();
         $media = $this->filesystem->getDirectoryWrite(DirectoryList::MEDIA);
-        $target = self::DIR . '/' . $this->token() . '/feed-' . $store->getCode() . '.jsonl';
-        if (!$public) {
-            if ($media->isExist($target)) {
-                $media->delete($target);
+        $url = '';
+        if ($this->isPublic($store)) {
+            $folder = self::DIR . '/' . $this->token($storeId);
+            $target = $folder . '/' . $this->fileName($store);
+            $media->create($folder);
+            foreach ([self::DIR, $folder] as $dir) {
+                if (!$media->isExist($dir . '/index.html')) {
+                    $media->writeFile($dir . '/index.html', '');
+                }
             }
-            return '';
+            $var = $this->filesystem->getDirectoryWrite(DirectoryList::VAR_DIR);
+            $source = self::DIR . '/' . $this->fileName($store);
+            if ($var->isExist($source)) {
+                $var->copyFile($source, $target, $media);
+                $url = rtrim((string) $store->getBaseUrl(UrlInterface::URL_TYPE_MEDIA), '/') . '/' . $target;
+            }
+        } else {
+            $tokens = $this->tokens();
+            if (isset($tokens[(string) $storeId])) {
+                unset($tokens[(string) $storeId]);
+                $this->flags->saveFlag(self::TOKEN_FLAG, $tokens);
+            }
         }
-        $var = $this->filesystem->getDirectoryWrite(DirectoryList::VAR_DIR);
-        $var->copyFile($file, $target, $media);
-        return rtrim((string) $store->getBaseUrl(UrlInterface::URL_TYPE_MEDIA), '/') . '/' . $target;
+        $this->prune();
+        $this->saveUrl($storeId, $url);
+        return $url;
     }
 
     /**
-     * The random part of the public feed address (made once).
+     * Publishes every store view again (after the settings are saved).
      *
+     * @return void
+     */
+    public function publishAll(): void
+    {
+        foreach ($this->storeManager->getStores(false) as $store) {
+            $this->publish($store);
+        }
+    }
+
+    /**
+     * "New feed address": a new random folder for a store view; the old address stops working.
+     *
+     * @param StoreInterface $store Store view.
+     * @return string The new address, or '' when the feed address is off.
+     */
+    public function regenerate(StoreInterface $store): string
+    {
+        $tokens = $this->tokens();
+        unset($tokens[(string) $store->getId()]);
+        $this->flags->saveFlag(self::TOKEN_FLAG, $tokens);
+        return $this->publish($store);
+    }
+
+    /**
+     * Whether a store view's feed address is on (and the store view is live).
+     *
+     * @param StoreInterface $store Store view.
+     * @return bool
+     */
+    private function isPublic(StoreInterface $store): bool
+    {
+        return $store->getIsActive() && $this->config->feed((int) $store->getId())['public_url'];
+    }
+
+    /**
+     * Deletes every public copy that isn't a live store view's current one.
+     *
+     * That is folders of a forgotten address or of a deleted or turned-off store view, and
+     * other files in a live folder.
+     *
+     * @return void
+     */
+    private function prune(): void
+    {
+        $media = $this->filesystem->getDirectoryWrite(DirectoryList::MEDIA);
+        if (!$media->isExist(self::DIR)) {
+            return;
+        }
+        $tokens = $this->tokens();
+        $keep = [];
+        foreach ($this->storeManager->getStores(false) as $store) {
+            $token = $tokens[(string) $store->getId()] ?? '';
+            if ($token !== '' && $this->isPublic($store)) {
+                $keep[$token] = $this->fileName($store);
+            }
+        }
+        foreach ($media->read(self::DIR) as $path) {
+            $name = $this->lastPart($path);
+            if ($name === 'index.html') {
+                continue;
+            }
+            if (!isset($keep[$name]) || !$media->isDirectory($path)) {
+                $media->delete($path);
+                continue;
+            }
+            foreach ($media->read($path) as $inner) {
+                if (!in_array($this->lastPart($inner), ['index.html', $keep[$name]], true)) {
+                    $media->delete($inner);
+                }
+            }
+        }
+    }
+
+    /**
+     * The last part of a relative path.
+     *
+     * @param string $path The path.
      * @return string
      */
-    public function token(): string
+    private function lastPart(string $path): string
     {
-        $token = (string) $this->flags->getFlagData(self::TOKEN_FLAG);
-        if (!preg_match('/^[a-z0-9]{32}$/', $token)) {
-            $token = $this->random->getRandomString(32, Random::CHARS_LOWERS . Random::CHARS_DIGITS);
-            $this->flags->saveFlag(self::TOKEN_FLAG, $token);
+        $slash = strrpos($path, '/');
+        return $slash === false ? $path : substr($path, $slash + 1);
+    }
+
+    /**
+     * A store view's feed file name.
+     *
+     * @param StoreInterface $store Store view.
+     * @return string
+     */
+    private function fileName(StoreInterface $store): string
+    {
+        return 'feed-' . $store->getCode() . '.jsonl';
+    }
+
+    /**
+     * The random folder names, by store view id.
+     *
+     * @return array<string, string>
+     */
+    private function tokens(): array
+    {
+        $tokens = $this->flags->getFlagData(self::TOKEN_FLAG);
+        return is_array($tokens) ? array_filter(
+            $tokens,
+            static fn ($token): bool => is_string($token) && preg_match('/^[a-z0-9]{32}$/', $token) === 1
+        ) : [];
+    }
+
+    /**
+     * A store view's random folder name (made when first needed).
+     *
+     * @param int $storeId Store view.
+     * @return string
+     */
+    private function token(int $storeId): string
+    {
+        $tokens = $this->tokens();
+        if (!isset($tokens[(string) $storeId])) {
+            $tokens[(string) $storeId] = $this->random->getRandomString(
+                32,
+                Random::CHARS_LOWERS . Random::CHARS_DIGITS
+            );
+            $this->flags->saveFlag(self::TOKEN_FLAG, $tokens);
         }
-        return $token;
+        return $tokens[(string) $storeId];
+    }
+
+    /**
+     * Saves the address shown on the Product feed screen.
+     *
+     * @param int $storeId Store view.
+     * @param string $url The address, or ''.
+     * @return void
+     */
+    private function saveUrl(int $storeId, string $url): void
+    {
+        $all = $this->flags->getFlagData(self::STATUS_FLAG);
+        if (!is_array($all) || !isset($all[(string) $storeId])) {
+            return;
+        }
+        $all[(string) $storeId]['url'] = $url;
+        $this->flags->saveFlag(self::STATUS_FLAG, $all);
     }
 
     /**
