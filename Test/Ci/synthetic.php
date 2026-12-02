@@ -85,7 +85,6 @@ foreach ($products as $p) {
         $categoryIds[$p['language']][$p['category']] = 0;
     }
 }
-$categoryRepository = $om->get(\Magento\Catalog\Api\CategoryRepositoryInterface::class);
 foreach ($categoryIds as $lang => $names) {
     $rootId = $languages[$lang]['rootId'];
     $index = 0;
@@ -94,12 +93,29 @@ foreach ($categoryIds as $lang => $names) {
         $category = $om->create(\Magento\Catalog\Model\Category::class)->getCollection()->setStoreId(0)
             ->addAttributeToFilter('name', $name)->addAttributeToFilter('parent_id', $rootId)->getFirstItem();
         if (!$category->getId()) {
+            // As Magento's own import makes a category (the parent's path, to which save() adds
+            // the new id; store 0). Made through the repository, the path wasn't below the root.
             $category = $om->create(\Magento\Catalog\Model\Category::class);
-            $category->setName($name)->setUrlKey('syn-' . $lang . '-' . $index)->setIsActive(true)
-                ->setIncludeInMenu(true)->setParentId($rootId);
-            $category = $categoryRepository->save($category);
+            $category->setPath('1/' . $rootId)->setParentId($rootId)->setName($name)
+                ->setUrlKey('syn-' . $lang . '-' . $index)->setIsActive(true)->setIncludeInMenu(true)
+                ->setAttributeSetId($category->getDefaultAttributeSetId())->setStoreId(0);
+            $category->save();
         }
         $categoryIds[$lang][$name] = (int) $category->getId();
+    }
+}
+// The module reads a store view's categories by path below its root: stop here if any isn't.
+$categoryTable = $om->get(\Magento\Framework\App\ResourceConnection::class)->getConnection();
+foreach ($categoryIds as $lang => $ids) {
+    $paths = $categoryTable->fetchPairs(
+        $categoryTable->select()->from($categoryTable->getTableName('catalog_category_entity'), ['entity_id', 'path'])
+            ->where('entity_id IN (?)', array_values($ids))
+    );
+    foreach ($paths as $id => $path) {
+        if (strpos((string) $path, '1/' . $languages[$lang]['rootId'] . '/') !== 0) {
+            fwrite(STDERR, "Category $id ($lang) has path $path, not below root " . $languages[$lang]['rootId'] . ".\n");
+            exit(1);
+        }
     }
 }
 
