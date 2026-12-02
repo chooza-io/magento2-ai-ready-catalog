@@ -77,7 +77,12 @@ class Source
      */
     private function base(int $storeId)
     {
-        return $this->collectionFactory->create()
+        $collection = $this->collectionFactory->create();
+        // Out-of-stock products are part of the catalog (the report rates them; the feed says
+        // out_of_stock). Without this flag Magento's frontend stock filter drops them when the
+        // store hides out-of-stock products, which is the default.
+        $collection->setFlag('has_stock_status_filter', true);
+        return $collection
             ->setStoreId($storeId)
             ->addStoreFilter($storeId)
             ->addAttributeToFilter('status', Status::STATUS_ENABLED)

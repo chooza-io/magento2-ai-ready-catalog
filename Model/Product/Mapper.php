@@ -147,8 +147,10 @@ class Mapper
         if ($product->getTypeId() === Configurable::TYPE_CODE) {
             $entries = [];
             $options = $this->configurableOptions($product);
-            $children = $this->configurable->getUsedProductCollection($product)
-                ->addAttributeToSelect('*')
+            $children = $this->configurable->getUsedProductCollection($product);
+            // Out-of-stock variations included too (see Source::base()).
+            $children->setFlag('has_stock_status_filter', true);
+            $children->addAttributeToSelect('*')
                 ->addStoreFilter($storeId)
                 ->setStoreId($storeId)
                 ->addAttributeToFilter('status', Product\Attribute\Source\Status::STATUS_ENABLED);

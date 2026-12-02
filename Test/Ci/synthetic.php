@@ -329,3 +329,25 @@ foreach (array_chunk($links, 1000) as $chunk) {
     $connection->insertOnDuplicate($connection->getTableName('catalog_category_product'), $chunk, ['position']);
 }
 printf("Linked %d products to %d categories.\n", count($links), count(array_unique(array_column($links, 'category_id'))));
+
+// What the module will see: each store view's root, the categories below it, one product's links.
+$storeManager = $om->get(\Magento\Store\Model\StoreManagerInterface::class);
+foreach ($languages as $lang => $info) {
+    $store = $storeManager->getStore($info['code']);
+    $rootId = (int) $store->getRootCategoryId();
+    $below = $connection->fetchAll(
+        $connection->select()->from($connection->getTableName('catalog_category_entity'), ['entity_id', 'path', 'level'])
+            ->where('path LIKE ?', '1/' . $rootId . '/%')->limit(3)
+    );
+    $sku = (string) array_search(reset($categoryIds[$lang]), $skuCategory, true);
+    $product = $om->create(\Magento\Catalog\Model\Product::class)->load($idsBySku[$sku] ?? 0);
+    printf(
+        "%s: root %d (made %d), categories below it: %s; %s has category ids [%s]\n",
+        $info['code'],
+        $rootId,
+        $info['rootId'],
+        json_encode($below),
+        $sku,
+        implode(',', (array) $product->getCategoryIds())
+    );
+}
