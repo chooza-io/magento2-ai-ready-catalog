@@ -69,6 +69,34 @@ foreach ($languages as $lang => $info) {
         $website->setDefaultGroupId($group->getId())->save();
         $writer->save('general/locale/code', $info['locale'], ScopeInterface::SCOPE_STORES, (int) $store->getId());
     }
+    $languages[$lang]['rootId'] = (int) $rootCategory->getId();
+}
+
+// --- Categories, made here with a Latin URL key ----------------------------------------------
+// Magento can't build a URL key from an Arabic name ("Invalid URL key"), so the import would
+// fail creating "فساتين". The import finds these by name under the root instead.
+$categoryNames = [];
+foreach ($products as $p) {
+    if ($p['category'] !== '') {
+        $categoryNames[$p['language']][$p['category']] = true;
+    }
+}
+$categoryRepository = $om->get(\Magento\Catalog\Api\CategoryRepositoryInterface::class);
+foreach ($categoryNames as $lang => $names) {
+    $rootId = $languages[$lang]['rootId'];
+    $index = 0;
+    foreach (array_keys($names) as $name) {
+        $index++;
+        $existing = $om->create(\Magento\Catalog\Model\Category::class)->getCollection()
+            ->addAttributeToFilter('name', $name)->addAttributeToFilter('parent_id', $rootId)->getFirstItem();
+        if ($existing->getId()) {
+            continue;
+        }
+        $category = $om->create(\Magento\Catalog\Model\Category::class);
+        $category->setName($name)->setUrlKey('syn-' . $lang . '-' . $index)->setIsActive(true)
+            ->setIncludeInMenu(true)->setParentId($rootId)->setPath('1/' . $rootId);
+        $categoryRepository->save($category);
+    }
 }
 
 // --- Attributes -------------------------------------------------------------------------
@@ -131,11 +159,14 @@ foreach ($values as $code => $labels) {
     }
 }
 
-// --- Images: tiny PNGs in the import folder -----------------------------------------------
+// --- Images: tiny PNGs in the import folders -----------------------------------------------
+// 2.4.7+ read import images from pub/media/import; 2.4.6 from var/import/images.
 $media = $om->get(Filesystem::class)->getDirectoryWrite(DirectoryList::MEDIA);
+$varImages = $om->get(Filesystem::class)->getDirectoryWrite(DirectoryList::VAR_DIR);
 $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==');
 for ($i = 0; $i < 4; $i++) {
     $media->writeFile("import/chooza-ci-$i.png", $png);
+    $varImages->writeFile("import/images/chooza-ci-$i.png", $png);
 }
 
 // --- The import file ------------------------------------------------------------------------
