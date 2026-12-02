@@ -28,8 +28,18 @@
     "ext-json": "*",
     "ext-sodium": "*",
     "magento/framework": "^103.0.6",
+    "magento/framework-message-queue": "*",
+    "magento/module-backend": "*",
     "magento/module-catalog": "*",
-    "magento/module-store": "*"
+    "magento/module-catalog-inventory": "*",
+    "magento/module-cms": "*",
+    "magento/module-config": "*",
+    "magento/module-configurable-product": "*",
+    "magento/module-directory": "*",
+    "magento/module-mysql-mq": "*",
+    "magento/module-store": "*",
+    "magento/module-ui": "*",
+    "magento/module-url-rewrite": "*"
   },
   "autoload": {
     "files": [

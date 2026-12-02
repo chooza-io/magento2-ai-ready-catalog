@@ -1,0 +1,183 @@
+can’t be turned on here:,لا يمكن تفعيله هنا:
+on. Available to AI tools that read llms.txt at,مفعّل. متاح لأدوات الذكاء الاصطناعي التي تقرأ llms.txt على
+off.,متوقف.
+"Your site answers /llms.txt with a web page (%1), and it answers a made-up address the same way, so this looks like your theme’s page for missing addresses, not an llms.txt. It doesn’t stop us. See it for yourself:",يردّ موقعك على /llms.txt بصفحة ويب (%1)، ويردّ على عنوان مختلَق بالطريقة نفسها، لذا تبدو هذه صفحة قالبك للعناوين غير الموجودة، وليست ملف llms.txt. هذا لا يمنعنا. تحقّق بنفسك:
+We couldn’t read /llms.txt from your site to double-check it (your server may block requests to itself). The other checks still apply.,تعذّر علينا قراءة /llms.txt من موقعك للتحقق منه مرة أخرى (قد يحظر خادمك الطلبات الموجّهة إليه نفسه). الفحوصات الأخرى لا تزال سارية.
+Check for another llms.txt again,التحقق مرة أخرى من وجود ملف llms.txt آخر
+That connection attempt expired or did not come from this store. Please click Connect again.,انتهت صلاحية محاولة الاتصال هذه أو لم تصدر من هذا المتجر. يُرجى النقر على «اتصال» مرة أخرى.
+Chooza sent back an unexpected answer. Please try again.,أرسل Chooza ردًّا غير متوقع. يُرجى المحاولة مرة أخرى.
+"Connected to Chooza. Your products are being sent now, in-stock products first.",تم الاتصال بـ Chooza. يجري الآن إرسال منتجاتك، بدءًا بالمنتجات المتوفرة في المخزون.
+"We couldn't reach Chooza, so nothing changed. Please try again in a few minutes.",تعذّر علينا الوصول إلى Chooza، لذا لم يتغير شيء. يُرجى المحاولة مرة أخرى بعد بضع دقائق.
+Disconnected. Chooza is deleting the products it had from your store.,تم قطع الاتصال. يحذف Chooza المنتجات التي كانت لديه من متجرك.
+Disconnected. Your products are hidden from the Chooza assistant and kept; they come back if you reconnect.,تم قطع الاتصال. منتجاتك مخفية عن مساعد Chooza ومحفوظة؛ وتعود إذا أعدت الاتصال.
+Connect to Chooza,الاتصال بـ Chooza
+This feed hasn't been built yet.,لم يتم إنشاء هذه الخلاصة بعد.
+OpenAI feed,خلاصة OpenAI
+The feeds will be rebuilt within 10 minutes.,ستتم إعادة إنشاء الخلاصات خلال 10 دقائق.
+Checked /llms.txt again for every store view.,تم التحقق من /llms.txt مرة أخرى لكل عرض متجر.
+Product data report,تقرير بيانات المنتجات
+Scan queued. It runs in the background with Magento's cron; this page shows it when it's done.,أُضيف الفحص إلى قائمة الانتظار. يعمل في الخلفية مع cron الخاص بـ Magento؛ وتعرضه هذه الصفحة عند انتهائه.
+A scan is already running.,هناك فحص قيد التشغيل بالفعل.
+llms.txt stays off: something else already provides it. %1,يبقى llms.txt متوقفًا: هناك جهة أخرى توفّره بالفعل. %1
+Read the usual attributes,قراءة السمات المعتادة
+Home,الرئيسية
+Pages,الصفحات
+Product categories,فئات المنتجات
+"This store view isn’t at the root of its domain (%1), and llms.txt only works there (for example example.com/llms.txt).",عرض المتجر هذا ليس في جذر نطاقه (%1)، وllms.txt لا يعمل إلا هناك (مثلًا example.com/llms.txt).
+"An llms.txt file already exists in your site’s folder (pub/llms.txt). We never replace it. If you want us to serve llms.txt instead, delete or rename that file first.",يوجد ملف llms.txt بالفعل في مجلد موقعك (pub/llms.txt). لا نستبدله أبدًا. إذا أردت أن نقدّم llms.txt بدلًا منه، فاحذف ذلك الملف أو أعد تسميته أولًا.
+"%1 already serves llms.txt for this store view (its llms.txt setting is on). Keep theirs, or turn it off in that module first; two modules can’t answer the same address.",%1 يقدّم llms.txt بالفعل لعرض المتجر هذا (إعداد llms.txt فيه مفعّل). أبقِ على ملفه، أو أوقفه في تلك الوحدة أولًا؛ لا يمكن لوحدتين الرد على العنوان نفسه.
+A URL rewrite for llms.txt exists for this store view (Marketing › SEO & Search › URL Rewrites). Delete it first if you want us to serve llms.txt.,توجد إعادة كتابة عنوان URL لملف llms.txt لعرض المتجر هذا (التسويق › تحسين محركات البحث والبحث › إعادة كتابة عناوين URL). احذفها أولًا إذا أردت أن نقدّم llms.txt.
+"Your site already answers at /llms.txt (%1): another module, your theme or your server. We stop so we don’t replace it. Open it to see what it is; if it shouldn’t be there, remove it and check again.",موقعك يردّ بالفعل على /llms.txt (%1): وحدة أخرى أو قالبك أو خادمك. نتوقف حتى لا نستبدله. افتحه لترى ما هو؛ وإذا لم يكن ينبغي أن يكون هناك، فأزله وتحقّق مرة أخرى.
+starting “%1”,يبدأ بـ “%1”
+Edit product,تعديل المنتج
+"Optional. Connect your store to Chooza, an AI shopping assistant for your store. Nothing is sent to Chooza until you click Connect. Then your products are sent (title, descriptions, price, stock, images, brand, GTIN, MPN, category, attributes and variations) for one store view, with your store’s address, catalog size and quality score; never anything about your customers or orders. Chooza’s shopping assistant is a paid service with a free trial.",اختياري. اربط متجرك بـ Chooza، وهو مساعد تسوّق بالذكاء الاصطناعي لمتجرك. لا يُرسل أي شيء إلى Chooza حتى تنقر على «اتصال». بعد ذلك تُرسل منتجاتك (العنوان والأوصاف والسعر والمخزون والصور والعلامة التجارية وGTIN وMPN والفئة والسمات والمتغيرات) لعرض متجر واحد، مع عنوان متجرك وحجم الكتالوج ودرجة الجودة؛ ولا يُرسل أبدًا أي شيء عن عملائك أو طلباتك. مساعد التسوّق من Chooza خدمة مدفوعة مع فترة تجريبية مجانية.
+Store view to send,عرض المتجر المراد إرساله
+Chooza privacy policy,سياسة خصوصية Chooza
+Terms,الشروط
+"Chooza no longer accepts this store's key, so syncing stopped. Disconnect, then connect again.",لم يعد Chooza يقبل مفتاح هذا المتجر، لذا توقفت المزامنة. اقطع الاتصال، ثم اتصل مرة أخرى.
+Connected to Chooza.,تم الاتصال بـ Chooza.
+Store view: %1.,عرض المتجر: %1.
+Chooza couldn't check your domain yet; it tries again.,لم يتمكن Chooza من التحقق من نطاقك بعد؛ وسيحاول مرة أخرى.
+"Sending your products now (%1 sent so far), in-stock products first.",يجري إرسال منتجاتك الآن (أُرسل %1 حتى الآن)، بدءًا بالمنتجات المتوفرة في المخزون.
+%1 of %2 products accepted by Chooza.,قبِل Chooza %1 من أصل %2 من المنتجات.
+The last sync didn't finish (%1). It is retried automatically.,لم تكتمل المزامنة الأخيرة (%1). ستُعاد المحاولة تلقائيًا.
+Delete my products on Chooza,حذف منتجاتي من Chooza
+Disconnect,قطع الاتصال
+"A product feed in OpenAI's format (JSONL), one per store view. We don't submit anything to OpenAI. To use the feed you have to apply to OpenAI and be approved, and OpenAI's standard upload is US-first; other markets need OpenAI's confirmation.",خلاصة منتجات بتنسيق OpenAI (JSONL)، واحدة لكل عرض متجر. لا نرسل أي شيء إلى OpenAI. لاستخدام الخلاصة عليك التقدّم بطلب إلى OpenAI والحصول على الموافقة، والرفع القياسي لدى OpenAI يبدأ بالولايات المتحدة أولًا؛ أما الأسواق الأخرى فتحتاج إلى تأكيد من OpenAI.
+"Feed settings (seller name, countries, feed address)",إعدادات الخلاصة (اسم البائع، والدول، وعنوان الخلاصة)
+Rebuild now,إعادة الإنشاء الآن
+"Not built yet: the feed is built by Magento's cron, every day and after product changes.",لم تُنشأ بعد: يُنشئ cron الخاص بـ Magento الخلاصة يوميًا وبعد تغييرات المنتجات.
+"%1 rows in the feed, %2 left out. Built",%1 صف في الخلاصة، و%2 مستبعد. أُنشئت في
+Download the JSONL file,تنزيل ملف JSONL
+Feed address (to give to OpenAI):,عنوان الخلاصة (لتقديمه إلى OpenAI):
+Why rows are left out,سبب استبعاد الصفوف
+Rows,الصفوف
+A scan is running: %1 products read so far. It runs in the background with Magento's cron.,هناك فحص قيد التشغيل: تمت قراءة %1 من المنتجات حتى الآن. يعمل في الخلفية مع cron الخاص بـ Magento.
+"No scan yet. The first one starts within the hour (with Magento's cron), or now:",لا يوجد فحص بعد. يبدأ الفحص الأول خلال ساعة (مع cron الخاص بـ Magento)، أو الآن:
+Last full scan:,آخر فحص كامل:
+Scan now,الفحص الآن
+The last scan stopped with an error: %1,توقف الفحص الأخير بسبب خطأ: %1
+Catalog score: %1,درجة الكتالوج: %1
+%1 products,%1 منتج
+based on %1 of %2 checks,استنادًا إلى %1 من أصل %2 من الفحوصات
+Fix first,أصلِح أولًا
+Products,المنتجات
+Why it matters,سبب الأهمية
+issue,مشكلة
+why,السبب
+These checks show whether your product data is complete and correct. No tool can guarantee that ChatGPT or other AI tools will use or recommend your products.,تُظهر هذه الفحوصات ما إذا كانت بيانات منتجاتك كاملة وصحيحة. لا توجد أداة يمكنها ضمان أن ChatGPT أو أدوات الذكاء الاصطناعي الأخرى ستستخدم منتجاتك أو توصي بها.
+Enabled,مفعّل
+Title,العنوان
+Menu,القائمة
+Settings,الإعدادات
+AI-Ready Catalog by Chooza,AI-Ready Catalog من Chooza
+Settings and llms.txt,الإعدادات وllms.txt
+"The feed is built by Magento's cron, one file per store view. We don't submit anything to OpenAI: to use the feed you apply to OpenAI and must be approved, and OpenAI's standard upload is US-first.",يُنشئ cron الخاص بـ Magento الخلاصة، ملفًا واحدًا لكل عرض متجر. لا نرسل أي شيء إلى OpenAI: لاستخدام الخلاصة تتقدّم بطلب إلى OpenAI ويجب أن تحصل على الموافقة، والرفع القياسي لدى OpenAI يبدأ بالولايات المتحدة أولًا.
+Seller name,اسم البائع
+Empty: your store name (Stores › Configuration › General › Store Information).,فارغ: اسم متجرك (المتاجر › الإعدادات › عام › معلومات المتجر).
+Seller address,عنوان البائع
+Empty: the store view's address.,فارغ: عنوان عرض المتجر.
+Store country,دولة المتجر
+Empty: your default country (General › Country Options).,فارغ: دولتك الافتراضية (عام › خيارات الدولة).
+Target countries,الدول المستهدفة
+Feed address,عنوان الخلاصة
+"Yes: a copy of the feed at a hard-to-guess address under your media folder, for OpenAI to fetch. No: the feed is only downloadable from this admin.",نعم: نسخة من الخلاصة على عنوان يصعب تخمينه داخل مجلد الوسائط لديك، لكي تجلبها OpenAI. لا: لا يمكن تنزيل الخلاصة إلا من لوحة الإدارة هذه.
+"Where brand, GTIN and MPN come from",مصدر العلامة التجارية وGTIN وMPN
+"Magento has no built-in brand or GTIN field. By default we read the attributes stores use most (brand or manufacturer; gtin, ean, upc, isbn or barcode; mpn). Pick another attribute if yours is called something else.",لا يحتوي Magento على حقل مدمج للعلامة التجارية أو GTIN. افتراضيًا نقرأ السمات الأكثر استخدامًا في المتاجر (brand أو manufacturer؛ gtin أو ean أو upc أو isbn أو barcode؛ mpn). اختر سمة أخرى إذا كان اسم سمتك مختلفًا.
+Brand,العلامة التجارية
+"GTIN (EAN, UPC, ISBN)",GTIN (EAN، UPC، ISBN)
+MPN,MPN
+"llms.txt (optional, off by default)",llms.txt (اختياري، متوقف افتراضيًا)
+"llms.txt is a short text file at the root of your site that lists your most useful pages for AI tools. It is available to AI tools that read llms.txt. We don't submit it anywhere, and it changes nothing on your product pages. If your site already has an llms.txt, we say so and don't replace it.",llms.txt ملف نصي قصير في جذر موقعك يسرد أكثر صفحاتك فائدة لأدوات الذكاء الاصطناعي. وهو متاح لأدوات الذكاء الاصطناعي التي تقرأ llms.txt. لا نرسله إلى أي جهة، ولا يغيّر شيئًا في صفحات منتجاتك. إذا كان لدى موقعك ملف llms.txt بالفعل، فسنخبرك بذلك ولن نستبدله.
+Status,الحالة
+Serve llms.txt at the root of the site,تقديم llms.txt في جذر الموقع
+Store description,وصف المتجر
+One or two sentences on what you sell. Empty: your default meta description.,جملة أو جملتان عمّا تبيعه. فارغ: الوصف التعريفي الافتراضي لديك.
+"Your key category pages, largest first.",صفحات الفئات الرئيسية لديك، الأكبر أولًا.
+"For example About, Contact, Store locations, Shipping and Returns. Your home page is always listed. At most 30 links in all.",مثل: من نحن، واتصل بنا، ومواقع المتاجر، والشحن والإرجاع. صفحتك الرئيسية مدرجة دائمًا. 30 رابطًا كحد أقصى إجمالًا.
+Score,الدرجة
+Product,المنتج
+SKU,SKU
+Store view,عرض المتجر
+Variations checked,المتغيرات المفحوصة
+Issues,المشكلات
+Issue,المشكلة
+Edit,تعديل
+Title missing,العنوان مفقود
+The title is the first thing an AI tool reads and quotes. Without it the product can't be listed.,العنوان أول ما تقرؤه أداة الذكاء الاصطناعي وتقتبسه. بدونه لا يمكن إدراج المنتج.
+Title length,طول العنوان
+Title longer than 150 characters,العنوان أطول من 150 حرفًا
+OpenAI's product feed allows titles of at most 150 characters. Longer titles are rejected or cut off.,تسمح خلاصة منتجات OpenAI بعناوين لا تتجاوز 150 حرفًا. تُرفض العناوين الأطول أو تُقتطع.
+Description,الوصف
+Description missing,الوصف مفقود
+"AI tools answer shopper questions from the description: what it is, what it's for, what's included.",تجيب أدوات الذكاء الاصطناعي عن أسئلة المتسوقين من الوصف: ما هو المنتج، وما الغرض منه، وما المرفق معه.
+Description length,طول الوصف
+"Description longer than 5,000 characters","الوصف أطول من 5,000 حرف"
+"OpenAI's product feed allows descriptions of at most 5,000 characters.","تسمح خلاصة منتجات OpenAI بأوصاف لا تتجاوز 5,000 حرف."
+Description adds detail,الوصف يضيف تفاصيل
+Description only repeats the title,الوصف يكرر العنوان فقط
+A description that only repeats the title gives AI tools nothing more to answer questions with.,الوصف الذي يكرر العنوان فقط لا يمنح أدوات الذكاء الاصطناعي أي شيء إضافي للإجابة عن الأسئلة.
+Short description,الوصف المختصر
+Short description missing,الوصف المختصر مفقود
+"A short summary gives AI tools a ready one-line answer to ""what is this?"".",يمنح الملخص القصير أدوات الذكاء الاصطناعي إجابة جاهزة من سطر واحد عن سؤال «ما هذا؟».
+Price,السعر
+Price missing or 0,السعر مفقود أو 0
+Shoppers ask what things cost. A product without a price can't be listed in a product feed.,يسأل المتسوقون عن الأسعار. لا يمكن إدراج منتج بلا سعر في خلاصة المنتجات.
+Currency,العملة
+Currency missing,العملة مفقودة
+"A price needs its currency (like USD or AED). Product feeds write prices as ""79.99 USD"".",يحتاج السعر إلى عملته (مثل USD أو AED). تكتب خلاصات المنتجات الأسعار بالشكل «79.99 USD».
+Stock status,حالة المخزون
+Stock status missing or unclear,حالة المخزون مفقودة أو غير واضحة
+AI tools avoid recommending products they can't confirm are in stock.,تتجنب أدوات الذكاء الاصطناعي التوصية بمنتجات لا يمكنها التأكد من توفرها في المخزون.
+Main image,الصورة الرئيسية
+Main image missing,الصورة الرئيسية مفقودة
+"Product feeds require a main image, and shoppers rarely choose a product they can't see.",تتطلب خلاصات المنتجات صورة رئيسية، ونادرًا ما يختار المتسوقون منتجًا لا يمكنهم رؤيته.
+More images,صور إضافية
+No additional images,لا توجد صور إضافية
+More angles and details help shoppers decide without opening the product page.,المزيد من الزوايا والتفاصيل يساعد المتسوقين على اتخاذ القرار دون فتح صفحة المنتج.
+Brand missing,العلامة التجارية مفقودة
+"OpenAI's product feed requires a brand, and shoppers often ask for products by brand.",تتطلب خلاصة منتجات OpenAI علامة تجارية، وكثيرًا ما يطلب المتسوقون المنتجات حسب العلامة التجارية.
+GTIN valid,GTIN صالح
+GTIN invalid (length or check digit),GTIN غير صالح (الطول أو رقم التحقق)
+"A GTIN (barcode number) must have 8, 12, 13 or 14 digits and a correct check digit, with no spaces or dashes. A wrong one is worse than none: it can match the wrong product.",يجب أن يتكون GTIN (رقم الباركود) من 8 أو 12 أو 13 أو 14 رقمًا وأن يكون رقم التحقق فيه صحيحًا، دون مسافات أو شرطات. الرقم الخاطئ أسوأ من عدم وجوده: فقد يطابق المنتج الخطأ.
+GTIN or MPN,GTIN أو MPN
+No GTIN or MPN,لا يوجد GTIN أو MPN
+A GTIN or manufacturer part number lets tools match your product to the same item elsewhere and to shopper searches for a model.,يتيح GTIN أو رقم قطعة الشركة المصنّعة للأدوات مطابقة منتجك مع السلعة نفسها في أماكن أخرى ومع عمليات بحث المتسوقين عن طراز معيّن.
+Category,الفئة
+No category,لا توجد فئة
+"The category tells AI tools what kind of product this is, so it shows up for the right questions.",تُخبر الفئة أدوات الذكاء الاصطناعي بنوع هذا المنتج، فيظهر في الأسئلة المناسبة.
+Colour,اللون
+Colour missing (most products in this category have it),اللون مفقود (معظم المنتجات في هذه الفئة لها لون)
+Shoppers filter and ask by colour. We only flag this when at least half of the products in the same category (of 10 or more) have a colour.,يصفّي المتسوقون ويسألون حسب اللون. لا ننبّه إلى ذلك إلا عندما يكون لنصف المنتجات على الأقل في الفئة نفسها (من 10 منتجات أو أكثر) لون.
+Size,المقاس
+Size missing (most products in this category have it),المقاس مفقود (معظم المنتجات في هذه الفئة لها مقاس)
+Shoppers ask whether a size is available. We only flag this when at least half of the products in the same category (of 10 or more) have a size.,يسأل المتسوقون عن توفر المقاس. لا ننبّه إلى ذلك إلا عندما يكون لنصف المنتجات على الأقل في الفئة نفسها (من 10 منتجات أو أكثر) مقاس.
+Material,الخامة
+Material missing (most products in this category have it),الخامة مفقودة (معظم المنتجات في هذه الفئة لها خامة)
+Shoppers ask what things are made of. We only flag this when at least half of the products in the same category (of 10 or more) have a material.,يسأل المتسوقون عن المواد المصنوعة منها المنتجات. لا ننبّه إلى ذلك إلا عندما يكون لنصف المنتجات على الأقل في الفئة نفسها (من 10 منتجات أو أكثر) خامة.
+Dimensions,الأبعاد
+Dimensions missing,الأبعاد مفقودة
+"Shoppers ask ""will it fit?"". Only checked for physical products that ship.",يسأل المتسوقون: «هل سيناسب المكان؟». يُفحص فقط للمنتجات المادية التي تُشحن.
+Weight,الوزن
+Weight missing,الوزن مفقود
+Weight answers shipping and handling questions. Only checked for physical products that ship.,يجيب الوزن عن أسئلة الشحن والمناولة. يُفحص فقط للمنتجات المادية التي تُشحن.
+Variant grouping,تجميع المتغيرات
+"Variation not grouped with its product, or identical to another variation",المتغير غير مجمّع مع منتجه، أو مطابق لمتغير آخر
+"Variations (sizes, colours) must share a group id and differ from each other, so tools show them as options of one product, not as duplicates.",يجب أن تشترك المتغيرات (المقاسات، الألوان) في معرّف مجموعة وأن تختلف عن بعضها، لكي تعرضها الأدوات كخيارات لمنتج واحد، لا كنسخ مكررة.
+Variation values,قيم المتغيرات
+"Variation set to ""Any"" for an attribute",المتغير مضبوط على «أي» لإحدى السمات
+"""Any"" is a valid WooCommerce setup, but a variation set to ""Any"" can't be listed as its own item in a product feed, because it has no single value for that attribute.",«أي» إعداد صالح في WooCommerce، لكن المتغير المضبوط على «أي» لا يمكن إدراجه كعنصر مستقل في خلاصة المنتجات، لأنه لا يحمل قيمة واحدة لتلك السمة.
+Extra details,تفاصيل إضافية
+"Extra attributes (fit, pattern, care, compatibility…) answer more shopper questions. Products with 3 or more score a bonus; fewer is never counted against a product.",السمات الإضافية (القَصّة، النقشة، العناية، التوافق…) تجيب عن مزيد من أسئلة المتسوقين. تحصل المنتجات التي لديها 3 سمات أو أكثر على درجة إضافية؛ ولا يُحتسب العدد الأقل ضد المنتج أبدًا.
+No title,لا يوجد عنوان
+No description,لا يوجد وصف
+No product page address,لا يوجد رابط لصفحة المنتج
+"No brand (set a brand attribute, or choose one in the settings)",لا توجد علامة تجارية (عيّن سمة للعلامة التجارية، أو اختر واحدة في الإعدادات)
+No seller name (settings),لا يوجد اسم بائع (الإعدادات)
+No main image,لا توجد صورة رئيسية
+No stock status,لا توجد حالة مخزون
+No valid currency,لا توجد عملة صالحة
+No price above zero,لا يوجد سعر أكبر من صفر
+No target countries (settings),لا توجد دول مستهدفة (الإعدادات)
+No store country (settings),لا توجد دولة للمتجر (الإعدادات)
+"A variation option set to ""Any""",خيار متغير مضبوط على «أي»

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * AI-Ready Catalog by Chooza.
+ *
+ * @copyright Chooza
+ * @license   https://opensource.org/license/osl-3-0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Chooza_AiReadyCatalog::top" title="AI-Ready Catalog by Chooza" translate="title" module="Chooza_AiReadyCatalog"
+             sortOrder="90" parent="Magento_Catalog::catalog" resource="Chooza_AiReadyCatalog::top"/>
+        <add id="Chooza_AiReadyCatalog::report" title="Product data report" translate="title" module="Chooza_AiReadyCatalog"
+             sortOrder="10" parent="Chooza_AiReadyCatalog::top" action="chooza_arc/report/index" resource="Chooza_AiReadyCatalog::report"/>
+        <add id="Chooza_AiReadyCatalog::feed" title="OpenAI feed" translate="title" module="Chooza_AiReadyCatalog"
+             sortOrder="20" parent="Chooza_AiReadyCatalog::top" action="chooza_arc/feed/index" resource="Chooza_AiReadyCatalog::feed"/>
+        <add id="Chooza_AiReadyCatalog::connect" title="Connect to Chooza" translate="title" module="Chooza_AiReadyCatalog"
+             sortOrder="30" parent="Chooza_AiReadyCatalog::top" action="chooza_arc/connect/index" resource="Chooza_AiReadyCatalog::connect"/>
+        <add id="Chooza_AiReadyCatalog::settings" title="Settings and llms.txt" translate="title" module="Chooza_AiReadyCatalog"
+             sortOrder="40" parent="Chooza_AiReadyCatalog::top" action="adminhtml/system_config/edit/section/chooza_arc" resource="Chooza_AiReadyCatalog::config"/>
+    </menu>
+</config>

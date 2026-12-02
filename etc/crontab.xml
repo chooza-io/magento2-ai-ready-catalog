@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * AI-Ready Catalog by Chooza.
+ *
+ * @copyright Chooza
+ * @license   https://opensource.org/license/osl-3-0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <!-- A full scan a day (the report and the category-peer context); the first within the hour. -->
+        <job name="chooza_arc_scan_daily" instance="Chooza\AiReadyCatalog\Cron\ScanDaily" method="execute">
+            <schedule>17 * * * *</schedule>
+        </job>
+        <!-- Product changes: rescanned, sent to Chooza when connected, feeds marked for rebuilding. -->
+        <job name="chooza_arc_changes" instance="Chooza\AiReadyCatalog\Cron\Changes" method="execute">
+            <schedule>*/5 * * * *</schedule>
+        </job>
+        <!-- The feeds: rebuilt daily, and within 10 minutes after product changes or "Rebuild now". -->
+        <job name="chooza_arc_feed" instance="Chooza\AiReadyCatalog\Cron\Feed" method="execute">
+            <schedule>*/10 * * * *</schedule>
+        </job>
+        <!-- The sync with Chooza (does nothing unless connected). -->
+        <job name="chooza_arc_sync" instance="Chooza\AiReadyCatalog\Cron\Sync" method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
+        <job name="chooza_arc_sync_daily" instance="Chooza\AiReadyCatalog\Cron\SyncDaily" method="execute">
+            <schedule>47 4 * * *</schedule>
+        </job>
+    </group>
+</config>

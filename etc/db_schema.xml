@@ -1,0 +1,94 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * AI-Ready Catalog by Chooza.
+ *
+ * @copyright Chooza
+ * @license   https://opensource.org/license/osl-3-0 OSL-3.0
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <!-- Every checked item (simple product or variation) of a scan, per store view. -->
+    <table name="chooza_arc_item" resource="default" engine="innodb" comment="AI-Ready Catalog: checked items">
+        <column xsi:type="int" name="item_id" unsigned="true" nullable="false" identity="true" comment="Row id"/>
+        <column xsi:type="int" name="run_id" unsigned="true" nullable="false" comment="Scan run"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store view"/>
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false" comment="Product or variation"/>
+        <column xsi:type="int" name="parent_id" unsigned="true" nullable="false" comment="Parent product"/>
+        <column xsi:type="varchar" name="sku" length="64" nullable="false" default="" comment="SKU"/>
+        <column xsi:type="mediumtext" name="item" nullable="false" comment="Product data (shared shape, JSON)"/>
+        <column xsi:type="text" name="facts" nullable="false" comment="Context facts (JSON)"/>
+        <column xsi:type="decimal" name="score" scale="4" precision="8" unsigned="false" nullable="true"
+                comment="Unrounded score"/>
+        <column xsi:type="smallint" name="checked" unsigned="true" nullable="false" default="0"
+                comment="Checks made"/>
+        <column xsi:type="smallint" name="applicable" unsigned="true" nullable="false" default="0"
+                comment="Checks that apply"/>
+        <column xsi:type="text" name="statuses" nullable="true" comment="Rule id to status (JSON)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="item_id"/>
+        </constraint>
+        <index referenceId="CHOOZA_ARC_ITEM_RUN_STORE_PARENT" indexType="btree">
+            <column name="run_id"/>
+            <column name="store_id"/>
+            <column name="parent_id"/>
+        </index>
+        <index referenceId="CHOOZA_ARC_ITEM_RUN_PRODUCT" indexType="btree">
+            <column name="run_id"/>
+            <column name="product_id"/>
+        </index>
+    </table>
+    <!-- Each failed, attention or unknown check of an item. -->
+    <table name="chooza_arc_issue" resource="default" engine="innodb" comment="AI-Ready Catalog: issues">
+        <column xsi:type="int" name="issue_id" unsigned="true" nullable="false" identity="true" comment="Row id"/>
+        <column xsi:type="int" name="run_id" unsigned="true" nullable="false" comment="Scan run"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store view"/>
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false" comment="Product or variation"/>
+        <column xsi:type="int" name="parent_id" unsigned="true" nullable="false" comment="Parent product"/>
+        <column xsi:type="varchar" name="rule_id" length="40" nullable="false" comment="Rule"/>
+        <column xsi:type="varchar" name="status" length="10" nullable="false" comment="fail, attention or unknown"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="issue_id"/>
+        </constraint>
+        <index referenceId="CHOOZA_ARC_ISSUE_RUN_STORE_RULE" indexType="btree">
+            <column name="run_id"/>
+            <column name="store_id"/>
+            <column name="rule_id"/>
+            <column name="status"/>
+        </index>
+        <index referenceId="CHOOZA_ARC_ISSUE_RUN_PRODUCT" indexType="btree">
+            <column name="run_id"/>
+            <column name="product_id"/>
+        </index>
+    </table>
+    <!-- One row per parent product and store view of the current scan: what the report lists. -->
+    <table name="chooza_arc_product" resource="default" engine="innodb" comment="AI-Ready Catalog: report rows">
+        <column xsi:type="int" name="row_id" unsigned="true" nullable="false" identity="true" comment="Row id"/>
+        <column xsi:type="int" name="run_id" unsigned="true" nullable="false" comment="Scan run"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store view"/>
+        <column xsi:type="int" name="parent_id" unsigned="true" nullable="false" comment="Parent product"/>
+        <column xsi:type="varchar" name="sku" length="64" nullable="false" default="" comment="SKU"/>
+        <column xsi:type="varchar" name="name" length="255" nullable="false" default="" comment="Product name"/>
+        <column xsi:type="smallint" name="items" unsigned="true" nullable="false" default="0"
+                comment="Items (1, or the number of variations)"/>
+        <column xsi:type="decimal" name="score" scale="2" precision="6" unsigned="false" nullable="true"
+                comment="Product score (average of its items)"/>
+        <column xsi:type="smallint" name="issue_count" unsigned="true" nullable="false" default="0"
+                comment="Rules with an issue"/>
+        <column xsi:type="varchar" name="issue_rules" length="1000" nullable="false" default=""
+                comment="Rules with an issue, as ,rule_id,rule_id,"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="row_id"/>
+        </constraint>
+        <index referenceId="CHOOZA_ARC_PRODUCT_RUN_STORE_SCORE" indexType="btree">
+            <column name="run_id"/>
+            <column name="store_id"/>
+            <column name="score"/>
+        </index>
+        <index referenceId="CHOOZA_ARC_PRODUCT_RUN_PARENT" indexType="btree">
+            <column name="run_id"/>
+            <column name="parent_id"/>
+        </index>
+    </table>
+</schema>

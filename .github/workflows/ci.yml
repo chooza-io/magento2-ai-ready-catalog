@@ -83,7 +83,7 @@ jobs:
     name: Store (Magento ${{ matrix.magento }}, PHP ${{ matrix.php }})
     needs: fast
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -164,6 +164,82 @@ jobs:
           bin/magento module:status Chooza_AiReadyCatalog | tee status.txt
           grep -q 'Module is enabled' status.txt
           bin/magento setup:db:status
+      - name: Luma sample data
+        working-directory: magento
+        run: |
+          bin/magento sampledata:deploy
+          bin/magento setup:upgrade
+      - name: The synthetic catalog (10,000 invented products, English and Arabic store views)
+        working-directory: magento
+        run: |
+          php ../module/Test/Ci/synthetic.php "$PWD" ../module/Test/Fixtures/synthetic/catalog.json.gz
+          bin/magento indexer:reindex
       - name: Compile
         working-directory: magento
         run: bin/magento setup:di:compile
+      - name: Serve the store (nginx + php-fpm, Magento's nginx.conf.sample)
+        working-directory: magento
+        run: |
+          fpm="php${{ matrix.php }}-fpm"
+          sudo sed -i "s/^user = .*/user = $USER/; s/^group = .*/group = $USER/; s/^listen.owner = .*/listen.owner = $USER/; s/^listen.group = .*/listen.group = $USER/" "/etc/php/${{ matrix.php }}/fpm/pool.d/www.conf"
+          echo 'php_admin_value[memory_limit] = 2G' | sudo tee -a "/etc/php/${{ matrix.php }}/fpm/pool.d/www.conf" > /dev/null
+          sudo systemctl restart "$fpm"
+          sudo sed -i "s/^user .*/user $USER;/" /etc/nginx/nginx.conf
+          sudo mkdir -p /etc/nginx/chooza-ci
+          printf 'upstream fastcgi_backend { server unix:/run/php/php%s-fpm.sock; }\nserver {\n  listen 80;\n  server_name localhost;\n  set $MAGE_ROOT %s;\n  include /etc/nginx/chooza-ci/*.conf;\n  include %s/nginx.conf.sample;\n}\n' \
+            "${{ matrix.php }}" "$PWD" "$PWD" | sudo tee /etc/nginx/sites-enabled/default > /dev/null
+          sudo nginx -t
+          sudo systemctl restart nginx
+          bin/magento cache:flush
+          curl -fsS -o /dev/null -w 'Home page: HTTP %{http_code}\n' http://localhost/
+      - name: Scan the catalog
+        working-directory: magento
+        run: |
+          /usr/bin/time -v bin/magento chooza:arc:scan 2> scan-time.txt
+          grep -E 'Elapsed|Maximum resident' scan-time.txt
+          bin/magento chooza:arc:report --items > ../report.json
+      - name: Validation table (synthetic catalog)
+        run: |
+          set +e
+          php module/Test/Ci/validate.php report.json module/Test/Fixtures/synthetic/expected.json.gz validation.md
+          status=$?
+          cat validation.md >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+      - name: Luma report (statuses per rule)
+        run: |
+          php -r '
+            $r = json_decode(file_get_contents("report.json"), true);
+            $id = array_search("default", $r["codes"], true);
+            $s = $r["stores"][(string) $id];
+            $counts = [];
+            foreach ($s["items"] as $i) { foreach ($i["statuses"] as $rule => $st) { $counts[$rule][$st] = ($counts[$rule][$st] ?? 0) + 1; } }
+            echo "### Luma sample data (store view default)\n\n| Rule | Actual |\n|---|---|\n";
+            foreach ($counts as $rule => $c) { $parts = []; foreach ($c as $st => $n) { $parts[] = "$st $n"; } echo "| $rule | " . implode(", ", $parts) . " |\n"; }
+            printf("\nScore %s, %d products, %d items, based on %d of %d checks.\n", $s["summary"]["score"], $s["summary"]["products"], $s["summary"]["items"], $s["summary"]["checked"], $s["summary"]["applicable"]);
+          ' | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: OpenAI feed
+        working-directory: magento
+        run: |
+          bin/magento chooza:arc:feed > ../feed.json
+          php ../module/Test/Ci/feed-check.php "$PWD" ../feed.json ../report.json
+      - name: llms.txt and its conflict rules (over HTTP)
+        working-directory: magento
+        run: bash ../module/Test/Ci/llms.sh http://localhost /etc/nginx/chooza-ci -h 127.0.0.1 -uroot -pci-only-root magento
+      - name: Connect, against a stand-in API (never a Chooza server)
+        working-directory: magento
+        run: |
+          mkdir -p ../stub
+          CHOOZA_STUB_DIR="$PWD/../stub" php -S 127.0.0.1:8099 ../module/Test/Ci/chooza-stub.php > ../stub/server.log 2>&1 &
+          sleep 1
+          php ../module/Test/Ci/connect.php "$PWD" "$PWD/../stub" http://127.0.0.1:8099 http://localhost
+      - name: Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-${{ matrix.magento }}-php${{ matrix.php }}
+          path: |
+            report.json
+            feed.json
+            validation.md
+            magento/scan-time.txt
+          if-no-files-found: ignore

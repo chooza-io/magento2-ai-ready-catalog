@@ -1,0 +1,82 @@
+<?php
+/**
+ * AI-Ready Catalog by Chooza.
+ *
+ * @copyright Chooza
+ * @license   https://opensource.org/license/osl-3-0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Chooza\AiReadyCatalog\ViewModel\Feed $feed */
+$feed = $block->getData('view_model');
+$reasons = \Chooza\AiReadyCatalog\ViewModel\Feed::REASONS;
+?>
+<div class="chooza-arc">
+    <div class="message message-notice" dir="auto">
+        <?= $escaper->escapeHtml(__(
+            'A product feed in OpenAI\'s format (JSONL), one per store view. We don\'t submit anything to OpenAI. '
+            . 'To use the feed you have to apply to OpenAI and be approved, and OpenAI\'s standard upload is '
+            . 'US-first; other markets need OpenAI\'s confirmation.'
+        )) ?>
+    </div>
+    <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('chooza_arc/feed/rebuild')) ?>">
+        <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+        <p dir="auto">
+            <?php $settingsUrl = $block->getUrl('adminhtml/system_config/edit', ['section' => 'chooza_arc']); ?>
+            <a href="<?= $escaper->escapeUrl($settingsUrl) ?>">
+                <?= $escaper->escapeHtml(__('Feed settings (seller name, countries, feed address)')) ?></a>
+            · <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Rebuild now')) ?></button>
+        </p>
+    </form>
+    <?php foreach ($feed->stores() as $store): ?>
+        <?php $status = $store['status']; ?>
+        <section class="admin__page-section">
+            <h2 class="admin__page-section-title" dir="auto"><bdi><?= $escaper->escapeHtml($store['name']) ?></bdi></h2>
+            <?php if ($status === []): ?>
+                <p dir="auto"><?= $escaper->escapeHtml(__(
+                    'Not built yet: the feed is built by Magento\'s cron, every day and after product changes.'
+                )) ?></p>
+            <?php else: ?>
+                <p dir="auto">
+                    <?= $escaper->escapeHtml(__(
+                        '%1 rows in the feed, %2 left out. Built',
+                        (int) $status['rows'],
+                        (int) $status['excluded']
+                    )) ?>
+                    <bdi><?= $escaper->escapeHtml($block->formatDate(
+                        date('Y-m-d H:i:s', (int) $status['built_at']),
+                        \IntlDateFormatter::MEDIUM,
+                        true
+                    )) ?></bdi>.
+                    <?php $downloadUrl = $block->getUrl('chooza_arc/feed/download', ['store' => $store['id']]); ?>
+                    <a href="<?= $escaper->escapeUrl($downloadUrl) ?>">
+                        <?= $escaper->escapeHtml(__('Download the JSONL file')) ?></a>
+                </p>
+                <?php if ((string) $status['url'] !== ''): ?>
+                    <p dir="auto"><?= $escaper->escapeHtml(__('Feed address (to give to OpenAI):')) ?>
+                        <bdi><code><?= $escaper->escapeHtml((string) $status['url']) ?></code></bdi></p>
+                <?php endif; ?>
+                <?php if (!empty($status['reasons'])): ?>
+                    <table class="data-grid">
+                        <thead>
+                            <tr>
+                                <th class="data-grid-th" dir="auto">
+                                    <?= $escaper->escapeHtml(__('Why rows are left out')) ?></th>
+                                <th class="data-grid-th" dir="auto"><?= $escaper->escapeHtml(__('Rows')) ?></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($status['reasons'] as $code => $count): ?>
+                                <tr>
+                                    <td dir="auto"><?= $escaper->escapeHtml(__($reasons[$code] ?? $code)) ?></td>
+                                    <td><?= (int) $count ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                <?php endif; ?>
+            <?php endif; ?>
+        </section>
+    <?php endforeach; ?>
+</div>

@@ -1,0 +1,64 @@
+{
+  "chooza_arc_item": {
+    "column": {
+      "item_id": true,
+      "run_id": true,
+      "store_id": true,
+      "product_id": true,
+      "parent_id": true,
+      "sku": true,
+      "item": true,
+      "facts": true,
+      "score": true,
+      "checked": true,
+      "applicable": true,
+      "statuses": true
+    },
+    "index": {
+      "CHOOZA_ARC_ITEM_RUN_STORE_PARENT": true,
+      "CHOOZA_ARC_ITEM_RUN_PRODUCT": true
+    },
+    "constraint": {
+      "PRIMARY": true
+    }
+  },
+  "chooza_arc_issue": {
+    "column": {
+      "issue_id": true,
+      "run_id": true,
+      "store_id": true,
+      "product_id": true,
+      "parent_id": true,
+      "rule_id": true,
+      "status": true
+    },
+    "index": {
+      "CHOOZA_ARC_ISSUE_RUN_STORE_RULE": true,
+      "CHOOZA_ARC_ISSUE_RUN_PRODUCT": true
+    },
+    "constraint": {
+      "PRIMARY": true
+    }
+  },
+  "chooza_arc_product": {
+    "column": {
+      "row_id": true,
+      "run_id": true,
+      "store_id": true,
+      "parent_id": true,
+      "sku": true,
+      "name": true,
+      "items": true,
+      "score": true,
+      "issue_count": true,
+      "issue_rules": true
+    },
+    "index": {
+      "CHOOZA_ARC_PRODUCT_RUN_STORE_SCORE": true,
+      "CHOOZA_ARC_PRODUCT_RUN_PARENT": true
+    },
+    "constraint": {
+      "PRIMARY": true
+    }
+  }
+}

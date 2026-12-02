@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * AI-Ready Catalog by Chooza.
+ *
+ * @copyright Chooza
+ * @license   https://opensource.org/license/osl-3-0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <chooza_arc>
+            <feed>
+                <target_countries>US</target_countries>
+                <public_url>0</public_url>
+            </feed>
+            <llms>
+                <enabled>0</enabled>
+            </llms>
+        </chooza_arc>
+    </default>
+</config>

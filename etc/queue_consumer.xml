@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * AI-Ready Catalog by Chooza.
+ *
+ * @copyright Chooza
+ * @license   https://opensource.org/license/osl-3-0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework-message-queue:etc/consumer.xsd">
+    <!-- The database queue: run by Magento's consumers_runner cron, nothing extra to set up. -->
+    <consumer name="chooza_arc.scan.step" queue="chooza_arc.scan.step" connection="db"
+              maxMessages="20" handler="Chooza\AiReadyCatalog\Model\Scan\StepConsumer::process"/>
+</config>

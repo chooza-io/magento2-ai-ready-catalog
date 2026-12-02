@@ -1,0 +1,93 @@
+<?php
+/**
+ * AI-Ready Catalog by Chooza.
+ *
+ * @copyright Chooza
+ * @license   https://opensource.org/license/osl-3-0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Chooza\AiReadyCatalog\ViewModel\Connect $connect */
+$connect = $block->getData('view_model');
+$state = $connect->state();
+$stores = $connect->storeViews();
+$acceptance = is_array($state['acceptance']) ? $state['acceptance'] : null;
+?>
+<div class="chooza-arc">
+    <div class="message message-notice" dir="auto">
+        <?= $escaper->escapeHtml(__(
+            'Optional. Connect your store to Chooza, an AI shopping assistant for your store. Nothing is sent to '
+            . 'Chooza until you click Connect. Then your products are sent (title, descriptions, price, stock, '
+            . 'images, brand, GTIN, MPN, category, attributes and variations) for one store view, with your store’s '
+            . 'address, catalog size and quality score; never anything about your customers or orders. '
+            . 'Chooza’s shopping assistant is a paid service with a free trial.'
+        )) ?>
+    </div>
+    <?php if ($state['status'] === ''): ?>
+        <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('chooza_arc/connect/start')) ?>">
+            <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+            <p dir="auto">
+                <label for="chooza-arc-store"><?= $escaper->escapeHtml(__('Store view to send')) ?></label>
+                <select id="chooza-arc-store" name="store_id">
+                    <?php foreach ($stores as $id => $name): ?>
+                        <option value="<?= (int) $id ?>"<?= $id === $connect->defaultStoreId() ? ' selected' : '' ?>>
+                            <?= $escaper->escapeHtml($name) ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <button type="submit" class="action-primary">
+                    <?= $escaper->escapeHtml(__('Connect to Chooza')) ?></button>
+            </p>
+            <p dir="auto" class="note">
+                <a href="https://chooza.io/legal/privacy" target="_blank" rel="noopener">
+                    <?= $escaper->escapeHtml(__('Chooza privacy policy')) ?></a>
+                · <a href="https://chooza.io/legal/terms" target="_blank" rel="noopener">
+                    <?= $escaper->escapeHtml(__('Terms')) ?></a>
+            </p>
+        </form>
+    <?php else: ?>
+        <?php if ($state['status'] === 'reconnect'): ?>
+            <div class="message message-error" dir="auto">
+                <?= $escaper->escapeHtml(__(
+                    'Chooza no longer accepts this store\'s key, so syncing stopped. Disconnect, then connect again.'
+                )) ?>
+            </div>
+        <?php else: ?>
+            <p dir="auto">
+                <strong><?= $escaper->escapeHtml(__('Connected to Chooza.')) ?></strong>
+                <?php $storeName = $stores[(int) $state['store_id']] ?? (string) $state['store_id']; ?>
+                <?= $escaper->escapeHtml(__('Store view: %1.', $storeName)) ?>
+                <?php if (!$state['verified']): ?>
+                    <?= $escaper->escapeHtml(__('Chooza couldn\'t check your domain yet; it tries again.')) ?>
+                <?php endif; ?>
+            </p>
+            <?php if ($connect->fullSync() !== null): ?>
+                <p dir="auto"><?= $escaper->escapeHtml(__(
+                    'Sending your products now (%1 sent so far), in-stock products first.',
+                    (int) $connect->fullSync()['sent']
+                )) ?></p>
+            <?php endif; ?>
+            <?php if ($acceptance !== null): ?>
+                <p dir="auto"><?= $escaper->escapeHtml(__(
+                    '%1 of %2 products accepted by Chooza.',
+                    (int) $acceptance['accepted'],
+                    (int) $acceptance['total']
+                )) ?></p>
+            <?php endif; ?>
+            <?php if ((string) $state['error'] !== ''): ?>
+                <p dir="auto" class="message message-warning"><?= $escaper->escapeHtml(__(
+                    'The last sync didn\'t finish (%1). It is retried automatically.',
+                    (string) $state['error']
+                )) ?></p>
+            <?php endif; ?>
+        <?php endif; ?>
+        <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('chooza_arc/connect/disconnect')) ?>">
+            <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+            <p dir="auto">
+                <label><input type="checkbox" name="delete_data" value="1"/>
+                    <?= $escaper->escapeHtml(__('Delete my products on Chooza')) ?></label>
+                <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Disconnect')) ?></button>
+            </p>
+        </form>
+    <?php endif; ?>
+</div>
