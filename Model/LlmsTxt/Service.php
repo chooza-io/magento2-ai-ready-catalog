@@ -306,12 +306,18 @@ class Service
         if (!$db->isTableExists($table)) {
             return false;
         }
-        return (bool) $db->fetchOne(
-            $db->select()->from($table, ['url_rewrite_id'])
+        $targets = $db->fetchCol(
+            $db->select()->from($table, ['target_path'])
                 ->where('request_path IN (?)', ['llms.txt', '/llms.txt'])
                 ->where('store_id = ?', $storeId)
-                ->limit(1)
         );
+        foreach ($targets as $target) {
+            // A known module's own rewrite: its llms.txt setting decides (the module check).
+            if (!$this->knownModules->ownsRewrite((string) $target)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

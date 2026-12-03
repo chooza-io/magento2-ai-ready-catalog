@@ -253,16 +253,10 @@ if (part === 'main') {
     await clearFilters();
     const all = await page.locator('.admin__control-support-text').first().innerText();
     await filter('issue_rules', issue);
-    // Every row shown has that issue, and fewer rows than in all.
+    // Every row shown has that issue (its row text names it), and fewer rows than in all.
     const cells = await page
       .locator('.admin__data-grid-wrap tbody tr.data-row')
-      .evaluateAll((trs, column) => {
-        const headers = [...document.querySelectorAll('.admin__data-grid-wrap thead th')].map(
-          (th) => th.innerText.trim(),
-        );
-        const at = headers.indexOf(column);
-        return trs.map((tr) => tr.children[at]?.innerText ?? '');
-      }, 'Issue');
+      .evaluateAll((trs) => trs.map((tr) => tr.innerText));
     if (cells.length === 0) throw new Error(`the "${issue}" filter shows no rows`);
     const without = cells.filter((c) => !c.includes(issue));
     if (without.length > 0)

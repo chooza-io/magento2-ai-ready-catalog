@@ -99,6 +99,11 @@ for spec in "${MODULES[@]}"; do
     if grep -qiE 'requires php|php version' /tmp/composer.log \
       && composer require --no-interaction --no-progress --ignore-platform-req=php "$package:$version" > /tmp/composer.log 2>&1; then
       note=" (declares no support for PHP $php_version; installed anyway for this test)"
+    elif needs=$(grep -oE 'requires magento/[a-z-]+ [^ ]+' /tmp/composer.log | head -1) && [ -n "$needs" ]; then
+      # Made for newer Magento only: a store on this version can't have it, so nothing to detect.
+      echo "n/a  $name: not installable on Magento $magento_version ($needs)"
+      row "$name | not installable on Magento $magento_version (it $needs) | – | – | – | –"
+      continue
     else
       echo "FAIL $name: composer require"
       tail -20 /tmp/composer.log

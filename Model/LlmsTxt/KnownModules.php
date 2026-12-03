@@ -46,6 +46,16 @@ class KnownModules
     ];
 
     /**
+     * Known modules that add their own URL rewrite for llms.txt when installed, whatever their
+     * setting: module name => the start of the rewrite's target. Such a rewrite is theirs, and
+     * their setting (above) decides, not the rewrite.
+     */
+    public const ROUTES = [
+        // mage2kishan/module-llms-txt 1.5.8: Setup/Patch/Data/InstallLlmsFullUrlRewrite.php.
+        'Panth_LlmsTxt' => 'panth_llms/',
+    ];
+
+    /**
      * @var Manager
      */
     private $moduleManager;
@@ -63,6 +73,22 @@ class KnownModules
     {
         $this->moduleManager = $moduleManager;
         $this->scopeConfig = $scopeConfig;
+    }
+
+    /**
+     * Whether a URL rewrite for llms.txt belongs to an installed known module (see ROUTES).
+     *
+     * @param string $targetPath The rewrite's target.
+     * @return bool
+     */
+    public function ownsRewrite(string $targetPath): bool
+    {
+        foreach (self::ROUTES as $module => $route) {
+            if (strpos(ltrim($targetPath, '/'), $route) === 0 && $this->moduleManager->isEnabled($module)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

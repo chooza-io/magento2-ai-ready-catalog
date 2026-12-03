@@ -44,8 +44,31 @@ ls -d var/chooza_arc pub/media/chooza_arc 2> /dev/null | sed 's/^/  folder: /'
 [ -d var/chooza_arc ] || fail "setup: no feed files to remove"
 disconnects_before=$(grep -c '"path":"/api/extension/v1/disconnect"' "$stub/requests.jsonl" 2> /dev/null || true)
 
+# What Magento's uninstall will find: our Setup\Uninstall, through Magento's own collector.
+cat > /tmp/uninstall-probe.php <<'PHP'
+<?php
+require 'app/bootstrap.php';
+$om = \Magento\Framework\App\Bootstrap::create(BP, $_SERVER)->getObjectManager();
+$class = 'Chooza\AiReadyCatalog\Setup\Uninstall';
+echo 'class_exists: ', var_export(class_exists($class), true), "\n";
+try {
+    $u = $om->create($class);
+    echo 'created: ', get_class($u), ', UninstallInterface: ', var_export($u instanceof \Magento\Framework\Setup\UninstallInterface, true), "\n";
+} catch (\Throwable $e) {
+    echo 'create failed: ', get_class($e), ': ', $e->getMessage(), "\n";
+}
+try {
+    $setupOm = $om->get(\Magento\Setup\Model\ObjectManagerProvider::class)->get();
+    $found = $setupOm->create(\Magento\Setup\Model\UninstallCollector::class)->collectUninstall(['Chooza_AiReadyCatalog']);
+    echo 'collector finds: ', implode(',', array_keys($found)) ?: 'nothing', "\n";
+} catch (\Throwable $e) {
+    echo 'collector failed: ', get_class($e), ': ', $e->getMessage(), "\n";
+}
+PHP
+php /tmp/uninstall-probe.php 2>&1 | head -20
+
 # The uninstall, as a merchant runs it (it asks for confirmation).
-echo y | bin/magento module:uninstall Chooza_AiReadyCatalog --remove-data 2>&1 | tail -20
+echo y | bin/magento module:uninstall Chooza_AiReadyCatalog --remove-data -vvv 2>&1 | tail -40
 bin/magento cache:flush > /dev/null 2>&1
 
 expect_zero "tables removed" "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name LIKE 'chooza\_arc\_%'"
