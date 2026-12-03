@@ -11,9 +11,11 @@
 //
 // Nothing secret may be readable in an image. Before each capture the feed address is blurred
 // (anyone with it can download the feed), and the visible text is checked for the admin
-// password, the form key and the feed addresses: the capture fails if any is there.
+// password, the form key and the feed addresses: the capture fails if any is there. The form
+// keys and feed-address tokens are also written to $SCREENSHOT_SECRETS (a file in the runner's
+// temp folder, never uploaded), for the OCR check of the images (screenshots-check.sh).
 /* global document, window -- page.evaluate() and waitForFunction() callbacks run in the browser. */
-import { mkdirSync } from 'node:fs';
+import { appendFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 
@@ -37,6 +39,19 @@ const page = await browser.newPage({
 page.setDefaultTimeout(120_000);
 const BLUR = '.chooza-arc code';
 let feedUrls = [];
+const secretsFile = process.env.SCREENSHOT_SECRETS ?? '';
+const recorded = new Set();
+
+/** Adds a secret to the list the OCR check looks for. */
+function record(value) {
+  if (secretsFile === '' || value === '' || recorded.has(value)) return;
+  recorded.add(value);
+  appendFileSync(
+    secretsFile,
+    `${value}
+`,
+  );
+}
 
 /** Waits for the page and its grid to finish loading, and closes any popup Magento opens. */
 async function settle() {
@@ -75,6 +90,7 @@ async function guard() {
     }),
     BLUR,
   );
+  record(formKey);
   let visible = text;
   for (const b of blurred) visible = visible.split(b).join('');
   const secrets = [
@@ -191,6 +207,8 @@ if (part === 'main') {
   await step('feed-addresses', async () => {
     await open('chooza_arc/feed/index/');
     feedUrls = (await page.locator(BLUR).allInnerTexts()).map((u) => u.trim()).filter(Boolean);
+    // The secret part of an address: the random folder after chooza_arc/.
+    for (const url of feedUrls) record(url.split('/chooza_arc/')[1]?.split('/')[0] ?? url);
     if (feedUrls.length === 0)
       throw new Error('no feed address on the feed page (is the feed address on?)');
   });

@@ -361,20 +361,34 @@ jobs:
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.64.1
           npx playwright install --with-deps chromium
       - name: Screenshots
+        env:
+          SCREENSHOT_SECRETS: ${{ runner.temp }}/screenshot-secrets.txt
         run: node module/Test/Ci/screenshots.mjs http://localhost/admin screenshots
       - name: Screenshot of the llms.txt refusal (the stand-in module's llms.txt turned on)
         # Also after a failed capture above: each part saves what it can.
         if: success() || failure()
         working-directory: magento
+        env:
+          SCREENSHOT_SECRETS: ${{ runner.temp }}/screenshot-secrets.txt
         run: |
           mysql -h 127.0.0.1 -uroot -pci-only-root magento -e \
             "INSERT INTO core_config_data (scope, scope_id, path, value) VALUES ('default', 0, 'llmtxt/general/enabled', '1') ON DUPLICATE KEY UPDATE value = '1';"
           bin/magento cache:clean config
           node ../module/Test/Ci/screenshots.mjs http://localhost/admin ../screenshots llms-refused
-      - name: Upload the screenshots
-        if: always()
+      - name: No secret readable in any screenshot (OCR, before the upload)
+        id: secrets
+        if: success() || failure()
+        env:
+          SCREENSHOT_SECRETS: ${{ runner.temp }}/screenshot-secrets.txt
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends tesseract-ocr imagemagick > /dev/null
+          bash module/Test/Ci/screenshots-check.sh screenshots "$SCREENSHOT_SECRETS"
+      - name: Upload the screenshots (only if the check above passed)
+        if: (success() || failure()) && steps.secrets.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: admin-screenshots
           path: screenshots/
+          retention-days: 1
           if-no-files-found: ignore
