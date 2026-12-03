@@ -83,4 +83,17 @@ class ModuleDeclarationTest extends TestCase
         $visible = trim((string) preg_replace('/<!--.*?-->/s', '', $readme));
         $this->assertStringStartsWith('**Pre-release, not for production stores.**', $visible);
     }
+
+    /**
+     * module:uninstall runs Setup\Uninstall only for a module in setup_module, and Magento
+     * writes that row only for a module with a setup_version.
+     *
+     * @return void
+     */
+    public function testModuleHasASetupVersionSoUninstallRuns(): void
+    {
+        $xml = simplexml_load_file($this->root() . '/etc/module.xml');
+        $this->assertNotFalse($xml);
+        $this->assertNotSame('', (string) $xml->module['setup_version']);
+    }
 }

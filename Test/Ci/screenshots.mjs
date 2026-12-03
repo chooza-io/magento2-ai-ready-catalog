@@ -171,8 +171,18 @@ async function filter(name, label) {
       `no "${label}" in the ${name} filter (${options.length} options: ${options.map((o) => o.label).join(' | ')}); the column's options: ${configured}`,
     );
   }
+  const count = page.locator('.admin__control-support-text').first();
+  const before = await count.innerText();
   await select.selectOption(option.value);
   await page.click('button[data-action="grid-filter-apply"]:visible');
+  // The grid reloads after Apply: wait for its record count to change.
+  await page
+    .waitForFunction(
+      (old) => document.querySelector('.admin__control-support-text')?.innerText !== old,
+      before,
+      { timeout: 60_000 },
+    )
+    .catch(() => {});
   await settle();
   console.log(
     `filter ${name} = ${option.label}: ${await page.locator('.admin__control-support-text').first().innerText()}`,

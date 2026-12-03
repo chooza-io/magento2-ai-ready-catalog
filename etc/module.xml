@@ -8,7 +8,9 @@
  */
 -->
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
-    <module name="Chooza_AiReadyCatalog">
+    <!-- setup_version: the schema is declarative, but Magento writes a module's setup_module row
+         only when it has one, and module:uninstall runs Setup\Uninstall only for modules there. -->
+    <module name="Chooza_AiReadyCatalog" setup_version="1.0.0">
         <sequence>
             <module name="Magento_Store"/>
             <module name="Magento_Catalog"/>
