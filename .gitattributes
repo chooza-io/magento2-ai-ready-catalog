@@ -1,0 +1,5 @@
+# Left out of Composer (Packagist) downloads: CI scripts, test fixtures and dev tools stay
+# in the repository, never in a store's vendor/ folder.
+/Test export-ignore
+/.github export-ignore
+/.gitattributes export-ignore

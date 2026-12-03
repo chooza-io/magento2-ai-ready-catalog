@@ -1,0 +1,52 @@
+{
+  "name": "chooza/module-ai-ready-catalog",
+  "description": "Chooza AI-Ready Catalog: a product data report, a product feed in OpenAI's format and an optional llms.txt for Magento 2.",
+  "type": "magento2-module",
+  "license": "OSL-3.0",
+  "keywords": [
+    "magento2",
+    "magento2-module",
+    "product feed",
+    "openai",
+    "chatgpt",
+    "llms.txt",
+    "product data"
+  ],
+  "homepage": "https://chooza.io",
+  "authors": [
+    {
+      "name": "Chooza",
+      "homepage": "https://chooza.io"
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/chooza-io/magento2-ai-ready-catalog/issues",
+    "source": "https://github.com/chooza-io/magento2-ai-ready-catalog"
+  },
+  "require": {
+    "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+    "ext-json": "*",
+    "ext-sodium": "*",
+    "magento/framework": "^103.0.6",
+    "magento/framework-message-queue": "*",
+    "magento/module-backend": "*",
+    "magento/module-catalog": "*",
+    "magento/module-catalog-inventory": "*",
+    "magento/module-cms": "*",
+    "magento/module-config": "*",
+    "magento/module-configurable-product": "*",
+    "magento/module-directory": "*",
+    "magento/module-mysql-mq": "*",
+    "magento/module-store": "*",
+    "magento/module-ui": "*",
+    "magento/module-url-rewrite": "*"
+  },
+  "autoload": {
+    "files": [
+      "registration.php"
+    ],
+    "psr-4": {
+      "Chooza\\AiReadyCatalog\\": ""
+    }
+  }
+}

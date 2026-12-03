@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Chooza AI-Ready Catalog.
+ *
+ * @copyright Chooza
+ * @license   https://opensource.org/license/osl-3-0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="Magento_Catalog::catalog">
+                    <resource id="Chooza_AiReadyCatalog::top" title="Chooza AI-Ready Catalog" translate="title" sortOrder="90">
+                        <resource id="Chooza_AiReadyCatalog::report" title="Product data report" translate="title" sortOrder="10"/>
+                        <resource id="Chooza_AiReadyCatalog::feed" title="OpenAI feed" translate="title" sortOrder="20"/>
+                        <resource id="Chooza_AiReadyCatalog::connect" title="Connect to Chooza" translate="title" sortOrder="30"/>
+                    </resource>
+                </resource>
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="Chooza_AiReadyCatalog::config" title="Chooza AI-Ready Catalog" translate="title" sortOrder="90"/>
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

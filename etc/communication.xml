@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Chooza AI-Ready Catalog.
+ *
+ * @copyright Chooza
+ * @license   https://opensource.org/license/osl-3-0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Communication/etc/communication.xsd">
+    <!-- One step of the catalog scan (about 20 seconds of work); each step queues the next. -->
+    <topic name="chooza_arc.scan.step" request="string">
+        <handler name="chooza_arc.scan.step" type="Chooza\AiReadyCatalog\Model\Scan\StepConsumer" method="process"/>
+    </topic>
+</config>

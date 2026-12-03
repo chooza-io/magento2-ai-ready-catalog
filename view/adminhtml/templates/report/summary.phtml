@@ -1,0 +1,109 @@
+<?php
+/**
+ * Chooza AI-Ready Catalog.
+ *
+ * @copyright Chooza
+ * @license   https://opensource.org/license/osl-3-0 OSL-3.0
+ */
+
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Chooza\AiReadyCatalog\ViewModel\Report $report */
+$report = $block->getData('view_model');
+$scan = $report->scan();
+?>
+<div class="chooza-arc">
+    <form method="post" action="<?= $escaper->escapeUrl($block->getUrl('chooza_arc/report/scan')) ?>">
+        <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+        <p dir="auto">
+            <?php if ($scan['status'] !== 'idle'): ?>
+                <?= $escaper->escapeHtml(__(
+                    'A scan is running: %1 products read so far. It runs in the background with Magento\'s cron.',
+                    (int) $scan['done']
+                )) ?>
+            <?php elseif ((int) $scan['current'] === 0): ?>
+                <?= $escaper->escapeHtml(__(
+                    'No scan yet. The first one starts within the hour (with Magento\'s cron), or now:'
+                )) ?>
+            <?php else: ?>
+                <?= $escaper->escapeHtml(__('Last full scan:')) ?>
+                <bdi><?= $escaper->escapeHtml($block->formatDate(
+                    date('Y-m-d H:i:s', (int) $scan['finished_at']),
+                    \IntlDateFormatter::MEDIUM,
+                    true
+                )) ?></bdi>.
+            <?php endif; ?>
+            <button type="submit" class="action-secondary"><?= $escaper->escapeHtml(__('Scan now')) ?></button>
+        </p>
+        <?php if ($scan['error'] !== ''): ?>
+            <div class="message message-error" dir="auto">
+                <?= $escaper->escapeHtml(__('The last scan stopped with an error: %1', $scan['error'])) ?>
+            </div>
+        <?php endif; ?>
+    </form>
+    <?php foreach ($report->stores() as $store): ?>
+        <?php $summary = $store['summary']; ?>
+        <?php $feed = $store['feed']; ?>
+        <section class="admin__page-section">
+            <h2 class="admin__page-section-title" dir="auto"><bdi><?= $escaper->escapeHtml($store['name']) ?></bdi></h2>
+            <p dir="auto">
+                <strong><?= $escaper->escapeHtml(__('Catalog score: %1', $summary['score'] ?? '–')) ?></strong>
+                · <?= $escaper->escapeHtml(__('%1 products', $summary['products'])) ?>
+                · <?= $escaper->escapeHtml(__(
+                    'based on %1 of %2 checks',
+                    $summary['checked'],
+                    $summary['applicable']
+                )) ?>
+                · <strong class="chooza-arc-feed-ready"><?= $escaper->escapeHtml($feed === null
+                    ? __('Feed-ready: not checked yet (after the next feed build)')
+                    : __('Feed-ready: %1 of %2 products', $feed['ready'], $feed['products'])) ?></strong>
+            </p>
+            <?php if ($feed !== null && $feed['ready'] === 0): ?>
+                <div class="message message-warning" dir="auto">
+                    <?= $escaper->escapeHtml($feed['products'] === 0
+                        ? __('The OpenAI feed has no products for this store view, so it isn’t ready, '
+                            . 'whatever the score.')
+                        : __(
+                            'None of these products can go in the OpenAI feed yet, so the catalog isn’t '
+                            . 'ready, whatever the score. Most common reason: %1.',
+                            __($feed['reason'])
+                        )) ?>
+                    <a href="<?= $escaper->escapeUrl($block->getUrl('chooza_arc/feed/index')) ?>"><?=
+                        $escaper->escapeHtml(__('See the OpenAI feed'))
+                    ?></a>
+                </div>
+            <?php endif; ?>
+            <?php if ($store['issues'] !== []): ?>
+                <table class="data-grid">
+                    <thead>
+                        <tr>
+                            <th class="data-grid-th" dir="auto"><?= $escaper->escapeHtml(__('Fix first')) ?></th>
+                            <th class="data-grid-th" dir="auto"><?= $escaper->escapeHtml(__('Products')) ?></th>
+                            <th class="data-grid-th" dir="auto"><?= $escaper->escapeHtml(__('Why it matters')) ?></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach (array_slice($store['issues'], 0, 8) as $issue): ?>
+                            <tr>
+                                <td dir="auto">
+                                    <?= $escaper->escapeHtml(__($issue['issue'])) ?><br/>
+                                    <small class="chooza-arc-tag"><?= $escaper->escapeHtml($issue['required']
+                                        ? __('Required for the feed')
+                                        : __('Helpful')) ?></small>
+                                </td>
+                                <td><?= (int) $issue['products'] ?></td>
+                                <td dir="auto"><?= $escaper->escapeHtml(__($issue['why'])) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php endif; ?>
+        </section>
+    <?php endforeach; ?>
+    <p dir="auto" class="note">
+        <?= $escaper->escapeHtml(__(
+            'These checks show whether your product data is complete and correct. No tool can guarantee that '
+            . 'ChatGPT or other AI tools will use or recommend your products.'
+        )) ?>
+    </p>
+</div>

@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Chooza AI-Ready Catalog.
+ *
+ * @copyright Chooza
+ * @license   https://opensource.org/license/osl-3-0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="chooza_arc" translate="label" type="text" sortOrder="900" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Chooza AI-Ready Catalog</label>
+            <tab>catalog</tab>
+            <resource>Chooza_AiReadyCatalog::config</resource>
+            <group id="feed" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>OpenAI feed</label>
+                <comment>The feed is built by Magento's cron, one file per store view. We don't submit anything to OpenAI: to use the feed you apply to OpenAI and must be approved, and OpenAI's standard upload is US-first.</comment>
+                <field id="seller_name" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Seller name</label>
+                    <comment>Empty: your store name (Stores › Configuration › General › Store Information).</comment>
+                </field>
+                <field id="seller_url" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Seller address</label>
+                    <comment>Empty: the store view's address.</comment>
+                </field>
+                <field id="store_country" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Store country</label>
+                    <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <comment>Empty: your default country (General › Country Options).</comment>
+                </field>
+                <field id="target_countries" translate="label" type="multiselect" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Target countries</label>
+                    <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
+                    <can_be_empty>1</can_be_empty>
+                </field>
+                <field id="public_url" translate="label comment" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Feed address</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Yes: a copy of the feed at a hard-to-guess address under your media folder, for OpenAI to fetch. No: the feed is only downloadable from this admin.</comment>
+                </field>
+            </group>
+            <group id="mapping" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Where brand, GTIN and MPN come from</label>
+                <comment>Magento has no built-in brand or GTIN field. By default we read the attributes stores use most (brand or manufacturer; gtin, ean, upc, isbn or barcode; mpn). Pick another attribute if yours is called something else.</comment>
+                <field id="brand" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Brand</label>
+                    <source_model>Chooza\AiReadyCatalog\Model\Config\Source\ProductAttributes</source_model>
+                </field>
+                <field id="gtin" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>GTIN (EAN, UPC, ISBN)</label>
+                    <source_model>Chooza\AiReadyCatalog\Model\Config\Source\ProductAttributes</source_model>
+                </field>
+                <field id="mpn" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>MPN</label>
+                    <source_model>Chooza\AiReadyCatalog\Model\Config\Source\ProductAttributes</source_model>
+                </field>
+            </group>
+            <group id="llms" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>llms.txt (optional, off by default)</label>
+                <comment>llms.txt is a short text file at the root of your site that lists your most useful pages for AI tools. It is available to AI tools that read llms.txt. We don't submit it anywhere, and it changes nothing on your product pages. If your site already has an llms.txt, we say so and don't replace it.</comment>
+                <field id="status" translate="label" type="label" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Status</label>
+                    <frontend_model>Chooza\AiReadyCatalog\Block\Adminhtml\System\Config\LlmsStatus</frontend_model>
+                </field>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Serve llms.txt at the root of the site</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <backend_model>Chooza\AiReadyCatalog\Model\Config\Backend\LlmsEnabled</backend_model>
+                </field>
+                <field id="description" translate="label comment" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Store description</label>
+                    <comment>One or two sentences on what you sell. Empty: your default meta description.</comment>
+                </field>
+                <field id="categories" translate="label comment" type="multiselect" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Product categories</label>
+                    <source_model>Chooza\AiReadyCatalog\Model\Config\Source\Categories</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <comment>Your key category pages, largest first.</comment>
+                </field>
+                <field id="pages" translate="label comment" type="multiselect" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Pages</label>
+                    <source_model>Chooza\AiReadyCatalog\Model\Config\Source\LlmsPages</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <comment>For example About, Contact, Store locations, Shipping and Returns. Your home page is always listed. At most 30 links in all.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

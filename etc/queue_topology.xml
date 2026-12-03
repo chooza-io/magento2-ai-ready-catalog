@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Chooza AI-Ready Catalog.
+ *
+ * @copyright Chooza
+ * @license   https://opensource.org/license/osl-3-0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework-message-queue:etc/topology.xsd">
+    <exchange name="magento-db" type="topic" connection="db">
+        <binding id="choozaArcScanStep" topic="chooza_arc.scan.step" destinationType="queue"
+                 destination="chooza_arc.scan.step"/>
+    </exchange>
+</config>

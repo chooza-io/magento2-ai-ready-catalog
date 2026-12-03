@@ -1,0 +1,217 @@
+can’t be turned on here:,can’t be turned on here:
+on. Available to AI tools that read llms.txt at,on. Available to AI tools that read llms.txt at
+off.,off.
+"Your site answers /llms.txt with a web page (%1), and it answers a made-up address the same way, so this looks like your theme’s page for missing addresses, not an llms.txt. It doesn’t stop us. See it for yourself:","Your site answers /llms.txt with a web page (%1), and it answers a made-up address the same way, so this looks like your theme’s page for missing addresses, not an llms.txt. It doesn’t stop us. See it for yourself:"
+We couldn’t read /llms.txt from your site to double-check it (your server may block requests to itself). The other checks still apply.,We couldn’t read /llms.txt from your site to double-check it (your server may block requests to itself). The other checks still apply.
+Check for another llms.txt again,Check for another llms.txt again
+That connection attempt expired or did not come from this store. Please click Connect again.,That connection attempt expired or did not come from this store. Please click Connect again.
+Chooza sent back an unexpected answer. Please try again.,Chooza sent back an unexpected answer. Please try again.
+"Connected to Chooza. Your products are being sent now, in-stock products first.","Connected to Chooza. Your products are being sent now, in-stock products first."
+"We couldn't reach Chooza, so nothing changed. Please try again in a few minutes.","We couldn't reach Chooza, so nothing changed. Please try again in a few minutes."
+Disconnected. Chooza is deleting the products it had from your store.,Disconnected. Chooza is deleting the products it had from your store.
+Disconnected. Your products are hidden from the Chooza assistant and kept; they come back if you reconnect.,Disconnected. Your products are hidden from the Chooza assistant and kept; they come back if you reconnect.
+Connect to Chooza,Connect to Chooza
+This feed hasn't been built yet.,This feed hasn't been built yet.
+OpenAI feed,OpenAI feed
+The feeds will be rebuilt within 10 minutes.,The feeds will be rebuilt within 10 minutes.
+Checked /llms.txt again for every store view.,Checked /llms.txt again for every store view.
+Product data report,Product data report
+Scan queued. It runs in the background with Magento's cron; this page shows it when it's done.,Scan queued. It runs in the background with Magento's cron; this page shows it when it's done.
+A scan is already running.,A scan is already running.
+llms.txt stays off for %1: %2,llms.txt stays off for %1: %2
+%1 and %2,%1 and %2
+Read the usual attributes,Read the usual attributes
+Home,Home
+Pages,Pages
+Product categories,Product categories
+"This store view isn’t at the root of its domain (%1), and llms.txt only works there (for example example.com/llms.txt).","This store view isn’t at the root of its domain (%1), and llms.txt only works there (for example example.com/llms.txt)."
+"An llms.txt file already exists in your site’s folder (pub/llms.txt). We never replace it. If you want us to serve llms.txt instead, delete or rename that file first.","An llms.txt file already exists in your site’s folder (pub/llms.txt). We never replace it. If you want us to serve llms.txt instead, delete or rename that file first."
+"%1 already serves llms.txt (its llms.txt setting is on). Keep theirs, or turn it off in that module first; two modules can’t answer the same address.","%1 already serves llms.txt (its llms.txt setting is on). Keep theirs, or turn it off in that module first; two modules can’t answer the same address."
+A URL rewrite for llms.txt exists for this store view (Marketing › SEO & Search › URL Rewrites). Delete it first if you want us to serve llms.txt.,A URL rewrite for llms.txt exists for this store view (Marketing › SEO & Search › URL Rewrites). Delete it first if you want us to serve llms.txt.
+"Your site already answers at /llms.txt (%1): another module, your theme or your server. We stop so we don’t replace it. Open it to see what it is; if it shouldn’t be there, remove it and check again.","Your site already answers at /llms.txt (%1): another module, your theme or your server. We stop so we don’t replace it. Open it to see what it is; if it shouldn’t be there, remove it and check again."
+starting “%1”,starting “%1”
+Edit product,Edit product
+"Optional. Connect your store to Chooza, an AI shopping assistant for your store. Nothing is sent to Chooza until you click Connect. Then your products are sent (title, descriptions, price, stock, images, brand, GTIN, MPN, category, attributes and variations) for one store view, with your store’s website address, catalog size and quality score; never anything about your customers or orders. Chooza’s shopping assistant is a paid service with a free trial.","Optional. Connect your store to Chooza, an AI shopping assistant for your store. Nothing is sent to Chooza until you click Connect. Then your products are sent (title, descriptions, price, stock, images, brand, GTIN, MPN, category, attributes and variations) for one store view, with your store’s website address, catalog size and quality score; never anything about your customers or orders. Chooza’s shopping assistant is a paid service with a free trial."
+Store view to send,Store view to send
+Chooza privacy policy,Chooza privacy policy
+Terms,Terms
+"Chooza no longer accepts this store's key, so syncing stopped. Disconnect, then connect again.","Chooza no longer accepts this store's key, so syncing stopped. Disconnect, then connect again."
+Connected to Chooza.,Connected to Chooza.
+Store view: %1.,Store view: %1.
+Chooza couldn't check your domain yet; it tries again.,Chooza couldn't check your domain yet; it tries again.
+"Sending your products now (%1 sent so far), in-stock products first.","Sending your products now (%1 sent so far), in-stock products first."
+%1 of %2 products accepted by Chooza.,%1 of %2 products accepted by Chooza.
+The last sync didn't finish (%1). It is retried automatically.,The last sync didn't finish (%1). It is retried automatically.
+Delete my products on Chooza,Delete my products on Chooza
+Disconnect,Disconnect
+"A product feed in OpenAI's format (JSONL), one per store view. We don't submit anything to OpenAI. To use the feed you have to apply to OpenAI and be approved, and OpenAI's standard upload is US-first; other markets need OpenAI's confirmation.","A product feed in OpenAI's format (JSONL), one per store view. We don't submit anything to OpenAI. To use the feed you have to apply to OpenAI and be approved, and OpenAI's standard upload is US-first; other markets need OpenAI's confirmation."
+"Feed settings (seller name, countries, feed address)","Feed settings (seller name, countries, feed address)"
+Rebuild now,Rebuild now
+"Not built yet: the feed is built by Magento's cron, every day and after product changes.","Not built yet: the feed is built by Magento's cron, every day and after product changes."
+"%1 rows in the feed, %2 left out. Built","%1 rows in the feed, %2 left out. Built"
+Download the JSONL file,Download the JSONL file
+Feed address (to give to OpenAI):,Feed address (to give to OpenAI):
+Why rows are left out,Why rows are left out
+Rows,Rows
+A scan is running: %1 products read so far. It runs in the background with Magento's cron.,A scan is running: %1 products read so far. It runs in the background with Magento's cron.
+"No scan yet. The first one starts within the hour (with Magento's cron), or now:","No scan yet. The first one starts within the hour (with Magento's cron), or now:"
+Last full scan:,Last full scan:
+Scan now,Scan now
+The last scan stopped with an error: %1,The last scan stopped with an error: %1
+Catalog score: %1,Catalog score: %1
+%1 products,%1 products
+based on %1 of %2 checks,based on %1 of %2 checks
+Fix first,Fix first
+Products,Products
+Why it matters,Why it matters
+issue,issue
+why,why
+These checks show whether your product data is complete and correct. No tool can guarantee that ChatGPT or other AI tools will use or recommend your products.,These checks show whether your product data is complete and correct. No tool can guarantee that ChatGPT or other AI tools will use or recommend your products.
+Enabled,Enabled
+Title,Title
+Menu,Menu
+Settings,Settings
+Chooza AI-Ready Catalog,Chooza AI-Ready Catalog
+Settings and llms.txt,Settings and llms.txt
+"The feed is built by Magento's cron, one file per store view. We don't submit anything to OpenAI: to use the feed you apply to OpenAI and must be approved, and OpenAI's standard upload is US-first.","The feed is built by Magento's cron, one file per store view. We don't submit anything to OpenAI: to use the feed you apply to OpenAI and must be approved, and OpenAI's standard upload is US-first."
+Seller name,Seller name
+Empty: your store name (Stores › Configuration › General › Store Information).,Empty: your store name (Stores › Configuration › General › Store Information).
+Seller address,Seller address
+Empty: the store view's address.,Empty: the store view's address.
+Store country,Store country
+Empty: your default country (General › Country Options).,Empty: your default country (General › Country Options).
+Target countries,Target countries
+Feed address,Feed address
+"Yes: a copy of the feed at a hard-to-guess address under your media folder, for OpenAI to fetch. No: the feed is only downloadable from this admin.","Yes: a copy of the feed at a hard-to-guess address under your media folder, for OpenAI to fetch. No: the feed is only downloadable from this admin."
+"Where brand, GTIN and MPN come from","Where brand, GTIN and MPN come from"
+"Magento has no built-in brand or GTIN field. By default we read the attributes stores use most (brand or manufacturer; gtin, ean, upc, isbn or barcode; mpn). Pick another attribute if yours is called something else.","Magento has no built-in brand or GTIN field. By default we read the attributes stores use most (brand or manufacturer; gtin, ean, upc, isbn or barcode; mpn). Pick another attribute if yours is called something else."
+Brand,Brand
+"GTIN (EAN, UPC, ISBN)","GTIN (EAN, UPC, ISBN)"
+MPN,MPN
+"llms.txt (optional, off by default)","llms.txt (optional, off by default)"
+"llms.txt is a short text file at the root of your site that lists your most useful pages for AI tools. It is available to AI tools that read llms.txt. We don't submit it anywhere, and it changes nothing on your product pages. If your site already has an llms.txt, we say so and don't replace it.","llms.txt is a short text file at the root of your site that lists your most useful pages for AI tools. It is available to AI tools that read llms.txt. We don't submit it anywhere, and it changes nothing on your product pages. If your site already has an llms.txt, we say so and don't replace it."
+Status,Status
+Serve llms.txt at the root of the site,Serve llms.txt at the root of the site
+Store description,Store description
+One or two sentences on what you sell. Empty: your default meta description.,One or two sentences on what you sell. Empty: your default meta description.
+"Your key category pages, largest first.","Your key category pages, largest first."
+"For example About, Contact, Store locations, Shipping and Returns. Your home page is always listed. At most 30 links in all.","For example About, Contact, Store locations, Shipping and Returns. Your home page is always listed. At most 30 links in all."
+Score,Score
+Product,Product
+SKU,SKU
+Store view,Store view
+Variations checked,Variations checked
+Issues,Issues
+Issue,Issue
+Edit,Edit
+Title missing,Title missing
+The title is the first thing an AI tool reads and quotes. Without it the product can't be listed.,The title is the first thing an AI tool reads and quotes. Without it the product can't be listed.
+Title length,Title length
+Title longer than 150 characters,Title longer than 150 characters
+OpenAI's product feed allows titles of at most 150 characters. Longer titles are rejected or cut off.,OpenAI's product feed allows titles of at most 150 characters. Longer titles are rejected or cut off.
+Description,Description
+Description missing,Description missing
+"AI tools answer shopper questions from the description: what it is, what it's for, what's included.","AI tools answer shopper questions from the description: what it is, what it's for, what's included."
+Description length,Description length
+"Description longer than 5,000 characters","Description longer than 5,000 characters"
+"OpenAI's product feed allows descriptions of at most 5,000 characters.","OpenAI's product feed allows descriptions of at most 5,000 characters."
+Description adds detail,Description adds detail
+Description only repeats the title,Description only repeats the title
+A description that only repeats the title gives AI tools nothing more to answer questions with.,A description that only repeats the title gives AI tools nothing more to answer questions with.
+Short description,Short description
+Short description missing,Short description missing
+"A short summary gives AI tools a ready one-line answer to ""what is this?"".","A short summary gives AI tools a ready one-line answer to ""what is this?""."
+Price,Price
+Price missing or 0,Price missing or 0
+Shoppers ask what things cost. A product without a price can't be listed in a product feed.,Shoppers ask what things cost. A product without a price can't be listed in a product feed.
+Currency,Currency
+Currency missing,Currency missing
+"A price needs its currency (like USD or AED). Product feeds write prices as ""79.99 USD"".","A price needs its currency (like USD or AED). Product feeds write prices as ""79.99 USD""."
+Stock status,Stock status
+Stock status missing or unclear,Stock status missing or unclear
+AI tools avoid recommending products they can't confirm are in stock.,AI tools avoid recommending products they can't confirm are in stock.
+Main image,Main image
+Main image missing,Main image missing
+"Product feeds require a main image, and shoppers rarely choose a product they can't see.","Product feeds require a main image, and shoppers rarely choose a product they can't see."
+More images,More images
+No additional images,No additional images
+More angles and details help shoppers decide without opening the product page.,More angles and details help shoppers decide without opening the product page.
+Brand missing,Brand missing
+"OpenAI's product feed requires a brand, and shoppers often ask for products by brand.","OpenAI's product feed requires a brand, and shoppers often ask for products by brand."
+GTIN valid,GTIN valid
+GTIN invalid (length or check digit),GTIN invalid (length or check digit)
+"A GTIN (barcode number) must have 8, 12, 13 or 14 digits and a correct check digit, with no spaces or dashes. A wrong one is worse than none: it can match the wrong product.","A GTIN (barcode number) must have 8, 12, 13 or 14 digits and a correct check digit, with no spaces or dashes. A wrong one is worse than none: it can match the wrong product."
+GTIN or MPN,GTIN or MPN
+No GTIN or MPN,No GTIN or MPN
+A GTIN or manufacturer part number lets tools match your product to the same item elsewhere and to shopper searches for a model.,A GTIN or manufacturer part number lets tools match your product to the same item elsewhere and to shopper searches for a model.
+Category,Category
+No category,No category
+"The category tells AI tools what kind of product this is, so it shows up for the right questions.","The category tells AI tools what kind of product this is, so it shows up for the right questions."
+Colour,Colour
+Colour missing (most products in this category have it),Colour missing (most products in this category have it)
+Shoppers filter and ask by colour. We only flag this when at least half of the products in the same category (of 10 or more) have a colour.,Shoppers filter and ask by colour. We only flag this when at least half of the products in the same category (of 10 or more) have a colour.
+Size,Size
+Size missing (most products in this category have it),Size missing (most products in this category have it)
+Shoppers ask whether a size is available. We only flag this when at least half of the products in the same category (of 10 or more) have a size.,Shoppers ask whether a size is available. We only flag this when at least half of the products in the same category (of 10 or more) have a size.
+Material,Material
+Material missing (most products in this category have it),Material missing (most products in this category have it)
+Shoppers ask what things are made of. We only flag this when at least half of the products in the same category (of 10 or more) have a material.,Shoppers ask what things are made of. We only flag this when at least half of the products in the same category (of 10 or more) have a material.
+Dimensions,Dimensions
+Dimensions missing,Dimensions missing
+"Shoppers ask ""will it fit?"". Only checked for physical products that ship.","Shoppers ask ""will it fit?"". Only checked for physical products that ship."
+Weight,Weight
+Weight missing,Weight missing
+Weight answers shipping and handling questions. Only checked for physical products that ship.,Weight answers shipping and handling questions. Only checked for physical products that ship.
+Variant grouping,Variant grouping
+"Variation not grouped with its product, or identical to another variation","Variation not grouped with its product, or identical to another variation"
+"Variations (sizes, colours) must share a group id and differ from each other, so tools show them as options of one product, not as duplicates.","Variations (sizes, colours) must share a group id and differ from each other, so tools show them as options of one product, not as duplicates."
+Variation values,Variation values
+"Variation set to ""Any"" for an attribute","Variation set to ""Any"" for an attribute"
+"""Any"" is a valid WooCommerce setup, but a variation set to ""Any"" can't be listed as its own item in a product feed, because it has no single value for that attribute.","""Any"" is a valid WooCommerce setup, but a variation set to ""Any"" can't be listed as its own item in a product feed, because it has no single value for that attribute."
+Extra details,Extra details
+"Extra attributes (fit, pattern, care, compatibility…) answer more shopper questions. Products with 3 or more score a bonus; fewer is never counted against a product.","Extra attributes (fit, pattern, care, compatibility…) answer more shopper questions. Products with 3 or more score a bonus; fewer is never counted against a product."
+No title,No title
+No description,No description
+No product page address,No product page address
+"No brand (set a brand attribute, or choose one in the settings)","No brand (set a brand attribute, or choose one in the settings)"
+No seller name (settings),No seller name (settings)
+No main image,No main image
+No stock status,No stock status
+No valid currency,No valid currency
+No price above zero,No price above zero
+No target countries (settings),No target countries (settings)
+No store country (settings),No store country (settings)
+"A variation option set to ""Any""","A variation option set to ""Any"""
+Connecting was cancelled. Nothing was sent to Chooza.,Connecting was cancelled. Nothing was sent to Chooza.
+"This website is already connected to another Chooza account. If it is yours, sign in with that account, or contact Chooza.","This website is already connected to another Chooza account. If it is yours, sign in with that account, or contact Chooza."
+That connect link was already used. Click Connect to Chooza again to start a new one.,That connect link was already used. Click Connect to Chooza again to start a new one.
+Too many connect attempts in the last hour. Please try again later.,Too many connect attempts in the last hour. Please try again later.
+Chooza could not connect this store. Please try again.,Chooza could not connect this store. Please try again.
+New feed address,New feed address
+"Anyone with this address can download the feed. If you shared it by mistake, get a new address: the old one stops working.","Anyone with this address can download the feed. If you shared it by mistake, get a new address: the old one stops working."
+The feed has a new address. The old address no longer works.,The feed has a new address. The old address no longer works.
+That store view no longer exists.,That store view no longer exists.
+Give each product a name.,Give each product a name.
+Shorten product names to 150 characters or fewer.,Shorten product names to 150 characters or fewer.
+Add a description to each product.,Add a description to each product.
+"Shorten descriptions to 5,000 characters or fewer.","Shorten descriptions to 5,000 characters or fewer."
+Check that the product is visible in the catalog and has a URL key.,Check that the product is visible in the catalog and has a URL key.
+"Fill in a brand attribute on your products, or choose the attribute that holds your brands in the settings (Where brand, GTIN and MPN come from).","Fill in a brand attribute on your products, or choose the attribute that holds your brands in the settings (Where brand, GTIN and MPN come from)."
+Enter a seller name in the feed settings.,Enter a seller name in the feed settings.
+Set a base image on each product.,Set a base image on each product.
+Set a stock status on each product.,Set a stock status on each product.
+Check the store view's currency (Stores › Configuration › General › Currency Setup).,Check the store view's currency (Stores › Configuration › General › Currency Setup).
+Set a price above zero.,Set a price above zero.
+Enter target countries in the feed settings.,Enter target countries in the feed settings.
+Enter your store country in the feed settings.,Enter your store country in the feed settings.
+Set each variation's options to exact values.,Set each variation's options to exact values.
+Most rows are left out. The main reason: %1 (%2 of %3 rows).,Most rows are left out. The main reason: %1 (%2 of %3 rows).
+Every reason is listed below.,Every reason is listed below.
+How to fix,How to fix
+Feed-ready: not checked yet (after the next feed build),Feed-ready: not checked yet (after the next feed build)
+Feed-ready: %1 of %2 products,Feed-ready: %1 of %2 products
+"The OpenAI feed has no products for this store view, so it isn’t ready, whatever the score.","The OpenAI feed has no products for this store view, so it isn’t ready, whatever the score."
+"None of these products can go in the OpenAI feed yet, so the catalog isn’t ready, whatever the score. Most common reason: %1.","None of these products can go in the OpenAI feed yet, so the catalog isn’t ready, whatever the score. Most common reason: %1."
+See the OpenAI feed,See the OpenAI feed
+Required for the feed,Required for the feed
+Helpful,Helpful

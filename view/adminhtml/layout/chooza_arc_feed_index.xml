@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Chooza AI-Ready Catalog.
+ *
+ * @copyright Chooza
+ * @license   https://opensource.org/license/osl-3-0 OSL-3.0
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Backend\Block\Template" name="chooza_arc_feed_status"
+                   template="Chooza_AiReadyCatalog::feed/status.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Chooza\AiReadyCatalog\ViewModel\Feed</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

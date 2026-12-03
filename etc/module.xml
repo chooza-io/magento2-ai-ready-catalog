@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Chooza AI-Ready Catalog.
+ *
+ * @copyright Chooza
+ * @license   https://opensource.org/license/osl-3-0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <!-- setup_version: the schema is declarative, but Magento writes a module's setup_module row
+         only when it has one, and module:uninstall runs Setup\Uninstall only for modules there. -->
+    <module name="Chooza_AiReadyCatalog" setup_version="1.0.0">
+        <sequence>
+            <module name="Magento_Store"/>
+            <module name="Magento_Catalog"/>
+            <module name="Magento_CatalogInventory"/>
+            <module name="Magento_ConfigurableProduct"/>
+            <module name="Magento_Cms"/>
+            <module name="Magento_UrlRewrite"/>
+            <module name="Magento_MysqlMq"/>
+            <module name="Magento_Ui"/>
+        </sequence>
+    </module>
+</config>

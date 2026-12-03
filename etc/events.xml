@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Chooza AI-Ready Catalog.
+ *
+ * @copyright Chooza
+ * @license   https://opensource.org/license/osl-3-0 OSL-3.0
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="catalog_product_save_after">
+        <observer name="chooza_arc_product_saved" instance="Chooza\AiReadyCatalog\Observer\ProductChanged"/>
+    </event>
+    <event name="catalog_product_delete_after">
+        <observer name="chooza_arc_product_deleted" instance="Chooza\AiReadyCatalog\Observer\ProductChanged"/>
+    </event>
+    <!-- The product grid's mass actions ("Update attributes", "Change status") save no product. -->
+    <event name="catalog_product_attribute_update_before">
+        <observer name="chooza_arc_products_mass_updated" instance="Chooza\AiReadyCatalog\Observer\ProductChanged"/>
+    </event>
+    <event name="cataloginventory_stock_item_save_after">
+        <observer name="chooza_arc_stock_saved" instance="Chooza\AiReadyCatalog\Observer\ProductChanged"/>
+    </event>
+</config>
