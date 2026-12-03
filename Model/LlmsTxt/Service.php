@@ -194,7 +194,7 @@ class Service
         // Never a system page (404, "enable cookies", the home page again), even one picked
         // before the picker left them out.
         $identifiers = array_diff(
-            array_map([LlmsPages::class, 'identifier'], $this->config->list(Config::LLMS_PAGES, $storeId)),
+            array_map([$this->pagePicker, 'identifier'], $this->config->list(Config::LLMS_PAGES, $storeId)),
             $this->pagePicker->systemPages($storeId)
         );
         if ($identifiers !== []) {

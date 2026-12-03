@@ -57,7 +57,7 @@ class LlmsPages implements OptionSourceInterface
         $system = $this->systemPages(null);
         $out = [];
         foreach ($this->pages->toOptionArray() as $option) {
-            if (!in_array(self::identifier((string) $option['value']), $system, true)) {
+            if (!in_array($this->identifier((string) $option['value']), $system, true)) {
                 $out[] = $option;
             }
         }
@@ -78,7 +78,7 @@ class LlmsPages implements OptionSourceInterface
                 ? $this->scopeConfig->getValue($path)
                 : $this->scopeConfig->getValue($path, 'store', $storeId);
             if (is_string($value) && $value !== '') {
-                $out[] = self::identifier($value);
+                $out[] = $this->identifier($value);
             }
         }
         return array_values(array_unique($out));
@@ -90,7 +90,7 @@ class LlmsPages implements OptionSourceInterface
      * @param string $value Picker value.
      * @return string
      */
-    public static function identifier(string $value): string
+    public function identifier(string $value): string
     {
         return (string) strtok($value, '|');
     }
