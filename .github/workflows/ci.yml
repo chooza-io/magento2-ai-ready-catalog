@@ -249,3 +249,130 @@ jobs:
             validation.md
             magento/scan-time.txt
           if-no-files-found: ignore
+
+  screenshots:
+    # The admin screens, captured with Playwright on the same synthetic store (Luma sample data
+    # and the 10,000 invented products): for review, never compared automatically.
+    name: Admin screenshots (Magento 2.4.9, PHP 8.5)
+    needs: fast
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only-root
+          MYSQL_DATABASE: magento
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-only-root"
+          --health-interval=10s --health-timeout=5s --health-retries=20
+      opensearch:
+        image: opensearchproject/opensearch:2.19.2
+        env:
+          discovery.type: single-node
+          DISABLE_SECURITY_PLUGIN: 'true'
+          DISABLE_INSTALL_DEMO_CONFIG: 'true'
+          OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+        ports: ['9200:9200']
+        options: >-
+          --health-cmd="curl -fs http://localhost:9200/_cluster/health"
+          --health-interval=10s --health-timeout=5s --health-retries=30
+    env:
+      ADMIN_PASSWORD: ci-only-Admin123
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: module
+      - uses: ./module/.github/actions/magento
+        with:
+          magento: '2.4.9'
+          php: '8.5'
+          composer: v2
+      - name: Install Magento (synthetic test store)
+        working-directory: magento
+        run: |
+          mysql -h 127.0.0.1 -uroot -pci-only-root -e "SET GLOBAL log_bin_trust_function_creators = 1;"
+          bin/magento setup:install \
+            --base-url=http://localhost/ \
+            --db-host=127.0.0.1 --db-name=magento --db-user=root --db-password=ci-only-root \
+            --admin-firstname=Test --admin-lastname=Admin --admin-email=admin@example.test \
+            --admin-user=admin --admin-password="$ADMIN_PASSWORD" \
+            --language=en_US --currency=USD --timezone=UTC --use-rewrites=1 \
+            --search-engine=opensearch --opensearch-host=127.0.0.1 --opensearch-port=9200 \
+            --backend-frontname=admin --cleanup-database
+      - name: Admin for a browser (no two-factor sign-in, no usage-data popup)
+        working-directory: magento
+        run: |
+          bin/magento module:disable Magento_AdminAdobeImsTwoFactorAuth Magento_TwoFactorAuth Magento_AdminAnalytics
+          bin/magento config:set admin/security/use_form_key 0
+          bin/magento config:set admin/security/session_lifetime 86400
+          bin/magento config:set admin/captcha/enable 0
+      - name: A stand-in for another llms.txt module (empty, for the refusal screenshot)
+        working-directory: magento
+        run: |
+          # Registered under a name the module knows (Model/LlmsTxt/KnownModules.php); its
+          # setting is turned on just before the refusal screenshot.
+          mkdir -p app/code/MageOS/LlmTxt/etc
+          printf '%s\n' '<?php' \
+            "\\Magento\\Framework\\Component\\ComponentRegistrar::register(\\Magento\\Framework\\Component\\ComponentRegistrar::MODULE, 'MageOS_LlmTxt', __DIR__);" \
+            > app/code/MageOS/LlmTxt/registration.php
+          printf '%s\n' '<?xml version="1.0"?>' \
+            '<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">' \
+            '    <module name="MageOS_LlmTxt"/>' \
+            '</config>' > app/code/MageOS/LlmTxt/etc/module.xml
+      - name: Luma sample data
+        working-directory: magento
+        run: |
+          bin/magento sampledata:deploy
+          bin/magento setup:upgrade
+          bin/magento module:status MageOS_LlmTxt | tee stand-in.txt
+          grep -q 'Module is enabled' stand-in.txt
+      - name: The synthetic catalog (10,000 invented products, English and Arabic store views)
+        working-directory: magento
+        run: |
+          php ../module/Test/Ci/synthetic.php "$PWD" ../module/Test/Fixtures/synthetic/catalog.json.gz
+          bin/magento indexer:reindex
+      - name: Compile
+        working-directory: magento
+        run: bin/magento setup:di:compile
+      - name: Serve the store (nginx + php-fpm, Magento's nginx.conf.sample)
+        working-directory: magento
+        run: |
+          sudo sed -i "s/^user = .*/user = $USER/; s/^group = .*/group = $USER/; s/^listen.owner = .*/listen.owner = $USER/; s/^listen.group = .*/listen.group = $USER/" /etc/php/8.5/fpm/pool.d/www.conf
+          echo 'php_admin_value[memory_limit] = 2G' | sudo tee -a /etc/php/8.5/fpm/pool.d/www.conf > /dev/null
+          sudo systemctl restart php8.5-fpm
+          sudo sed -i "s/^user .*/user $USER;/" /etc/nginx/nginx.conf
+          printf 'upstream fastcgi_backend { server unix:/run/php/php8.5-fpm.sock; }\nserver {\n  listen 80;\n  server_name localhost;\n  set $MAGE_ROOT %s;\n  include %s/nginx.conf.sample;\n}\n' \
+            "$PWD" "$PWD" | sudo tee /etc/nginx/sites-enabled/default > /dev/null
+          sudo nginx -t
+          sudo systemctl restart nginx
+          bin/magento cache:flush
+          curl -fsS -o /dev/null -w 'Home page: HTTP %{http_code}\n' http://localhost/
+      - name: Scan the catalog, build the feed (with its public address)
+        working-directory: magento
+        run: |
+          bin/magento chooza:arc:scan
+          bin/magento config:set chooza_arc/feed/public_url 1
+          bin/magento chooza:arc:feed > /dev/null
+          bin/magento cache:flush
+      - name: Playwright (Chromium)
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.64.1
+          npx playwright install --with-deps chromium
+      - name: Screenshots
+        run: node module/Test/Ci/screenshots.mjs http://localhost/admin screenshots
+      - name: Screenshot of the llms.txt refusal (the stand-in module's llms.txt turned on)
+        working-directory: magento
+        run: |
+          mysql -h 127.0.0.1 -uroot -pci-only-root magento -e \
+            "INSERT INTO core_config_data (scope, scope_id, path, value) VALUES ('default', 0, 'llmtxt/general/enabled', '1') ON DUPLICATE KEY UPDATE value = '1';"
+          bin/magento cache:clean config
+          node ../module/Test/Ci/screenshots.mjs http://localhost/admin ../screenshots llms-refused
+      - name: Upload the screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: admin-screenshots
+          path: screenshots/
+          if-no-files-found: ignore
