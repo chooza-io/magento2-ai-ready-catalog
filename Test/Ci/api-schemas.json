@@ -5,41 +5,19 @@
       "$schema": "http://json-schema.org/draft-04/schema#",
       "type": "object",
       "properties": {
-        "products": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 10000000
-        },
+        "products": { "type": "integer", "minimum": 0, "maximum": 10000000 },
         "score": {
-          "anyOf": [
-            {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 100
-            },
-            {
-              "type": "null"
-            }
-          ]
+          "anyOf": [{ "type": "integer", "minimum": 0, "maximum": 100 }, { "type": "null" }]
         }
       },
-      "required": [
-        "products",
-        "score"
-      ],
+      "required": ["products", "score"],
       "additionalProperties": false
     },
     "/disconnect": {
       "$schema": "http://json-schema.org/draft-04/schema#",
       "type": "object",
-      "properties": {
-        "deleteData": {
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "deleteData"
-      ],
+      "properties": { "deleteData": { "type": "boolean" } },
+      "required": ["deleteData"],
       "additionalProperties": false
     },
     "/products": {
@@ -62,206 +40,64 @@
               "product": {
                 "type": "object",
                 "properties": {
-                  "id": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 150
-                  },
-                  "kind": {
-                    "type": "string",
-                    "enum": [
-                      "simple",
-                      "variation"
-                    ]
-                  },
+                  "id": { "type": "string", "minLength": 1, "maxLength": 150 },
+                  "kind": { "type": "string", "enum": ["simple", "variation"] },
                   "groupId": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "maxLength": 150
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
+                    "anyOf": [{ "type": "string", "maxLength": 150 }, { "type": "null" }]
                   },
                   "language": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "maxLength": 20
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
+                    "anyOf": [{ "type": "string", "maxLength": 20 }, { "type": "null" }]
                   },
-                  "url": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "maxLength": 2000
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
+                  "url": { "anyOf": [{ "type": "string", "maxLength": 2000 }, { "type": "null" }] },
                   "title": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "maxLength": 1000
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
+                    "anyOf": [{ "type": "string", "maxLength": 1000 }, { "type": "null" }]
                   },
                   "description": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "maxLength": 100000
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
+                    "anyOf": [{ "type": "string", "maxLength": 100000 }, { "type": "null" }]
                   },
                   "shortDescription": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "maxLength": 10000
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
+                    "anyOf": [{ "type": "string", "maxLength": 10000 }, { "type": "null" }]
                   },
                   "price": {
                     "anyOf": [
-                      {
-                        "anyOf": [
-                          {
-                            "type": "number"
-                          },
-                          {
-                            "type": "string",
-                            "maxLength": 40
-                          }
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
+                      { "anyOf": [{ "type": "number" }, { "type": "string", "maxLength": 40 }] },
+                      { "type": "null" }
                     ]
                   },
                   "currency": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "maxLength": 10
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
+                    "anyOf": [{ "type": "string", "maxLength": 10 }, { "type": "null" }]
                   },
                   "availability": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "maxLength": 40
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
+                    "anyOf": [{ "type": "string", "maxLength": 40 }, { "type": "null" }]
                   },
                   "imageUrl": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "maxLength": 2000
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
+                    "anyOf": [{ "type": "string", "maxLength": 2000 }, { "type": "null" }]
                   },
                   "additionalImageUrls": {
                     "anyOf": [
                       {
                         "maxItems": 50,
                         "type": "array",
-                        "items": {
-                          "type": "string",
-                          "maxLength": 2000
-                        }
+                        "items": { "type": "string", "maxLength": 2000 }
                       },
-                      {
-                        "type": "null"
-                      }
+                      { "type": "null" }
                     ]
                   },
                   "brand": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "maxLength": 200
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
+                    "anyOf": [{ "type": "string", "maxLength": 200 }, { "type": "null" }]
                   },
-                  "gtin": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "maxLength": 50
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
-                  "mpn": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "maxLength": 100
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
-                  },
+                  "gtin": { "anyOf": [{ "type": "string", "maxLength": 50 }, { "type": "null" }] },
+                  "mpn": { "anyOf": [{ "type": "string", "maxLength": 100 }, { "type": "null" }] },
                   "category": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "maxLength": 500
-                      },
-                      {
-                        "type": "null"
-                      }
-                    ]
+                    "anyOf": [{ "type": "string", "maxLength": 500 }, { "type": "null" }]
                   },
                   "attributes": {
                     "anyOf": [
                       {
                         "type": "object",
-                        "additionalProperties": {
-                          "type": "string",
-                          "maxLength": 1000
-                        }
+                        "additionalProperties": { "type": "string", "maxLength": 1000 }
                       },
-                      {
-                        "type": "null"
-                      }
+                      { "type": "null" }
                     ]
                   },
                   "variationAttributes": {
@@ -269,118 +105,48 @@
                       {
                         "type": "object",
                         "additionalProperties": {
-                          "anyOf": [
-                            {
-                              "type": "string",
-                              "maxLength": 200
-                            },
-                            {
-                              "type": "null"
-                            }
-                          ]
+                          "anyOf": [{ "type": "string", "maxLength": 200 }, { "type": "null" }]
                         }
                       },
-                      {
-                        "type": "null"
-                      }
+                      { "type": "null" }
                     ]
                   },
-                  "physical": {
-                    "type": [
-                      "boolean",
-                      "null"
-                    ]
-                  },
+                  "physical": { "type": ["boolean", "null"] },
                   "length": {
                     "anyOf": [
-                      {
-                        "anyOf": [
-                          {
-                            "type": "number"
-                          },
-                          {
-                            "type": "string",
-                            "maxLength": 40
-                          }
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
+                      { "anyOf": [{ "type": "number" }, { "type": "string", "maxLength": 40 }] },
+                      { "type": "null" }
                     ]
                   },
                   "width": {
                     "anyOf": [
-                      {
-                        "anyOf": [
-                          {
-                            "type": "number"
-                          },
-                          {
-                            "type": "string",
-                            "maxLength": 40
-                          }
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
+                      { "anyOf": [{ "type": "number" }, { "type": "string", "maxLength": 40 }] },
+                      { "type": "null" }
                     ]
                   },
                   "height": {
                     "anyOf": [
-                      {
-                        "anyOf": [
-                          {
-                            "type": "number"
-                          },
-                          {
-                            "type": "string",
-                            "maxLength": 40
-                          }
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
+                      { "anyOf": [{ "type": "number" }, { "type": "string", "maxLength": 40 }] },
+                      { "type": "null" }
                     ]
                   },
                   "weight": {
                     "anyOf": [
-                      {
-                        "anyOf": [
-                          {
-                            "type": "number"
-                          },
-                          {
-                            "type": "string",
-                            "maxLength": 40
-                          }
-                        ]
-                      },
-                      {
-                        "type": "null"
-                      }
+                      { "anyOf": [{ "type": "number" }, { "type": "string", "maxLength": 40 }] },
+                      { "type": "null" }
                     ]
                   }
                 },
-                "required": [
-                  "id"
-                ],
+                "required": ["id"],
                 "additionalProperties": false
               }
             },
-            "required": [
-              "seq",
-              "product"
-            ],
+            "required": ["seq", "product"],
             "additionalProperties": false
           }
         }
       },
-      "required": [
-        "items"
-      ],
+      "required": ["items"],
       "additionalProperties": false
     },
     "/products/delete": {
@@ -400,23 +166,14 @@
                 "exclusiveMinimum": true,
                 "maximum": 9007199254740991
               },
-              "id": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 150
-              }
+              "id": { "type": "string", "minLength": 1, "maxLength": 150 }
             },
-            "required": [
-              "seq",
-              "id"
-            ],
+            "required": ["seq", "id"],
             "additionalProperties": false
           }
         }
       },
-      "required": [
-        "items"
-      ],
+      "required": ["items"],
       "additionalProperties": false
     },
     "/sync/finish": {
@@ -429,15 +186,9 @@
           "exclusiveMinimum": true,
           "maximum": 9007199254740991
         },
-        "total": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 10000000
-        }
+        "total": { "type": "integer", "minimum": 0, "maximum": 10000000 }
       },
-      "required": [
-        "seq"
-      ],
+      "required": ["seq"],
       "additionalProperties": false
     },
     "/sync/start": {
@@ -451,21 +202,13 @@
           "maximum": 9007199254740991
         }
       },
-      "required": [
-        "seq"
-      ],
+      "required": ["seq"],
       "additionalProperties": false
     },
     "/sync/status": {
       "$schema": "http://json-schema.org/draft-04/schema#",
       "type": "object",
-      "properties": {
-        "total": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 10000000
-        }
-      },
+      "properties": { "total": { "type": "integer", "minimum": 0, "maximum": 10000000 } },
       "additionalProperties": false
     },
     "/verify": {
