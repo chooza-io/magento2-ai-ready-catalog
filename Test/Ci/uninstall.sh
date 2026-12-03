@@ -64,6 +64,7 @@ if [ ! -e vendor/chooza/module-ai-ready-catalog ] && ! grep -q 'Chooza_AiReadyCa
 disconnects_after=$(grep -c '"path":"/api/extension/v1/disconnect"' "$stub/requests.jsonl" 2> /dev/null || true)
 if [ "${disconnects_after:-0}" -gt "${disconnects_before:-0}" ]; then ok "disconnected from Chooza first (best effort)"; else fail "no disconnect sent"; fi
 if grep -q '"path":"/api/extension/v1/disconnect".*"signed":true' "$stub/requests.jsonl"; then ok "the disconnect was signed"; else fail "the disconnect was not signed"; fi
+if grep -q '"path":"/api/extension/v1/disconnect".*"schemaErrors":\[\]' "$stub/requests.jsonl"; then ok "the disconnect matches the server's schema"; else fail "the disconnect does not match the server's schema"; fi
 code=$(curl -s -o /dev/null -w '%{http_code}' "$site/")
 if [ "$code" = 200 ]; then ok "the store still works (home page 200)"; else fail "home page: HTTP $code"; fi
 code=$(curl -s -o /dev/null -D /tmp/after-headers -w '%{http_code}' "$site/llms.txt")

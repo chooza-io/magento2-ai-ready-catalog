@@ -102,6 +102,12 @@ $check('full sync finishes', $sync->fullNow() === 'done');
 $requests = array_map(static fn ($l) => json_decode($l, true), array_filter(explode("\n", (string) @file_get_contents($stubDir . '/requests.jsonl'))));
 $paths = array_column($requests, 'path');
 $check('every request is signed', $requests !== [] && !in_array(false, array_column($requests, 'signed'), true));
+$invalid = array_filter($requests, static fn ($r) => ($r['schemaErrors'] ?? ['not checked']) !== []);
+$check(
+    "every request matches the server's own request schema",
+    $requests !== [] && $invalid === [],
+    implode('; ', array_map(static fn ($r) => $r['path'] . ': ' . implode(', ', (array) ($r['schemaErrors'] ?? ['not checked'])), array_slice($invalid, 0, 3)))
+);
 $check('starts with /sync/start, ends with /sync/finish', ($paths[0] ?? '') === '/api/extension/v1/sync/start' && end($paths) === '/api/extension/v1/sync/finish');
 $sent = [];
 $allowed = array_merge(array_keys(Sync::TEXT_LIMITS), ['kind', 'price', 'length', 'width', 'height', 'weight', 'physical', 'additionalImageUrls', 'attributes', 'variationAttributes']);
@@ -121,6 +127,16 @@ $check('every item of the store view is sent', $missing === [], count($sent) . '
 $check('only the shared shape\'s keys', $badKeys === [], implode(',', array_unique($badKeys)));
 $state = $connection->state();
 $check('acceptance saved', (int) ($state['acceptance']['accepted'] ?? -1) === count($sent));
+
+// The stand-in refuses what the server would refuse (so "matches" above means something).
+$refused = static function (string $path, array $body) use ($connection): bool {
+    $result = $connection->request('POST', $path, $body);
+    return $result['code'] === 400 && $result['error'] === 'invalid_body';
+};
+$check('a body with an unknown field is refused (400 invalid_body)', $refused('/products', ['items' => [['seq' => PHP_INT_MAX >> 12, 'product' => ['id' => 'ci-1', 'colour_hex' => '#fff']]]]));
+$check('attributes sent as a list, not an object, are refused', $refused('/products', ['items' => [['seq' => PHP_INT_MAX >> 12, 'product' => ['id' => 'ci-1', 'attributes' => ['red']]]]]));
+$check('a sequence number of 0 is refused', $refused('/sync/start', ['seq' => 0]));
+$check("a title over the server's limit is refused", $refused('/products', ['items' => [['seq' => PHP_INT_MAX >> 12, 'product' => ['id' => 'ci-1', 'title' => str_repeat('x', 1001)]]]]));
 
 $result = $connection->request('POST', '/disconnect', ['deleteData' => false]);
 $check('disconnect accepted', $result['ok']);

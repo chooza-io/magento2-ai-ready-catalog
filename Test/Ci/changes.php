@@ -128,6 +128,8 @@ foreach (['disable' => $disabled, 'mass disable' => $massDisabled, 'delete' => $
 }
 $signed = array_column($requests(), 'signed');
 $check('every request is signed', $signed !== [] && !in_array(false, $signed, true));
+$invalid = array_filter($requests(), static fn ($r) => ($r['schemaErrors'] ?? ['not checked']) !== []);
+$check("every request matches the server's own request schema", $invalid === [], implode('; ', array_map(static fn ($r) => $r['path'] . ': ' . implode(', ', (array) ($r['schemaErrors'] ?? ['not checked'])), array_slice($invalid, 0, 3))));
 
 // Rescanned: the report has the change, and no longer has what can't be listed.
 $report = [];
