@@ -190,6 +190,22 @@ fi
 rm -f pub/llms.txt
 ours_off
 
+# Remove the modules again, so the store is as before (the uninstall check runs next).
+packages=()
+for spec in "${MODULES[@]}"; do
+  IFS='|' read -r package _ <<< "$spec"
+  composer show "$package" > /dev/null 2>&1 && packages+=("$package")
+done
+if [ ${#packages[@]} -gt 0 ]; then
+  if composer remove --no-interaction --no-progress --ignore-platform-req=php "${packages[@]}" > /tmp/composer.log 2>&1     && bin/magento setup:upgrade --no-interaction > /tmp/upgrade.log 2>&1; then
+    echo "ok   removed again: ${packages[*]}"
+  else
+    echo "FAIL could not remove the modules again"
+    tail -20 /tmp/composer.log /tmp/upgrade.log
+    failures=$((failures + 1))
+  fi
+fi
+
 echo >> "$table"
 cat "$table"
 [ -n "${GITHUB_STEP_SUMMARY:-}" ] && cat "$table" >> "$GITHUB_STEP_SUMMARY"
