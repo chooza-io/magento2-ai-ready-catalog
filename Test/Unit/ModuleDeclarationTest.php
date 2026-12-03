@@ -77,11 +77,22 @@ class ModuleDeclarationTest extends TestCase
         $this->assertStringStartsWith('Open Software License ("OSL") v. 3.0', $licence);
     }
 
-    public function testReadmeOpensWithThePreReleaseNotice(): void
+    /**
+     * A preview's README opens with the pre-release notice; a release's README (the block
+     * removed) has none, and opens with the module's name.
+     *
+     * @return void
+     */
+    public function testReadmePreReleaseNoticeOnlyInPreviews(): void
     {
         $readme = (string) file_get_contents($this->root() . '/README.md');
-        $visible = trim((string) preg_replace('/<!--.*?-->/s', '', $readme));
-        $this->assertStringStartsWith('**Pre-release, not for production stores.**', $visible);
+        if (strpos($readme, '<!-- pre-release -->') !== false) {
+            $visible = trim((string) preg_replace('/<!--.*?-->/s', '', $readme));
+            $this->assertStringStartsWith('**Pre-release, not for production stores.**', $visible);
+            $readme = (string) preg_replace('/<!-- pre-release -->.*?<!-- \/pre-release -->\n*/s', '', $readme);
+        }
+        $this->assertStringNotContainsStringIgnoringCase('pre-release', $readme);
+        $this->assertStringStartsWith('# Chooza AI-Ready Catalog for Magento 2', $readme);
     }
 
     /**

@@ -2,7 +2,7 @@
 
 **Pre-release, not for production stores.**
 
-This is the `next` branch: work in progress, published so its tests run in public CI. It can change or break at any time. There is no release yet; when there is, install a tagged version instead.
+This is the `next` branch: work in progress, published so its tests run in public CI. It can change or break at any time. For a store, install a tagged release instead (see Installation).
 
 <!-- /pre-release -->
 
