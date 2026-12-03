@@ -18,19 +18,20 @@ Checked /llms.txt again for every store view.,تم التحقق من /llms.txt �
 Product data report,تقرير بيانات المنتجات
 Scan queued. It runs in the background with Magento's cron; this page shows it when it's done.,أُضيف الفحص إلى قائمة الانتظار. يعمل في الخلفية مع cron الخاص بـ Magento؛ وتعرضه هذه الصفحة عند انتهائه.
 A scan is already running.,هناك فحص قيد التشغيل بالفعل.
-llms.txt stays off: something else already provides it. %1,يبقى llms.txt متوقفًا: هناك جهة أخرى توفّره بالفعل. %1
+llms.txt stays off for %1: %2,يبقى llms.txt متوقفًا في %1: %2
+%1 and %2,%1 و%2
 Read the usual attributes,قراءة السمات المعتادة
 Home,الرئيسية
 Pages,الصفحات
 Product categories,فئات المنتجات
 "This store view isn’t at the root of its domain (%1), and llms.txt only works there (for example example.com/llms.txt).",عرض المتجر هذا ليس في جذر نطاقه (%1)، وllms.txt لا يعمل إلا هناك (مثلًا example.com/llms.txt).
 "An llms.txt file already exists in your site’s folder (pub/llms.txt). We never replace it. If you want us to serve llms.txt instead, delete or rename that file first.",يوجد ملف llms.txt بالفعل في مجلد موقعك (pub/llms.txt). لا نستبدله أبدًا. إذا أردت أن نقدّم llms.txt بدلًا منه، فاحذف ذلك الملف أو أعد تسميته أولًا.
-"%1 already serves llms.txt for this store view (its llms.txt setting is on). Keep theirs, or turn it off in that module first; two modules can’t answer the same address.",%1 يقدّم llms.txt بالفعل لعرض المتجر هذا (إعداد llms.txt فيه مفعّل). أبقِ على ملفه، أو أوقفه في تلك الوحدة أولًا؛ لا يمكن لوحدتين الرد على العنوان نفسه.
+"%1 already serves llms.txt (its llms.txt setting is on). Keep theirs, or turn it off in that module first; two modules can’t answer the same address.",%1 يقدّم llms.txt بالفعل (إعداد llms.txt فيه مفعّل). أبقِ على ملفه، أو أوقفه في تلك الوحدة أولًا؛ لا يمكن لوحدتين الرد على العنوان نفسه.
 A URL rewrite for llms.txt exists for this store view (Marketing › SEO & Search › URL Rewrites). Delete it first if you want us to serve llms.txt.,توجد إعادة كتابة عنوان URL لملف llms.txt لعرض المتجر هذا (التسويق › تحسين محركات البحث والبحث › إعادة كتابة عناوين URL). احذفها أولًا إذا أردت أن نقدّم llms.txt.
 "Your site already answers at /llms.txt (%1): another module, your theme or your server. We stop so we don’t replace it. Open it to see what it is; if it shouldn’t be there, remove it and check again.",موقعك يردّ بالفعل على /llms.txt (%1): وحدة أخرى أو قالبك أو خادمك. نتوقف حتى لا نستبدله. افتحه لترى ما هو؛ وإذا لم يكن ينبغي أن يكون هناك، فأزله وتحقّق مرة أخرى.
 starting “%1”,يبدأ بـ “%1”
 Edit product,تعديل المنتج
-"Optional. Connect your store to Chooza, an AI shopping assistant for your store. Nothing is sent to Chooza until you click Connect. Then your products are sent (title, descriptions, price, stock, images, brand, GTIN, MPN, category, attributes and variations) for one store view, with your store’s address, catalog size and quality score; never anything about your customers or orders. Chooza’s shopping assistant is a paid service with a free trial.",اختياري. اربط متجرك بـ Chooza، وهو مساعد تسوّق بالذكاء الاصطناعي لمتجرك. لا يُرسل أي شيء إلى Chooza حتى تنقر على «اتصال». بعد ذلك تُرسل منتجاتك (العنوان والأوصاف والسعر والمخزون والصور والعلامة التجارية وGTIN وMPN والفئة والسمات والمتغيرات) لعرض متجر واحد، مع عنوان متجرك وحجم الكتالوج ودرجة الجودة؛ ولا يُرسل أبدًا أي شيء عن عملائك أو طلباتك. مساعد التسوّق من Chooza خدمة مدفوعة مع فترة تجريبية مجانية.
+"Optional. Connect your store to Chooza, an AI shopping assistant for your store. Nothing is sent to Chooza until you click Connect. Then your products are sent (title, descriptions, price, stock, images, brand, GTIN, MPN, category, attributes and variations) for one store view, with your store’s website address, catalog size and quality score; never anything about your customers or orders. Chooza’s shopping assistant is a paid service with a free trial.",اختياري. اربط متجرك بـ Chooza، وهو مساعد تسوّق بالذكاء الاصطناعي لمتجرك. لا يُرسل أي شيء إلى Chooza حتى تنقر على «اتصال». بعد ذلك تُرسل منتجاتك (العنوان والأوصاف والسعر والمخزون والصور والعلامة التجارية وGTIN وMPN والفئة والسمات والمتغيرات) لعرض متجر واحد، مع عنوان موقع متجرك الإلكتروني وحجم الكتالوج ودرجة الجودة؛ ولا يُرسل أبدًا أي شيء عن عملائك أو طلباتك. مساعد التسوّق من Chooza خدمة مدفوعة مع فترة تجريبية مجانية.
 Store view to send,عرض المتجر المراد إرساله
 Chooza privacy policy,سياسة خصوصية Chooza
 Terms,الشروط
@@ -207,3 +208,10 @@ Set each variation's options to exact values.,عيّن خيارات كل متغ�
 Most rows are left out. The main reason: %1 (%2 of %3 rows).,معظم الصفوف مستبعدة. السبب الرئيسي: %1 (%2 من %3 صفًا).
 Every reason is listed below.,جميع الأسباب مذكورة أدناه.
 How to fix,طريقة الإصلاح
+Feed-ready: not checked yet (after the next feed build),جاهز للخلاصة: لم يُفحص بعد (بعد إنشاء الخلاصة التالي)
+Feed-ready: %1 of %2 products,جاهز للخلاصة: %1 من %2 منتج
+"The OpenAI feed has no products for this store view, so it isn’t ready, whatever the score.",لا تحتوي خلاصة OpenAI على أي منتجات لعرض المتجر هذا، لذا فهي ليست جاهزة مهما كانت الدرجة.
+"None of these products can go in the OpenAI feed yet, so the catalog isn’t ready, whatever the score. Most common reason: %1.",لا يمكن إدراج أي من هذه المنتجات في خلاصة OpenAI بعد، لذا فالكتالوج ليس جاهزًا مهما كانت الدرجة. السبب الأكثر شيوعًا: %1.
+See the OpenAI feed,عرض خلاصة OpenAI
+Required for the feed,مطلوب للخلاصة
+Helpful,مفيد

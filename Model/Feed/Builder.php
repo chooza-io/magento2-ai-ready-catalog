@@ -178,7 +178,8 @@ class Builder
      * Builds one store view's feed and saves its status.
      *
      * @param StoreInterface $store Store view.
-     * @return array rows, excluded, reasons (code to count), warnings, built_at, file, url.
+     * @return array rows, excluded, reasons (code to count), warnings, products (looked at),
+     *               products_ready (with at least one row in the feed), built_at, file, url.
      */
     public function build(StoreInterface $store): array
     {
@@ -189,7 +190,14 @@ class Builder
         $temp = $file . '.tmp';
         $var->create(self::DIR);
         $stream = $var->openFile($temp, 'w');
-        $status = ['rows' => 0, 'excluded' => 0, 'reasons' => [], 'warnings' => 0];
+        $status = [
+            'rows' => 0,
+            'excluded' => 0,
+            'reasons' => [],
+            'warnings' => 0,
+            'products' => 0,
+            'products_ready' => 0,
+        ];
         $mapper = $this->mapperFactory->create();
         $after = 0;
         try {
@@ -197,8 +205,16 @@ class Builder
                 $batch = $this->products->parents($storeId, $after, self::BATCH);
                 foreach ($batch as $product) {
                     $after = (int) $product->getId();
+                    $rowsBefore = $status['rows'];
+                    $entries = 0;
                     foreach ($mapper->map($product, $store) as $entry) {
+                        ++$entries;
                         $this->addRow($stream, $status, $entry, $settings);
+                    }
+                    // Feed-ready: a product with at least one row (itself or a variation) in the feed.
+                    if ($entries > 0) {
+                        ++$status['products'];
+                        $status['products_ready'] += $status['rows'] > $rowsBefore ? 1 : 0;
                     }
                 }
             } while (count($batch) === self::BATCH);

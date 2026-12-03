@@ -12,6 +12,7 @@ namespace Chooza\AiReadyCatalog\Model\LlmsTxt;
 use Chooza\AiReadyCatalog\Model\Config;
 use Chooza\AiReadyCatalog\Model\Product\Mapper;
 use Magento\Catalog\Model\ResourceModel\Category\CollectionFactory as CategoryCollectionFactory;
+use Chooza\AiReadyCatalog\Model\Config\Source\LlmsPages;
 use Magento\Cms\Model\ResourceModel\Page\CollectionFactory as PageCollectionFactory;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\App\Filesystem\DirectoryList;
@@ -103,6 +104,11 @@ class Service
     private $mapper;
 
     /**
+     * @var LlmsPages
+     */
+    private $pagePicker;
+
+    /**
      * @param Config $config The module's settings.
      * @param ScopeConfigInterface $scopeConfig Magento's configuration.
      * @param Format $format The text format.
@@ -116,6 +122,7 @@ class Service
      * @param CategoryCollectionFactory $categories Categories.
      * @param PageCollectionFactory $pages CMS pages.
      * @param Mapper $mapper Plain text helper.
+     * @param LlmsPages $pagePicker The page picker (it knows the system pages).
      */
     public function __construct(
         Config $config,
@@ -130,7 +137,8 @@ class Service
         Random $random,
         CategoryCollectionFactory $categories,
         PageCollectionFactory $pages,
-        Mapper $mapper
+        Mapper $mapper,
+        LlmsPages $pagePicker
     ) {
         $this->config = $config;
         $this->scopeConfig = $scopeConfig;
@@ -145,6 +153,7 @@ class Service
         $this->categories = $categories;
         $this->pages = $pages;
         $this->mapper = $mapper;
+        $this->pagePicker = $pagePicker;
     }
 
     /**
@@ -182,10 +191,11 @@ class Service
             $storeId
         );
         $pages = [['label' => (string) __('Home'), 'url' => $base]];
-        // Magento's page picker gives "identifier", or "identifier|id" for a repeated identifier.
-        $identifiers = array_map(
-            static fn (string $value): string => (string) strtok($value, '|'),
-            $this->config->list(Config::LLMS_PAGES, $storeId)
+        // Never a system page (404, "enable cookies", the home page again), even one picked
+        // before the picker left them out.
+        $identifiers = array_diff(
+            array_map([LlmsPages::class, 'identifier'], $this->config->list(Config::LLMS_PAGES, $storeId)),
+            $this->pagePicker->systemPages($storeId)
         );
         if ($identifiers !== []) {
             $collection = $this->pages->create()
@@ -260,7 +270,7 @@ class Service
         $module = $this->knownModules->serving($storeId);
         if ($module !== '') {
             $found['module'] = (string) __(
-                '%1 already serves llms.txt for this store view (its llms.txt setting is on). Keep theirs, '
+                '%1 already serves llms.txt (its llms.txt setting is on). Keep theirs, '
                 . 'or turn it off in that module first; two modules can’t answer the same address.',
                 $module
             );

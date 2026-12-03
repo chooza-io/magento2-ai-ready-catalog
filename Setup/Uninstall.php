@@ -19,7 +19,7 @@ use Magento\Framework\Setup\SchemaSetupInterface;
 use Magento\Framework\Setup\UninstallInterface;
 
 /**
- * bin/magento module:uninstall Chooza_AiReadyCatalog: disconnects from Chooza (if connected;
+ * bin/magento module:uninstall Chooza_AiReadyCatalog --remove-data: disconnects from Chooza (if connected;
  * your products there are hidden and kept, disconnect with deletion first to remove them),
  * then removes the module's tables, settings, saved state, queued and scheduled jobs, grid
  * bookmarks and feed files.

@@ -83,10 +83,14 @@
                 <label translate="true">Issues</label>
             </settings>
         </column>
-        <column name="issue_rules" class="Chooza\AiReadyCatalog\Ui\Component\Listing\Column\Issues" sortOrder="70">
+        <!-- A select column: Magento loads the options (the filter's list) only for dataType select.
+             The cell holds the stored ",rule,rule," list, and the select column shows each rule's
+             issue in words. -->
+        <column name="issue_rules" component="Magento_Ui/js/grid/columns/select" sortOrder="70">
             <settings>
                 <filter>select</filter>
                 <options class="Chooza\AiReadyCatalog\Ui\Component\Listing\RuleOptions"/>
+                <dataType>select</dataType>
                 <sortable>false</sortable>
                 <label translate="true">Issue</label>
             </settings>

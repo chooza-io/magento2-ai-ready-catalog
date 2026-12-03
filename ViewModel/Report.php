@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Chooza\AiReadyCatalog\ViewModel;
 
+use Chooza\AiReadyCatalog\Model\Feed\Builder;
 use Chooza\AiReadyCatalog\Model\Quality\EvaluatorProvider;
 use Chooza\AiReadyCatalog\Model\Report\Summary;
 use Chooza\AiReadyCatalog\Model\Scan\Scanner;
@@ -16,7 +17,8 @@ use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Store\Model\StoreManagerInterface;
 
 /**
- * The report page's summary: per store view, the catalog score and the issues to fix first.
+ * The report page's summary: per store view, the catalog score, how many products the OpenAI
+ * feed takes (from the feed build's own validation), and the issues to fix first.
  */
 class Report implements ArgumentInterface
 {
@@ -41,21 +43,29 @@ class Report implements ArgumentInterface
     private $storeManager;
 
     /**
+     * @var Builder
+     */
+    private $feed;
+
+    /**
      * @param Summary $summary The report.
      * @param Scanner $scanner The scan.
      * @param EvaluatorProvider $evaluators The shared rules.
      * @param StoreManagerInterface $storeManager Store views.
+     * @param Builder $feed The OpenAI feed (its saved status).
      */
     public function __construct(
         Summary $summary,
         Scanner $scanner,
         EvaluatorProvider $evaluators,
-        StoreManagerInterface $storeManager
+        StoreManagerInterface $storeManager,
+        Builder $feed
     ) {
         $this->summary = $summary;
         $this->scanner = $scanner;
         $this->evaluators = $evaluators;
         $this->storeManager = $storeManager;
+        $this->feed = $feed;
     }
 
     /**
@@ -69,7 +79,10 @@ class Report implements ArgumentInterface
     }
 
     /**
-     * Per store view of the current scan: its name, summary and issues, worst first.
+     * Per store view of the current scan: its name, summary, feed readiness and issues.
+     *
+     * Issues are in "fix first" order: the rules the OpenAI feed requires, then the helpful
+     * ones, each group by products affected.
      *
      * @return array
      */
@@ -94,22 +107,48 @@ class Report implements ArgumentInterface
                         'id' => $id,
                         'issue' => (string) ($rules[$id]['issue'] ?? $rules[$id]['label']),
                         'why' => (string) ($rules[$id]['why'] ?? ''),
-                        'level' => (string) ($rules[$id]['level'] ?? ''),
+                        'required' => ($rules[$id]['basis'] ?? '') === 'spec',
                         'products' => $counts['products'],
-                        'weight' => (int) ($rules[$id]['weight'] ?? 0),
                     ];
                 }
             }
             usort($issues, static function (array $a, array $b): int {
-                return [$b['weight'] * $b['products'], $a['id']] <=> [$a['weight'] * $a['products'], $b['id']];
+                return [$b['required'], $b['products'], $a['id']] <=> [$a['required'], $a['products'], $b['id']];
             });
             $out[] = [
                 'id' => $storeId,
                 'name' => $store->getWebsite()->getName() . ' › ' . $store->getName(),
                 'summary' => $this->summary->summary($storeId),
+                'feed' => $this->feedReady($storeId),
                 'issues' => $issues,
             ];
         }
         return $out;
+    }
+
+    /**
+     * How many products the store view's last feed build took.
+     *
+     * A product is feed-ready when at least one of its rows (itself or a variation) is in the
+     * feed. Null before a feed build that counted products.
+     *
+     * @param int $storeId Store view.
+     * @return array|null ready, products, reason (the most common reason rows are left out, in
+     *                    words; '' when none).
+     */
+    public function feedReady(int $storeId): ?array
+    {
+        $status = $this->feed->status($storeId);
+        if (!isset($status['products'], $status['products_ready'])) {
+            return null;
+        }
+        $reasons = (array) ($status['reasons'] ?? []);
+        arsort($reasons);
+        $main = (string) array_key_first($reasons);
+        return [
+            'ready' => (int) $status['products_ready'],
+            'products' => (int) $status['products'],
+            'reason' => $main === '' ? '' : (string) (Feed::REASONS[$main] ?? $main),
+        ];
     }
 }

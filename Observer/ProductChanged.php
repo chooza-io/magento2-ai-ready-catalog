@@ -14,7 +14,8 @@ use Magento\Framework\Event\Observer;
 use Magento\Framework\Event\ObserverInterface;
 
 /**
- * Records a product save, delete or stock change; cron handles it a few minutes later.
+ * Records a product save, delete, stock change or mass attribute update (the product grid's
+ * "Update attributes" and "Change status"); cron handles it a few minutes later.
  * Nothing is sent or rescanned during the admin's request.
  */
 class ProductChanged implements ObserverInterface
@@ -52,8 +53,13 @@ class ProductChanged implements ObserverInterface
         } elseif (is_object($item) && method_exists($item, 'getProductId')) {
             $id = (int) $item->getProductId();
         }
-        if ($id > 0) {
-            $this->changes->record([$id]);
+        $ids = $id > 0 ? [$id] : [];
+        $productIds = $event->getData('product_ids');
+        if (is_array($productIds)) {
+            $ids = array_merge($ids, array_map('intval', $productIds));
+        }
+        if ($ids !== []) {
+            $this->changes->record($ids);
         }
     }
 }

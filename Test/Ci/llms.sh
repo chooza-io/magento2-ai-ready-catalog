@@ -98,7 +98,8 @@ rm -f pub/llms.txt
 turn_off
 
 # 9. Pages and categories: only the store view's own categories (not another website's tree,
-#    even when picked at default scope), only active pages.
+#    even when picked at default scope), only active pages, never a system page (here the
+#    "enable cookies" page, picked before the picker left system pages out).
 sql() { mysql "${mysql_args[@]}" -N -e "$1"; }
 root_of() { sql "SELECT g.root_category_id FROM store s JOIN store_group g ON g.group_id = s.group_id WHERE s.code = '$1'"; }
 first_child() { sql "SELECT entity_id FROM catalog_category_entity WHERE path LIKE '1/$1/%' AND level = 2 ORDER BY entity_id LIMIT 1"; }
@@ -108,15 +109,20 @@ other=$(first_child "$(root_of syn_en)")
 own_name=$(cat_name "$own")
 other_name=$(cat_name "$other")
 sql "UPDATE cms_page SET is_active = 0 WHERE identifier = 'privacy-policy-cookie-restriction-mode'"
+sql "INSERT INTO cms_page (title, page_layout, identifier, content, is_active) VALUES ('Shipping and returns', '1column', 'ci-shipping-and-returns', '<p>Invented for CI.</p>', 1)"
+sql "INSERT INTO cms_page_store (page_id, store_id) SELECT page_id, 0 FROM cms_page WHERE identifier = 'ci-shipping-and-returns'"
 bin/magento config:set chooza_arc/llms/categories "$own,$other" > /dev/null
-bin/magento config:set chooza_arc/llms/pages "enable-cookies,privacy-policy-cookie-restriction-mode" > /dev/null
+# Saved directly: the picker no longer offers system pages, but an older setting may hold one.
+sql "INSERT INTO core_config_data (scope, scope_id, path, value) VALUES ('default', 0, 'chooza_arc/llms/pages', 'enable-cookies,ci-shipping-and-returns,privacy-policy-cookie-restriction-mode') ON DUPLICATE KEY UPDATE value = VALUES(value)"
 bin/magento cache:clean config > /dev/null
 text=$(bin/magento chooza:arc:llms --store=default | php -r '$j = json_decode(stream_get_contents(STDIN), true); echo $j["text"];')
 if printf '%s' "$text" | grep -qF "$own_name"; then ok "categories: the store view's own category is listed ($own_name)"; else fail "own category missing: $own_name"; fi
 if ! printf '%s' "$text" | grep -qF "$other_name"; then ok "categories: another website's category is not listed ($other_name)"; else fail "other website's category listed: $other_name"; fi
-if printf '%s' "$text" | grep -qF "enable-cookies"; then ok "pages: an active page is listed"; else fail "active page missing"; fi
+if printf '%s' "$text" | grep -qF "ci-shipping-and-returns"; then ok "pages: an active page is listed"; else fail "active page missing"; fi
+if ! printf '%s' "$text" | grep -qF "enable-cookies"; then ok "pages: a system page is not listed (enable-cookies)"; else fail "system page listed: enable-cookies"; fi
 if ! printf '%s' "$text" | grep -qF "privacy-policy-cookie-restriction-mode"; then ok "pages: an inactive page is not listed"; else fail "inactive page listed"; fi
 sql "UPDATE cms_page SET is_active = 1 WHERE identifier = 'privacy-policy-cookie-restriction-mode'"
+sql "DELETE FROM cms_page WHERE identifier = 'ci-shipping-and-returns'"
 sql "DELETE FROM core_config_data WHERE path IN ('chooza_arc/llms/categories', 'chooza_arc/llms/pages')"
 bin/magento cache:clean config > /dev/null
 

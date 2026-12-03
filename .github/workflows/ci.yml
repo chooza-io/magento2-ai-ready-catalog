@@ -238,6 +238,28 @@ jobs:
           CHOOZA_STUB_DIR="$PWD/../stub" php -S 127.0.0.1:8099 ../module/Test/Ci/chooza-stub.php > ../stub/server.log 2>&1 &
           sleep 1
           php ../module/Test/Ci/connect.php "$PWD" "$PWD/../stub" http://127.0.0.1:8099 http://localhost
+      - name: Product changes (edit, stock, disable, mass update, delete) are rescanned and sent to Connect
+        working-directory: magento
+        run: |
+          # The stand-in API from the step above; started again if it isn't running.
+          curl -s -o /dev/null http://127.0.0.1:8099/ || {
+            CHOOZA_STUB_DIR="$PWD/../stub" php -S 127.0.0.1:8099 ../module/Test/Ci/chooza-stub.php >> ../stub/server.log 2>&1 &
+            sleep 1
+          }
+          php ../module/Test/Ci/changes.php "$PWD" "$PWD/../stub" http://127.0.0.1:8099 http://localhost
+      - name: The 7 known llms.txt modules, installed from Packagist (detection per module)
+        if: success() || failure()
+        working-directory: magento
+        run: bash ../module/Test/Ci/llms-modules.sh http://localhost ../llms-modules.md -h 127.0.0.1 -uroot -pci-only-root magento
+      - name: Uninstall (module:uninstall --remove-data) leaves nothing behind
+        if: success() || failure()
+        working-directory: magento
+        run: |
+          curl -s -o /dev/null http://127.0.0.1:8099/ || {
+            CHOOZA_STUB_DIR="$PWD/../stub" php -S 127.0.0.1:8099 ../module/Test/Ci/chooza-stub.php >> ../stub/server.log 2>&1 &
+            sleep 1
+          }
+          bash ../module/Test/Ci/uninstall.sh http://localhost "$PWD/../stub" -h 127.0.0.1 -uroot -pci-only-root magento
       - name: Reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -247,6 +269,7 @@ jobs:
             report.json
             feed.json
             validation.md
+            llms-modules.md
             magento/scan-time.txt
           if-no-files-found: ignore
 

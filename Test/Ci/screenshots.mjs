@@ -239,15 +239,38 @@ if (part === 'main') {
     await open('chooza_arc/report/index/');
     await clearFilters();
     await shot('01-report-summary', page.locator('.page-wrapper'), page.locator('.chooza-arc'));
-    // The first "fix first" issue of the first store view, for the next capture.
-    issue = (await page.locator('.chooza-arc section tbody tr td').first().innerText()).trim();
+    // The first "fix first" issue of the first store view (its name, without the label under
+    // it), for the next capture.
+    const cell = await page.locator('.chooza-arc section tbody tr td').first().innerText();
+    issue = cell.split('\n')[0].trim();
+    const ready = await page.locator('.chooza-arc-feed-ready').allInnerTexts();
+    console.log(`feed-ready: ${ready.join(' | ')}`);
+    if (ready.length === 0) throw new Error('no "Feed-ready" count next to the scores');
   });
 
   await step('02-grid-filtered-by-issue', async () => {
     await open('chooza_arc/report/index/');
     await clearFilters();
+    const all = await page.locator('.admin__control-support-text').first().innerText();
     await filter('issue_rules', issue);
-    await shot('02-grid-filtered-by-issue', grid, page.locator('.admin__data-grid-wrap'));
+    // Every row shown has that issue, and fewer rows than in all.
+    const cells = await page
+      .locator('.admin__data-grid-wrap tbody tr.data-row')
+      .evaluateAll((trs, column) => {
+        const headers = [...document.querySelectorAll('.admin__data-grid-wrap thead th')].map(
+          (th) => th.innerText.trim(),
+        );
+        const at = headers.indexOf(column);
+        return trs.map((tr) => tr.children[at]?.innerText ?? '');
+      }, 'Issue');
+    if (cells.length === 0) throw new Error(`the "${issue}" filter shows no rows`);
+    const without = cells.filter((c) => !c.includes(issue));
+    if (without.length > 0)
+      throw new Error(`${without.length} rows shown without "${issue}": ${without[0]}`);
+    const filtered = await page.locator('.admin__control-support-text').first().innerText();
+    console.log(`all: ${all}; filtered by "${issue}": ${filtered}`);
+    if (filtered === all) throw new Error('the Issue filter changed nothing');
+    await shot('02-grid-filtered-by-issue', grid, rows.nth(Math.min(cells.length, 10) - 1));
     await clearFilters();
   });
 
@@ -271,6 +294,14 @@ if (part === 'main') {
     const group = await llmsGroup();
     const enabled = await page.locator('#chooza_arc_llms_enabled').inputValue();
     if (enabled !== '0') throw new Error(`llms.txt is not off by default (value ${enabled})`);
+    // The page picker offers no system page (404, "enable cookies", the home page again).
+    const pages = await page
+      .locator('#chooza_arc_llms_pages option')
+      .evaluateAll((os) => os.map((o) => o.value.split('|')[0]));
+    console.log(`llms.txt page picker: ${pages.join(', ')}`);
+    const system = pages.filter((p) => ['no-route', 'enable-cookies', 'home'].includes(p));
+    if (system.length > 0) throw new Error(`system pages offered: ${system.join(', ')}`);
+    if (pages.length === 0) throw new Error('the page picker is empty');
     await shot('05a-llms-off-by-default', page.locator('#chooza_arc_llms-head'), group);
   });
 
@@ -307,7 +338,11 @@ if (part === 'main') {
     await settle();
     const message = page.locator('.message-error');
     if ((await message.count()) === 0) throw new Error('llms.txt turned on: no refusal shown');
-    console.log(`refusal: ${(await message.first().innerText()).trim()}`);
+    const refusal = (await message.first().innerText()).trim();
+    console.log(`refusal: ${refusal}`);
+    // One sentence naming the store views, not the reason again for each one.
+    const said = refusal.split('already serves llms.txt').length - 1;
+    if (said !== 1) throw new Error(`the reason is given ${said} times, not once`);
     const group = page.locator('#chooza_arc_llms');
     if (!(await group.isVisible())) await page.click('#chooza_arc_llms-head');
     await shot('05b-llms-refused-another-module', page.locator('.page-wrapper'), group);

@@ -82,7 +82,7 @@
                 </field>
                 <field id="pages" translate="label comment" type="multiselect" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Pages</label>
-                    <source_model>Magento\Cms\Model\Config\Source\Page</source_model>
+                    <source_model>Chooza\AiReadyCatalog\Model\Config\Source\LlmsPages</source_model>
                     <can_be_empty>1</can_be_empty>
                     <comment>For example About, Contact, Store locations, Shipping and Returns. Your home page is always listed. At most 30 links in all.</comment>
                 </field>

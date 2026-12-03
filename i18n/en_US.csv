@@ -18,19 +18,20 @@ Checked /llms.txt again for every store view.,Checked /llms.txt again for every 
 Product data report,Product data report
 Scan queued. It runs in the background with Magento's cron; this page shows it when it's done.,Scan queued. It runs in the background with Magento's cron; this page shows it when it's done.
 A scan is already running.,A scan is already running.
-llms.txt stays off: something else already provides it. %1,llms.txt stays off: something else already provides it. %1
+llms.txt stays off for %1: %2,llms.txt stays off for %1: %2
+%1 and %2,%1 and %2
 Read the usual attributes,Read the usual attributes
 Home,Home
 Pages,Pages
 Product categories,Product categories
 "This store view isn’t at the root of its domain (%1), and llms.txt only works there (for example example.com/llms.txt).","This store view isn’t at the root of its domain (%1), and llms.txt only works there (for example example.com/llms.txt)."
 "An llms.txt file already exists in your site’s folder (pub/llms.txt). We never replace it. If you want us to serve llms.txt instead, delete or rename that file first.","An llms.txt file already exists in your site’s folder (pub/llms.txt). We never replace it. If you want us to serve llms.txt instead, delete or rename that file first."
-"%1 already serves llms.txt for this store view (its llms.txt setting is on). Keep theirs, or turn it off in that module first; two modules can’t answer the same address.","%1 already serves llms.txt for this store view (its llms.txt setting is on). Keep theirs, or turn it off in that module first; two modules can’t answer the same address."
+"%1 already serves llms.txt (its llms.txt setting is on). Keep theirs, or turn it off in that module first; two modules can’t answer the same address.","%1 already serves llms.txt (its llms.txt setting is on). Keep theirs, or turn it off in that module first; two modules can’t answer the same address."
 A URL rewrite for llms.txt exists for this store view (Marketing › SEO & Search › URL Rewrites). Delete it first if you want us to serve llms.txt.,A URL rewrite for llms.txt exists for this store view (Marketing › SEO & Search › URL Rewrites). Delete it first if you want us to serve llms.txt.
 "Your site already answers at /llms.txt (%1): another module, your theme or your server. We stop so we don’t replace it. Open it to see what it is; if it shouldn’t be there, remove it and check again.","Your site already answers at /llms.txt (%1): another module, your theme or your server. We stop so we don’t replace it. Open it to see what it is; if it shouldn’t be there, remove it and check again."
 starting “%1”,starting “%1”
 Edit product,Edit product
-"Optional. Connect your store to Chooza, an AI shopping assistant for your store. Nothing is sent to Chooza until you click Connect. Then your products are sent (title, descriptions, price, stock, images, brand, GTIN, MPN, category, attributes and variations) for one store view, with your store’s address, catalog size and quality score; never anything about your customers or orders. Chooza’s shopping assistant is a paid service with a free trial.","Optional. Connect your store to Chooza, an AI shopping assistant for your store. Nothing is sent to Chooza until you click Connect. Then your products are sent (title, descriptions, price, stock, images, brand, GTIN, MPN, category, attributes and variations) for one store view, with your store’s address, catalog size and quality score; never anything about your customers or orders. Chooza’s shopping assistant is a paid service with a free trial."
+"Optional. Connect your store to Chooza, an AI shopping assistant for your store. Nothing is sent to Chooza until you click Connect. Then your products are sent (title, descriptions, price, stock, images, brand, GTIN, MPN, category, attributes and variations) for one store view, with your store’s website address, catalog size and quality score; never anything about your customers or orders. Chooza’s shopping assistant is a paid service with a free trial.","Optional. Connect your store to Chooza, an AI shopping assistant for your store. Nothing is sent to Chooza until you click Connect. Then your products are sent (title, descriptions, price, stock, images, brand, GTIN, MPN, category, attributes and variations) for one store view, with your store’s website address, catalog size and quality score; never anything about your customers or orders. Chooza’s shopping assistant is a paid service with a free trial."
 Store view to send,Store view to send
 Chooza privacy policy,Chooza privacy policy
 Terms,Terms
@@ -207,3 +208,10 @@ Set each variation's options to exact values.,Set each variation's options to ex
 Most rows are left out. The main reason: %1 (%2 of %3 rows).,Most rows are left out. The main reason: %1 (%2 of %3 rows).
 Every reason is listed below.,Every reason is listed below.
 How to fix,How to fix
+Feed-ready: not checked yet (after the next feed build),Feed-ready: not checked yet (after the next feed build)
+Feed-ready: %1 of %2 products,Feed-ready: %1 of %2 products
+"The OpenAI feed has no products for this store view, so it isn’t ready, whatever the score.","The OpenAI feed has no products for this store view, so it isn’t ready, whatever the score."
+"None of these products can go in the OpenAI feed yet, so the catalog isn’t ready, whatever the score. Most common reason: %1.","None of these products can go in the OpenAI feed yet, so the catalog isn’t ready, whatever the score. Most common reason: %1."
+See the OpenAI feed,See the OpenAI feed
+Required for the feed,Required for the feed
+Helpful,Helpful

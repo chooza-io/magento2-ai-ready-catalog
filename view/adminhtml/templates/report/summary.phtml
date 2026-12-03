@@ -43,6 +43,7 @@ $scan = $report->scan();
     </form>
     <?php foreach ($report->stores() as $store): ?>
         <?php $summary = $store['summary']; ?>
+        <?php $feed = $store['feed']; ?>
         <section class="admin__page-section">
             <h2 class="admin__page-section-title" dir="auto"><bdi><?= $escaper->escapeHtml($store['name']) ?></bdi></h2>
             <p dir="auto">
@@ -53,7 +54,25 @@ $scan = $report->scan();
                     $summary['checked'],
                     $summary['applicable']
                 )) ?>
+                · <strong class="chooza-arc-feed-ready"><?= $escaper->escapeHtml($feed === null
+                    ? __('Feed-ready: not checked yet (after the next feed build)')
+                    : __('Feed-ready: %1 of %2 products', $feed['ready'], $feed['products'])) ?></strong>
             </p>
+            <?php if ($feed !== null && $feed['ready'] === 0): ?>
+                <div class="message message-warning" dir="auto">
+                    <?= $escaper->escapeHtml($feed['products'] === 0
+                        ? __('The OpenAI feed has no products for this store view, so it isn’t ready, '
+                            . 'whatever the score.')
+                        : __(
+                            'None of these products can go in the OpenAI feed yet, so the catalog isn’t '
+                            . 'ready, whatever the score. Most common reason: %1.',
+                            __($feed['reason'])
+                        )) ?>
+                    <a href="<?= $escaper->escapeUrl($block->getUrl('chooza_arc/feed/index')) ?>"><?=
+                        $escaper->escapeHtml(__('See the OpenAI feed'))
+                    ?></a>
+                </div>
+            <?php endif; ?>
             <?php if ($store['issues'] !== []): ?>
                 <table class="data-grid">
                     <thead>
@@ -66,7 +85,12 @@ $scan = $report->scan();
                     <tbody>
                         <?php foreach (array_slice($store['issues'], 0, 8) as $issue): ?>
                             <tr>
-                                <td dir="auto"><?= $escaper->escapeHtml(__($issue['issue'])) ?></td>
+                                <td dir="auto">
+                                    <?= $escaper->escapeHtml(__($issue['issue'])) ?><br/>
+                                    <small class="chooza-arc-tag"><?= $escaper->escapeHtml($issue['required']
+                                        ? __('Required for the feed')
+                                        : __('Helpful')) ?></small>
+                                </td>
                                 <td><?= (int) $issue['products'] ?></td>
                                 <td dir="auto"><?= $escaper->escapeHtml(__($issue['why'])) ?></td>
                             </tr>
