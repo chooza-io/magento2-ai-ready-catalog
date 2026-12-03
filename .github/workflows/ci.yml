@@ -363,6 +363,8 @@ jobs:
       - name: Screenshots
         run: node module/Test/Ci/screenshots.mjs http://localhost/admin screenshots
       - name: Screenshot of the llms.txt refusal (the stand-in module's llms.txt turned on)
+        # Also after a failed capture above: each part saves what it can.
+        if: success() || failure()
         working-directory: magento
         run: |
           mysql -h 127.0.0.1 -uroot -pci-only-root magento -e \

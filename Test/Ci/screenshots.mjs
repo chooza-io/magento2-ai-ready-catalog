@@ -109,8 +109,8 @@ async function shot(name, from, to) {
 
 async function login() {
   await page.goto(`${base}/`);
-  await page.fill('#username', user);
-  await page.fill('#password', password);
+  await page.fill('input[name="login[username]"]', user);
+  await page.fill('input[name="login[password]"]', password);
   await page.click('.action-login');
   await page
     .locator('.admin__menu')
@@ -163,71 +163,115 @@ async function llmsGroup() {
   return group;
 }
 
-await login();
+/**
+ * Runs one capture. A failure doesn't stop the others: it is logged, the page as it was is
+ * saved as fail-<name>.png (only if the secrets check passes), and the run exits 1 at the end.
+ */
+let failures = 0;
+async function step(name, run) {
+  try {
+    await run();
+  } catch (error) {
+    failures++;
+    console.error(`FAIL ${name}: ${error.message}`);
+    try {
+      await guard();
+      await page.screenshot({ path: join(outDir, `fail-${name}.png`), fullPage: true });
+    } catch (e) {
+      console.error(`  (no failure screenshot: ${e.message})`);
+    }
+  }
+}
+
+await step('login', login);
+if (failures > 0) process.exit(1);
 
 if (part === 'main') {
   // The feed addresses first, so every capture is checked for them.
-  await open('chooza_arc/feed/index/');
-  feedUrls = (await page.locator(BLUR).allInnerTexts()).map((u) => u.trim()).filter(Boolean);
-  if (feedUrls.length === 0)
-    throw new Error('no feed address on the feed page (is the feed address on?)');
+  await step('feed-addresses', async () => {
+    await open('chooza_arc/feed/index/');
+    feedUrls = (await page.locator(BLUR).allInnerTexts()).map((u) => u.trim()).filter(Boolean);
+    if (feedUrls.length === 0)
+      throw new Error('no feed address on the feed page (is the feed address on?)');
+  });
 
-  // 1. The report summary.
-  await open('chooza_arc/report/index/');
-  await clearFilters();
-  await shot('01-report-summary', page.locator('.page-wrapper'), page.locator('.chooza-arc'));
+  let issue = '';
+  await step('01-report-summary', async () => {
+    await open('chooza_arc/report/index/');
+    await clearFilters();
+    await shot('01-report-summary', page.locator('.page-wrapper'), page.locator('.chooza-arc'));
+    // The first "fix first" issue of the first store view, for the next capture.
+    issue = (await page.locator('.chooza-arc section tbody tr td').first().innerText()).trim();
+  });
 
-  // 2. The products grid, filtered by the first "fix first" issue of the first store view.
-  const issue = (await page.locator('.chooza-arc section tbody tr td').first().innerText()).trim();
-  await filter('issue_rules', issue);
-  await shot('02-grid-filtered-by-issue', grid, page.locator('.admin__data-grid-wrap'));
+  await step('02-grid-filtered-by-issue', async () => {
+    await open('chooza_arc/report/index/');
+    await clearFilters();
+    await filter('issue_rules', issue);
+    await shot('02-grid-filtered-by-issue', grid, page.locator('.admin__data-grid-wrap'));
+    await clearFilters();
+  });
 
-  // 3. The CSV export (opened) and the edit links.
-  await clearFilters();
-  await page.click('.admin__data-grid-action-export > button');
-  await page.locator('.admin__data-grid-action-export .admin__action-dropdown-menu').waitFor();
-  await shot('03-export-and-edit-links', grid, rows.nth(5));
-  await page.keyboard.press('Escape');
+  await step('03-export-and-edit-links', async () => {
+    await open('chooza_arc/report/index/');
+    await clearFilters();
+    await page.click('.admin__data-grid-action-export > button');
+    await page.locator('.admin__data-grid-action-export .admin__action-dropdown-menu').waitFor();
+    await shot('03-export-and-edit-links', grid, rows.nth(5));
+  });
 
-  // 7. The Arabic store view: its summary, and the grid for it.
-  await open('chooza_arc/report/index/');
-  await shot(
-    '07a-arabic-summary',
-    page.locator('.chooza-arc section').filter({ hasText: 'Synthetic AR' }),
-  );
-  await filter('store_id', 'Synthetic AR');
-  await shot('07b-arabic-grid', grid, rows.nth(9));
-  await clearFilters();
+  await step('04-openai-feed', async () => {
+    await open('chooza_arc/feed/index/');
+    await shot('04-openai-feed');
+  });
 
-  // 4. The OpenAI feed.
-  await open('chooza_arc/feed/index/');
-  await shot('04-openai-feed');
+  await step('05a-llms-off-by-default', async () => {
+    const group = await llmsGroup();
+    const enabled = await page.locator('#chooza_arc_llms_enabled').inputValue();
+    if (enabled !== '0') throw new Error(`llms.txt is not off by default (value ${enabled})`);
+    await shot('05a-llms-off-by-default', page.locator('#chooza_arc_llms-head'), group);
+  });
 
-  // 5a. llms.txt settings: off by default.
-  const group = await llmsGroup();
-  const enabled = await page.locator('#chooza_arc_llms_enabled').inputValue();
-  if (enabled !== '0') throw new Error(`llms.txt is not off by default (value ${enabled})`);
-  await shot('05a-llms-off-by-default', page.locator('#chooza_arc_llms-head'), group);
+  await step('06-connect-not-connected', async () => {
+    await open('chooza_arc/connect/index/');
+    if ((await page.locator('#chooza-arc-store').count()) === 0)
+      throw new Error('the Connect page shows a connection');
+    await shot('06-connect-not-connected');
+  });
 
-  // 6. Connect, not connected.
-  await open('chooza_arc/connect/index/');
-  if ((await page.locator('#chooza-arc-store').count()) === 0)
-    throw new Error('the Connect page shows a connection');
-  await shot('06-connect-not-connected');
+  await step('07a-arabic-summary', async () => {
+    await open('chooza_arc/report/index/');
+    await shot(
+      '07a-arabic-summary',
+      page.locator('.chooza-arc section').filter({ hasText: 'Synthetic AR' }),
+    );
+  });
+
+  await step('07b-arabic-grid', async () => {
+    await open('chooza_arc/report/index/');
+    await clearFilters();
+    await filter('store_id', 'Synthetic AR');
+    await shot('07b-arabic-grid', grid, rows.nth(9));
+    await clearFilters();
+  });
 } else {
-  // 5b. Turning llms.txt on while another llms.txt module is on: refused, with the reason.
-  await llmsGroup();
-  const inherit = page.locator('#chooza_arc_llms_enabled_inherit');
-  if ((await inherit.count()) && (await inherit.isChecked())) await inherit.uncheck();
-  await page.selectOption('#chooza_arc_llms_enabled', '1');
-  await page.click('#save');
-  await settle();
-  const message = page.locator('.message-error');
-  if ((await message.count()) === 0) throw new Error('llms.txt turned on: no refusal shown');
-  console.log(`refusal: ${(await message.first().innerText()).trim()}`);
-  const group = page.locator('#chooza_arc_llms');
-  if (!(await group.isVisible())) await page.click('#chooza_arc_llms-head');
-  await shot('05b-llms-refused-another-module', page.locator('.page-wrapper'), group);
+  await step('05b-llms-refused-another-module', async () => {
+    // Turning llms.txt on while another llms.txt module is on: refused, with the reason.
+    await llmsGroup();
+    const inherit = page.locator('#chooza_arc_llms_enabled_inherit');
+    if ((await inherit.count()) && (await inherit.isChecked())) await inherit.uncheck();
+    await page.selectOption('#chooza_arc_llms_enabled', '1');
+    await page.click('#save');
+    await settle();
+    const message = page.locator('.message-error');
+    if ((await message.count()) === 0) throw new Error('llms.txt turned on: no refusal shown');
+    console.log(`refusal: ${(await message.first().innerText()).trim()}`);
+    const group = page.locator('#chooza_arc_llms');
+    if (!(await group.isVisible())) await page.click('#chooza_arc_llms-head');
+    await shot('05b-llms-refused-another-module', page.locator('.page-wrapper'), group);
+  });
 }
 
 await browser.close();
+console.log(`${failures} failed`);
+process.exit(failures > 0 ? 1 : 0);
