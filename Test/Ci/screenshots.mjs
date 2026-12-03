@@ -141,17 +141,38 @@ async function login() {
 /** Opens the grid's filters, sets one select filter to the option named `label`, and applies it. */
 async function filter(name, label) {
   await page.click('button[data-action="grid-filter-expand"]');
-  const select = page.locator(`.admin__data-grid-filters select[name="${name}"]`);
+  const select = page.locator(`.admin__data-grid-filters select[name="${name}"]:visible`).first();
+  // The options are rendered by the grid's script, after the panel opens.
+  await select
+    .locator('option[value]:not([value=""])')
+    .first()
+    .waitFor({ state: 'attached', timeout: 30_000 })
+    .catch(() => {});
   const options = await select
     .locator('option')
     .evaluateAll((os) => os.map((o) => ({ value: o.value, label: o.textContent.trim() })));
   const option = options.find((o) => o.value !== '' && o.label === label);
-  if (!option)
-    throw new Error(
-      `no "${label}" in the ${name} filter: ${options.map((o) => o.label).join(' | ')}`,
+  if (!option) {
+    // What the grid itself was given for this filter's column, to tell a page problem from a
+    // module one.
+    const configured = await page.evaluate(
+      (column) =>
+        new Promise((resolve) =>
+          window.require(['uiRegistry'], (registry) => {
+            const c = registry.get(
+              `chooza_arc_report_listing.chooza_arc_report_listing.chooza_arc_report_columns.${column}`,
+            );
+            resolve(c ? JSON.stringify(c.options ?? null) : 'no such column');
+          }),
+        ),
+      name,
     );
+    throw new Error(
+      `no "${label}" in the ${name} filter (${options.length} options: ${options.map((o) => o.label).join(' | ')}); the column's options: ${configured}`,
+    );
+  }
   await select.selectOption(option.value);
-  await page.click('button[data-action="grid-filter-apply"]');
+  await page.click('button[data-action="grid-filter-apply"]:visible');
   await settle();
   console.log(
     `filter ${name} = ${option.label}: ${await page.locator('.admin__control-support-text').first().innerText()}`,
@@ -233,8 +254,11 @@ if (part === 'main') {
   await step('03-export-and-edit-links', async () => {
     await open('chooza_arc/report/index/');
     await clearFilters();
-    await page.click('.admin__data-grid-action-export > button');
-    await page.locator('.admin__data-grid-action-export .admin__action-dropdown-menu').waitFor();
+    await page.locator('.admin__data-grid-action-export > button:visible').first().click();
+    await page
+      .locator('.admin__data-grid-action-export .admin__action-dropdown-menu:visible')
+      .first()
+      .waitFor();
     await shot('03-export-and-edit-links', grid, rows.nth(5));
   });
 
